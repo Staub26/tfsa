@@ -1,0 +1,29 @@
+execução etapa4-real-1
+alvo                ferramenta          estado            versão    achados  diag.  tempo(s) 
+terraform/azure     checkov             OK_WITH_FINDINGS  3.3.29    175      0      11.479   
+terraform/azure     tfsec               OK_WITH_FINDINGS  1.28.14   86       0      4.995    
+terraform/azure     kics                OK_WITH_FINDINGS  2.1.20    93       0      59.599   
+terraform/azure     terrascan           TIMEOUT           1.19.9    -        -      49.954   
+    motivo: tempo limite excedido (45.0s); processo encerrado
+terraform/azure     terraform_validate  UNAVAILABLE       -         -        -      0.0      
+    motivo: executável 'terraform' não encontrado
+estados: {'OK_WITH_FINDINGS': 3, 'TIMEOUT': 1, 'UNAVAILABLE': 1}
+diretório: /home/runner/real-runs2/etapa4-real-1
+manifesto: /home/runner/real-runs2/etapa4-real-1/manifest.json
+== alvo terraform/azure (execução etapa4-real-1) ==
+Ferramentas:
+  checkov            OK_WITH_FINDINGS  versão 3.3.29   achados=175 diag=0  11.479s
+  tfsec              OK_WITH_FINDINGS  versão 1.28.14  achados=86 diag=0  4.995s
+  kics               OK_WITH_FINDINGS  versão 2.1.20   achados=93 diag=0  59.599s
+  terrascan          TIMEOUT           versão 1.19.9   achados=- diag=-  49.954s  [tempo limite excedido (45.0s); processo encerrado]
+  terraform_validate UNAVAILABLE       versão -        achados=- diag=-  0.0s  [executável 'terraform' não encontrado]
+Achados brutos: checkov=175, tfsec=86, kics=93, terrascan=n/a
+Consolidados [possible_not_merged]: 319
+Consolidados [possible_merged]: 267
+Grupos: confirmados=29 possíveis=43 distintos=195  vínculos não resolvidos=104
+Severidade checkov: UNKNOWN=175
+Severidade tfsec: CRITICAL=8 HIGH=6 MEDIUM=53 LOW=19
+Severidade kics: HIGH=20 MEDIUM=50 LOW=10 INFO=13
+Divergência de severidade: 3/6
+Integridade: passed
+Arquivos gerados: /home/runner/real-runs2/etapa4-real-1/report/terraform_azure/consolidated.json, /home/runner/real-runs2/etapa4-real-1/report/terraform_azure/report.html, /home/runner/real-runs2/etapa4-real-1/report/terraform_azure/findings.csv

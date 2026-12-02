@@ -1,0 +1,4120 @@
+{
+  "analyzer": "kics",
+  "target": "terraform/azure",
+  "status": "OK_WITH_FINDINGS",
+  "findings": [
+    {
+      "finding_id": "kics-46c3a8cf52ec",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "a5613650-32ec-4975-a305-31af783153ea",
+      "rule_aliases": [],
+      "title": "Default Azure Storage Account Network Access Is Too Permissive",
+      "description": "Default Azure Storage Account network access should be set to Deny",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Insecure Defaults",
+      "file_path": "storage.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/storage.tf",
+      "start_line": 23,
+      "end_line": null,
+      "resource": "azurerm_storage_account.example",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account_network_rules#default_action"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_storage_account[example].public_network_access_enabled",
+        "search_line": -1,
+        "actual_value": "azurerm_storage_account.public_network_access_enabled is not set (default is 'true')",
+        "expected_value": "azurerm_storage_account.public_network_access_enabled should be set to 'false'",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_storage_account",
+        "resource_name": "tgsadev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "044b9972afbc7b22d10aff64865bfa1cf740020d1ecad1ea8c681dad424f919e",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/0/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-1484561d5c08",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "a5613650-32ec-4975-a305-31af783153ea",
+      "rule_aliases": [],
+      "title": "Default Azure Storage Account Network Access Is Too Permissive",
+      "description": "Default Azure Storage Account network access should be set to Deny",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Insecure Defaults",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_storage_account.security_storage_account",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account_network_rules#default_action"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_storage_account[security_storage_account].public_network_access_enabled",
+        "search_line": -1,
+        "actual_value": "azurerm_storage_account.public_network_access_enabled is not set (default is 'true')",
+        "expected_value": "azurerm_storage_account.public_network_access_enabled should be set to 'false'",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_storage_account",
+        "resource_name": "securitystorageaccount-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "02c64fbbc63ef75b1de7e39ed40f8756e83f8a71ca8c5dd812d32204e4673451",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/0/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-066858428abc",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 39,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql2",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql2]",
+        "search_line": 39,
+        "actual_value": "'azurerm_mssql_server[mssql2].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql2].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql2-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "99c5122466392ede58e9e614dd2980f3b4009cf30bdb80621885f647638c0c9f",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-cfd566b3f654",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 20,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql1",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql1]",
+        "search_line": 20,
+        "actual_value": "'azurerm_mssql_server[mssql1].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql1].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "terragoat-mssql1-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "2cda2c42ef2d974cdb9a55d1f1969fe5716cb3ead8f0aa9b375d38637a085333",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-1b62f37d6c59",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 115,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql6",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql6]",
+        "search_line": 115,
+        "actual_value": "'azurerm_mssql_server[mssql6].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql6].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql6-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "c560956712c7553598b37afb65eff49ecbca552db86b3aef8cbe4a95f0765486",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-06c627a5a235",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 58,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql3",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql3]",
+        "search_line": 58,
+        "actual_value": "'azurerm_mssql_server[mssql3].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql3].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql3-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "6512c6455a54ad8a9d1482965155cb99b80186500fb1f1da5b74f8f7bc3c8c7c",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/3"
+      }
+    },
+    {
+      "finding_id": "kics-2ee6a7d08a83",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 134,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql7",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql7]",
+        "search_line": 134,
+        "actual_value": "'azurerm_mssql_server[mssql7].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql7].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql7-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "6566beb0a1702e8c55df44dc3aa2e008b2eb93ff9b6e9b8989e5faa4aae4b269",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/4"
+      }
+    },
+    {
+      "finding_id": "kics-a011060ac236",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 77,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql4",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql4]",
+        "search_line": 77,
+        "actual_value": "'azurerm_mssql_server[mssql4].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql4].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql4-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "9ee86f11b2a5075534395a093c837e5159f12ccffd64fa73879551c265080d8a",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/5"
+      }
+    },
+    {
+      "finding_id": "kics-245999dd1319",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "ade36cf4-329f-4830-a83d-9db72c800507",
+      "rule_aliases": [],
+      "title": "MSSQL Server Public Network Access Enabled",
+      "description": "MSSQL Server public network access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 96,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql5",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "public_network_access_enabled = false",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql5]",
+        "search_line": 96,
+        "actual_value": "'azurerm_mssql_server[mssql5].public_network_access_enabled' is undefined or null",
+        "expected_value": "'azurerm_mssql_server[mssql5].public_network_access_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql5-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "02b2cba8727e60ed858a22d3ca9a9bc0d186c05562f9849057064990650930bd",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/1/files/6"
+      }
+    },
+    {
+      "finding_id": "kics-0dc3f49fe65c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "f118890b-2468-42b1-9ce9-af35146b425b",
+      "rule_aliases": [],
+      "title": "MySQL Server Public Access Enabled",
+      "description": "MySQL Server public access should be disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 59,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"false\",\"before\":\"true\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mysql_server[example].public_network_access_enabled",
+        "search_line": 59,
+        "actual_value": "'azurerm_mysql_server[example].public_network_access_enabled' is set to true",
+        "expected_value": "'azurerm_mysql_server[example].public_network_access_enabled' should be set to false",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "terragoat-mysql-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "ee2d5874e8fe53c8c8c2feede44cfec9a9465b44393324ac2f89a28ae561c5c2",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/2/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-beb2563bac95",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 83,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "5eaa989500b90391dadf8ccd487d1e63b075f6df0a6da78afe7427a1c17aee33",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-3f406cb9d75b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 15,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "a28076ca480a67351ff19e61b19a631ce8f777fe03814255e1af6a2e2cb1912a",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-09d7f87cb466",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 102,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "edf7c75478f36b42de8042879a0376d83f8088ada448c2ee6ad6cd79d6d65320",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-5943d07726ed",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 26,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "dd82b6599cfef19e5e64af78163160e0abfc4c0c585a20d5951bb1a3fc6c57b8",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/3"
+      }
+    },
+    {
+      "finding_id": "kics-19b846e34669",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 64,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "8937a48a2ace6fc267536ab5ae86e64e488abe94ad397b66d0da9749add55e54",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/4"
+      }
+    },
+    {
+      "finding_id": "kics-69bc62588433",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 83,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "df78d5e6d1975bead50b5488f9cd5ec116fff0052eca3852d4aef252ab65eadd",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/5"
+      }
+    },
+    {
+      "finding_id": "kics-1b2d8ad11fb1",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 45,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "7a1ce195f1fecf649e2572fd13850441bfe09858345d91c466869732b5ed165d",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/6"
+      }
+    },
+    {
+      "finding_id": "kics-1e802ade5261",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 121,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "cd65636a3cdca7d9b5036c32c2a5da0c7d6e205a8131101c7647871302387a8b",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/7"
+      }
+    },
+    {
+      "finding_id": "kics-1d827f50225f",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "487f4be7-3fd9-4506-a07a-eae252180c08",
+      "rule_aliases": [],
+      "title": "Passwords And Secrets - Generic Password",
+      "description": "Query to find passwords and secrets in infrastructure code.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 140,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-798"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://docs.kics.io/latest/secrets/"
+      ],
+      "evidence": {
+        "issue_type": "RedundantAttribute",
+        "search_line": 0,
+        "actual_value": "Hardcoded secret key appears in source",
+        "expected_value": "Hardcoded secret key should not appear in source",
+        "platform": "Common",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "6cafc340950855fd1ba87cbfd37bc56e31cd85944ece44a77d3d69c6e57f27df",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/3/files/8"
+      }
+    },
+    {
+      "finding_id": "kics-38306325ccb7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "efbf6449-5ec5-4cfe-8f15-acc51e0d787c",
+      "rule_aliases": [],
+      "title": "RDP Is Exposed To The Internet",
+      "description": "Port 3389 (Remote Desktop) is exposed to the internet",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "networking.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/networking.tf",
+      "start_line": 94,
+      "end_line": null,
+      "resource": "azurerm_network_security_group.bad_sg",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_network_security_group[bad_sg].security_rule.name={{AllowRDP}}.destination_port_range",
+        "search_line": -1,
+        "actual_value": "'destination_port_range' might be 3389",
+        "expected_value": "'destination_port_range' cannot be 3389",
+        "resource_type": "azurerm_network_security_group",
+        "resource_name": "AllowRDP",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "26fd6c18123548e3d27614d8588df4d1e0212d72563d32e18cb71b8ae591b234",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/4/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-96024a569fd3",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "a3a055d2-9a2e-4cc9-b9fb-12850a1a3a4b",
+      "rule_aliases": [],
+      "title": "AD Admin Not Configured For SQL Server",
+      "description": "The Active Directory Administrator is not configured for a SQL server",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 9,
+      "end_line": null,
+      "resource": "azurerm_sql_server.example",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_active_directory_administrator"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_sql_server[example]",
+        "search_line": -1,
+        "actual_value": "A 'azurerm_sql_active_directory_administrator' is not defined for 'azurerm_sql_server[example]'",
+        "expected_value": "A 'azurerm_sql_active_directory_administrator' should be defined for 'azurerm_sql_server[example]'",
+        "resource_type": "azurerm_sql_server",
+        "resource_name": "terragoat-sqlserver-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "6c18357490be3979371490d626de7ac7927cfd027e3fd408d7db8917030bea85",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/5/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-340b07737928",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "599318f2-6653-4569-9e21-041d06c63a89",
+      "rule_aliases": [],
+      "title": "AKS Private Cluster Disabled",
+      "description": "Azure Kubernetes Service (AKS) API should not be exposed to the internet",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "aks.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/aks.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [
+        "CWE-732"
+      ],
+      "other_ids": [],
+      "remediation": "private_cluster_enabled = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#private_cluster_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_kubernetes_cluster[k8s_cluster]",
+        "search_line": 1,
+        "actual_value": "'azurerm_kubernetes_cluster[k8s_cluster].private_cluster_enabled' is undefined",
+        "expected_value": "'azurerm_kubernetes_cluster[k8s_cluster].private_cluster_enabled' should be defined and set to true",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_kubernetes_cluster",
+        "resource_name": "terragoat-aks-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "a11d03bb6a1b82a070830577742fa6be36f88b6d2abbe5e5b9ae926d069563d3",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/6/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-0150ceedd219",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "86f92117-eed8-4614-9c6c-b26da20ff37f",
+      "rule_aliases": [],
+      "title": "AKS RBAC Disabled",
+      "description": "Azure Container Service (AKS) instance should have role-based access control (RBAC) enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Access Control",
+      "file_path": "aks.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/aks.tf",
+      "start_line": 23,
+      "end_line": null,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#role_based_access_control"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_kubernetes_cluster[k8s_cluster].role_based_access_control.enabled",
+        "search_line": 23,
+        "actual_value": "'azurerm_kubernetes_cluster[k8s_cluster].role_based_access_control.enabled' is not set to true",
+        "expected_value": "'azurerm_kubernetes_cluster[k8s_cluster].role_based_access_control.enabled' should be set to true",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_kubernetes_cluster",
+        "resource_name": "terragoat-aks-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "90feab55a34be3df8bdb6aeeada746c039bcdf57a89cf8d711f57306c916dd11",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/7/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-b50e1507af95",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "c7fc1481-2899-4490-bbd8-544a3a61a2f3",
+      "rule_aliases": [],
+      "title": "App Service Authentication Disabled",
+      "description": "Azure App Service authentication settings should be enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Access Control",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": "auth_settings {\n\t\tenabled = true\n\t}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_app_service[app-service1]",
+        "search_line": 22,
+        "actual_value": "'azurerm_app_service[app-service1].auth_settings' is not defined",
+        "expected_value": "'azurerm_app_service[app-service1].auth_settings' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "708cdf8f9038c46a67dbd565a9317cc23da4fdfcd5abfcf0d5ec76cf1eb78048",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/8/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-a16b119ec5a5",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "c7fc1481-2899-4490-bbd8-544a3a61a2f3",
+      "rule_aliases": [],
+      "title": "App Service Authentication Disabled",
+      "description": "Azure App Service authentication settings should be enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Access Control",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 51,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#enabled"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "'azurerm_app_service[app-service2].auth_settings.enabled'",
+        "search_line": 51,
+        "actual_value": "'azurerm_app_service[app-service2].auth_settings.enabled' is defined to 'false'",
+        "expected_value": "'azurerm_app_service[app-service2].auth_settings.enabled' should be defined to 'true'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "b2e9061b1bafcd95a1494a0dec0366f0fc355d6fd6f7ff215c99ffbe6d770158",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/8/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-b5a855f6b633",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "525b53be-62ed-4244-b4df-41aecfcb4071",
+      "rule_aliases": [],
+      "title": "App Service HTTP2 Disabled",
+      "description": "App Service should have 'http2_enabled' enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 28,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-311"
+      ],
+      "other_ids": [],
+      "remediation": "http2_enabled = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#http2_enabled"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_app_service[app-service1].site_config",
+        "search_line": 28,
+        "actual_value": "'azurerm_app_service[app-service1].site_config.http2_enabled' is undefined or null",
+        "expected_value": "'azurerm_app_service[app-service1].site_config.http2_enabled' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "3f37c9623d600f63d9ca2aa558e6d7a24a8738e6fb5be4020541db5f6f205c98",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/9/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-47741215901d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "525b53be-62ed-4244-b4df-41aecfcb4071",
+      "rule_aliases": [],
+      "title": "App Service HTTP2 Disabled",
+      "description": "App Service should have 'http2_enabled' enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [
+        "CWE-311"
+      ],
+      "other_ids": [],
+      "remediation": "site_config {\n\t\thttp2_enabled = true\n\t}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#http2_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_app_service[app-service2]",
+        "search_line": 43,
+        "actual_value": "'azurerm_app_service[app-service2].site_config' is undefined or null",
+        "expected_value": "'azurerm_app_service[app-service2].site_config' should be defined and not null",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "0c3b7b0f16c29138f19ef5a2c961d96b279e8e4f675aae7b504b46dc02aebb28",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/9/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-be2edfe9a088",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "b7b9d1c7-2d3b-49b4-b867-ebbe68d0b643",
+      "rule_aliases": [],
+      "title": "App Service Not Using Latest TLS Encryption Version",
+      "description": "Ensure App Service is using the latest version of TLS encryption",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 29,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-326"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"1.2\",\"before\":\"1.1\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#min_tls_version"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_app_service[app-service1].site_config.min_tls_version",
+        "search_line": 29,
+        "actual_value": "'azurerm_app_service[app-service1].site_config.min_tls_version' is not set to '1.2'",
+        "expected_value": "'azurerm_app_service[app-service1].site_config.min_tls_version' should be set to '1.2'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "9977db15c182ddd980285806c59bbe54e48dc661b08fff3e1ce2e0afdd17d28c",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/10/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-1fbd616431bb",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "a81573f9-3691-4d83-88a0-7d4af63e17a3",
+      "rule_aliases": [],
+      "title": "Azure App Service Client Certificate Disabled",
+      "description": "Azure App Service client certificate should be enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [
+        "CWE-295"
+      ],
+      "other_ids": [],
+      "remediation": "client_cert_enabled = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#client_cert_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_app_service[app-service2]",
+        "search_line": 43,
+        "actual_value": "'azurerm_app_service[app-service2].client_cert_enabled' is undefined",
+        "expected_value": "'azurerm_app_service[app-service2].client_cert_enabled' should be defined and set to true",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "76b3f41b282800496b77b895df76838905f5daa885658959fe5c70b3460cb15c",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/11/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-0be1940bb7b5",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "a81573f9-3691-4d83-88a0-7d4af63e17a3",
+      "rule_aliases": [],
+      "title": "Azure App Service Client Certificate Disabled",
+      "description": "Azure App Service client certificate should be enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-295"
+      ],
+      "other_ids": [],
+      "remediation": "client_cert_enabled = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#client_cert_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_app_service[app-service1]",
+        "search_line": 22,
+        "actual_value": "'azurerm_app_service[app-service1].client_cert_enabled' is undefined",
+        "expected_value": "'azurerm_app_service[app-service1].client_cert_enabled' should be defined and set to true",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "1736ca6c05c1b642cb797eb1fe9672df8727a7b96159d160817749d9007bf280",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/11/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-2cad84b5cb25",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "dafe30ec-325d-4516-85d1-e8e6776f012c",
+      "rule_aliases": [],
+      "title": "Azure Instance Using Basic Authentication",
+      "description": "Azure Instances should use SSH Key instead of basic authentication",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "instance.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/instance.tf",
+      "start_line": 17,
+      "end_line": null,
+      "resource": "azurerm_linux_virtual_machine.linux_machine",
+      "cwe": [
+        "CWE-284"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine#admin_ssh_key"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_linux_virtual_machine[linux_machine].disable_password_authentication",
+        "search_line": 17,
+        "actual_value": "'azurerm_linux_virtual_machine[linux_machine].disable_password_authentication' is set to 'false'",
+        "expected_value": "'azurerm_linux_virtual_machine[linux_machine].disable_password_authentication' should be set to 'true'",
+        "resource_type": "azurerm_linux_virtual_machine",
+        "resource_name": "terragoat-linux",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "7451a1a75d044ffe6394897710d7d1099661daaeed37fa1417f0c7fd563cda69",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/12/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-3e31adf6eb74",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "9db38e87-f6aa-4b5e-a1ec-7266df259409",
+      "rule_aliases": [],
+      "title": "Email Alerts Disabled",
+      "description": "Make sure that alerts notifications are set to 'On' in the Azure Security Center Contact",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "security_center.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/security_center.tf",
+      "start_line": 6,
+      "end_line": null,
+      "resource": "azurerm_security_center_contact.contact",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/security_center_contact"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_security_center_contact[contact].alert_notifications",
+        "search_line": 6,
+        "actual_value": "'azurerm_security_center_contact.contact.alert_notifications' is false",
+        "expected_value": "'azurerm_security_center_contact.contact.alert_notifications' should be true",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_security_center_contact",
+        "resource_name": "contact",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "1a0dc88c9423a71aada3823c0ae2d7f8a0fb83c859c50ae5de214b990c551563",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/13/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-08af91162bcc",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "a99130ab-4c0e-43aa-97f8-78d4fcb30024",
+      "rule_aliases": [],
+      "title": "Encryption On Managed Disk Disabled",
+      "description": "Ensure that the encryption is active on the disk",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "storage.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/storage.tf",
+      "start_line": 9,
+      "end_line": null,
+      "resource": "azurerm_managed_disk.example",
+      "cwe": [
+        "CWE-311"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/managed_disk#encryption_settings"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_managed_disk[example].encryption_settings.enabled",
+        "search_line": 9,
+        "actual_value": "'azurerm_managed_disk[example].encryption_settings.enabled' is set to false",
+        "expected_value": "'azurerm_managed_disk[example].encryption_settings.enabled' should be set to true",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_managed_disk",
+        "resource_name": "terragoat-disk-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "6d2263262c0506ea5e2d823b5bcd388309261aa37e4653ceb7f849a9043a47a1",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/14/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-8242b4c7e41e",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "4d080822-5ee2-49a4-8984-68f3d4c890fc",
+      "rule_aliases": [],
+      "title": "Key Expiration Not Set",
+      "description": "Make sure that for all keys the expiration date is set",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "key_vault.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/key_vault.tf",
+      "start_line": 33,
+      "end_line": null,
+      "resource": "azurerm_key_vault_key.generated",
+      "cwe": [
+        "CWE-521"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_key"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_key_vault_key[generated]",
+        "search_line": -1,
+        "actual_value": "'expiration_date' is missing",
+        "expected_value": "'expiration_date' should exist",
+        "resource_type": "azurerm_key_vault_key",
+        "resource_name": "terragoat-generated-certificate-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "ffa64ce835638f43083056fb3f2a134898f0075c42d37d2db91fb25109e15e1c",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/15/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-ab173ee9098a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "f8e08a38-fc6e-4915-abbe-a7aadf1d59ef",
+      "rule_aliases": [],
+      "title": "Key Vault Secrets Content Type Undefined",
+      "description": "Key Vault Secrets should have set Content Type",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "key_vault.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/key_vault.tf",
+      "start_line": 58,
+      "end_line": null,
+      "resource": "azurerm_key_vault_secret.secret",
+      "cwe": [
+        "CWE-665"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret#content_type"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_key_vault_secret[secret]",
+        "search_line": 58,
+        "actual_value": "'azurerm_key_vault_secret[secret].content_type' is undefined or null",
+        "expected_value": "'azurerm_key_vault_secret[secret].content_type' should be defined and not null",
+        "resource_type": "azurerm_key_vault_secret",
+        "resource_name": "terragoat-secret-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "daa882bd0a47864b1b173cbf29c9419f4366392c88f8ab247a7dc0b311392f4d",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/16/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-dc02c840f7dc",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 96,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql5",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql5]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql5]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql5]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql5-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "b10ec1ee85f3801daf427b5918481b635f680c221499865c2a04dd774277bcda",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-ee5f3b9e175b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 39,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql2",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql2]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql2]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql2]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql2-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "a17c7e14fccc8a5c0bb1f293293b76a76a28abcfbb935aaa113f6ff3d56d4986",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-d9d815872cb9",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 115,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql6",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql6]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql6]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql6]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql6-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "628789f5b282b191f0e98a48142d76319d2c7df5243649138a9001d7cecc0100",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-276b950ec005",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 58,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql3",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql3]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql3]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql3]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql3-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "46f6efe7acfac22cc618f5fc84fcc3ba48f5eedc158f0447052ecf43bca0b18e",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/3"
+      }
+    },
+    {
+      "finding_id": "kics-0ca283c66bf9",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 20,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql1",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql1]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql1]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql1]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "terragoat-mssql1-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "1537aef305911a58f197da766cee222135a14d529b27aba65a846076394162a5",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/4"
+      }
+    },
+    {
+      "finding_id": "kics-2367095702db",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 134,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql7",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql7]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql7]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql7]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql7-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "ab1d622fe6301eca7511b754b3ebe2a5cf597b0878818e23f5641552347a1637",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/5"
+      }
+    },
+    {
+      "finding_id": "kics-92777bf8d79a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "609839ae-bd81-4375-9910-5bce72ae7b92",
+      "rule_aliases": [],
+      "title": "MSSQL Server Auditing Disabled",
+      "description": "Make sure that for MSSQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 77,
+      "end_line": null,
+      "resource": "azurerm_mssql_server.mssql4",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server[mssql4]",
+        "search_line": -1,
+        "actual_value": "'azurerm_mssql_server[mssql4]' resource does not have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "expected_value": "'azurerm_mssql_server[mssql4]' resource should have a 'azurerm_mssql_server_extended_auditing_policy' resource associated",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "mssql4-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "3f8b810f2075dcc7f191fb3e00feaa09ff65b626d711b5cd39e1b4bf8eb3dc97",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/17/files/6"
+      }
+    },
+    {
+      "finding_id": "kics-7e8fb3832930",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 187,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy3",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy3].disabled_alerts",
+        "search_line": 187,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy3.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy3.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy3",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "eba84e0310db77ea1b8a408b68188160ed7206c983b6cfc504953fa526dab089",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-94e561d06185",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 215,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy5",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy5].disabled_alerts",
+        "search_line": 215,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy5.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy5.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy5",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "673ed631561dbe8607cdaf20191d955052512e6717d5f97af10b154cfcd49161",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-5364afe69f91",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 242,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy7",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy7].disabled_alerts",
+        "search_line": 242,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy7.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy7.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy7",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "f28acccc465f3171320a5903a28f59bcb0530e6cd9ab862953921dec42d18746",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-c29219d7931b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 37,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.example",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[example].disabled_alerts",
+        "search_line": 37,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.example.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.example.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "example",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "02b9f86cc22745b6362a68b1a20377151100993aae72dbb997f09ab05d632b04",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/3"
+      }
+    },
+    {
+      "finding_id": "kics-0be55e0f964b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 201,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy4",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy4].disabled_alerts",
+        "search_line": 201,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy4.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy4.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy4",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "6eb7f28ac435675c1c2dd115add7f3d9f359255777c8225416bccd7f02a69fe4",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/4"
+      }
+    },
+    {
+      "finding_id": "kics-4a14960ccf48",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 228,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy6",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy6].disabled_alerts",
+        "search_line": 228,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy6.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy6.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy6",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "97999f7738c847f10b84cd94f404029f75eb01bdea7a8690d341438f4c5b6c87",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/5"
+      }
+    },
+    {
+      "finding_id": "kics-c2ca00ea089d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 159,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy1",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy1].disabled_alerts",
+        "search_line": 159,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy1.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy1.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy1",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "eed3d9b8840d3f0925e60b953e789c863060eb7188c107ba249e8d1a1bd4cbda",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/6"
+      }
+    },
+    {
+      "finding_id": "kics-24db97426e30",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "25cd1853-7e80-4106-9ac3-03f8636c25be",
+      "rule_aliases": [],
+      "title": "MSSQL Server Database With Alerts Disabled",
+      "description": "All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 173,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy2",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/4.36.0/docs/resources/mssql_server_security_alert_policy"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy2].disabled_alerts",
+        "search_line": 173,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy2.disabled_alerts' is not empty",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy.alertpolicy2.disabled_alerts' should be empty",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy2",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "25c0e6a4298a010f21b065c05aed22b4c2d0034d73a2e718fe942a61e78ea7cd",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/18/files/7"
+      }
+    },
+    {
+      "finding_id": "kics-ea52d09f97a0",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "73e42469-3a86-4f39-ad78-098f325b4e9f",
+      "rule_aliases": [],
+      "title": "MySQL SSL Connection Disabled",
+      "description": "Make sure that for MySQL Database Server, 'Enforce SSL connection' is enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 60,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-319"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_mysql_server[example].ssl_enforcement_enabled",
+        "search_line": -1,
+        "actual_value": "'azurerm_mysql_server.example.ssl_enforcement_enabled' is equal 'false'",
+        "expected_value": "'azurerm_mysql_server.example.ssl_enforcement_enabled' should equal 'true'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_mssql_server",
+        "resource_name": "terragoat-mysql-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "fd609d87587fac2181679b4c063ba7698345045a9836f66a7a93080000252e35",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/19/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-9787f1a632ce",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "b90842e5-6779-44d4-9760-972f4c03ba1c",
+      "rule_aliases": [],
+      "title": "Network Watcher Flow Disabled",
+      "description": "Check if enable field in the resource azurerm_network_watcher_flow_log is false.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "networking.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/networking.tf",
+      "start_line": 126,
+      "end_line": null,
+      "resource": "azurerm_network_watcher_flow_log.flow_log",
+      "cwe": [
+        "CWE-779"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_watcher_flow_log"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_network_watcher_flow_log[flow_log].enable",
+        "search_line": 126,
+        "actual_value": "azurerm_network_watcher_flow_log.enabled is false",
+        "expected_value": "azurerm_network_watcher_flow_log.enabled should be true",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_network_watcher_flow_log",
+        "resource_name": "flow_log",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "0e13380d73767f85545853d9b001f18b0f0f097267d1a25285eaf79fe52014e6",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/20/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-0bbb97b1e32b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "3790d386-be81-4dcf-9850-eaa7df6c10d9",
+      "rule_aliases": [],
+      "title": "PostgreSQL Log Checkpoints Disabled",
+      "description": "Make sure that for Postgre SQL Database Server, parameter 'log_checkpoints' is set to 'ON'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 109,
+      "end_line": null,
+      "resource": "azurerm_postgresql_configuration.example",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"ON\",\"before\":\"off\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_configuration"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_postgresql_configuration[example].value",
+        "search_line": 109,
+        "actual_value": "'azurerm_postgresql_configuration.example.value' is 'OFF'",
+        "expected_value": "'azurerm_postgresql_configuration.example.value' should be 'ON'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_postgresql_configuration",
+        "resource_name": "log_checkpoints",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "e07dafe844778ee6f0e5b4c2d9743ae9e8ace465f08aa13ceb759b981070d0cf",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/21/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-8ccf8bc6f48f",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "c407c3cf-c409-4b29-b590-db5f4138d332",
+      "rule_aliases": [],
+      "title": "PostgreSQL Server Threat Detection Policy Disabled",
+      "description": "PostgreSQL Server Threat Detection Policy should be enabled",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Resource Management",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 73,
+      "end_line": null,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [
+        "CWE-665"
+      ],
+      "other_ids": [],
+      "remediation": "threat_detection_policy = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#threat_detection_policy"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_postgresql_server[example]",
+        "search_line": 73,
+        "actual_value": "'azurerm_postgresql_server[example].threat_detection_policy' is undefined or null",
+        "expected_value": "'azurerm_postgresql_server[example].threat_detection_policy' is a defined object",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_postgresql_server",
+        "resource_name": "terragoat-postgresql-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "d31286e3862517854e96961761fed994ad453e02723852df31bae056c713b763",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/22/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-ae762b6ec5df",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "2b3c671f-1b76-4741-8789-ed1fe0785dc4",
+      "rule_aliases": [],
+      "title": "PostgreSQL Server Without Connection Throttling",
+      "description": "Ensure that Connection Throttling is set for the PostgreSQL server",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 102,
+      "end_line": null,
+      "resource": "azurerm_postgresql_configuration.thrtottling_config",
+      "cwe": [
+        "CWE-770"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"ON\",\"before\":\"off\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_configuration"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_postgresql_configuration[thrtottling_config].value",
+        "search_line": 102,
+        "actual_value": "'azurerm_postgresql_configuration.thrtottling_config.value' is 'OFF'",
+        "expected_value": "'azurerm_postgresql_configuration.thrtottling_config.value' should be 'ON'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_postgresql_configuration",
+        "resource_name": "connection_throttling",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "0fa25536f7095086c21d926f3b0ebc3949229c40e1362b921ae886684f3d9d74",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/23/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-66ec25ce2f76",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "3fa5900f-9aac-4982-96b2-a6143d9c99fb",
+      "rule_aliases": [],
+      "title": "Role Definition Allows Custom Role Creation",
+      "description": "Role Definition should not allow custom role creation (Microsoft.Authorization/roleDefinitions/write)",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Access Control",
+      "file_path": "roles.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/roles.tf",
+      "start_line": 9,
+      "end_line": null,
+      "resource": "azurerm_role_definition.example",
+      "cwe": [
+        "CWE-284"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_definition#actions"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_role_definition[example].permissions.actions",
+        "search_line": -1,
+        "actual_value": "azurerm_role_definition[example].permissions.actions allows custom role creation",
+        "expected_value": "azurerm_role_definition[example].permissions.actions should not allow custom role creation",
+        "resource_type": "azurerm_role_definition",
+        "resource_name": "my-custom-role",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "3148988fa575b14b9e87553a7a4a036059b4dcc9b7033824267bf37cee1e513f",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/24/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-72680800da5e",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "f7e296b0-6660-4bc5-8f87-22ac4a815edf",
+      "rule_aliases": [],
+      "title": "SQL Server Auditing Disabled",
+      "description": "Make sure that for SQL Servers, 'Auditing' is set to 'On'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 9,
+      "end_line": null,
+      "resource": "azurerm_sql_server.example",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_sql_server[example]",
+        "search_line": -1,
+        "actual_value": "'azurerm_sql_server.example.extended_auditing_policy' does not exist",
+        "expected_value": "'azurerm_sql_server.example.extended_auditing_policy' should exist",
+        "resource_type": "azurerm_sql_server",
+        "resource_name": "terragoat-sqlserver-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "520488bc6000ff17a951f9845cf9cbb8875c18cb9e2e192e6690bf7ebc5981b3",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/25/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-0f5eef77e6c1",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "3e3c175e-aadf-4e2b-a464-3fdac5748d24",
+      "rule_aliases": [],
+      "title": "SSH Is Exposed To The Internet",
+      "description": "Port 22 (SSH) is exposed to the internet",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "networking.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/networking.tf",
+      "start_line": 82,
+      "end_line": null,
+      "resource": "azurerm_network_security_group.bad_sg",
+      "cwe": [
+        "CWE-668"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_network_security_group[bad_sg].security_rule.name={{AllowSSH}}.destination_port_range",
+        "search_line": -1,
+        "actual_value": "'destination_port_range' might be 22",
+        "expected_value": "'destination_port_range' cannot be 22",
+        "resource_type": "azurerm_network_security_group",
+        "resource_name": "AllowSSH",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "b00fd129f3691be54615cb8fd2fc9507eeddd789fc1760b4d1e127912b58b7ef",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/26/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-f353ad73d35f",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+      "rule_aliases": [],
+      "title": "SSL Enforce Disabled",
+      "description": "Make sure that for PosgreSQL, the 'Enforce SSL connection' is set to 'ENABLED'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 85,
+      "end_line": null,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [
+        "CWE-319"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_postgresql_server[example].ssl_enforcement_enabled",
+        "search_line": 85,
+        "actual_value": "'azurerm_postgresql_server.example.ssl_enforcement_enabled' is equal 'false'",
+        "expected_value": "'azurerm_postgresql_server.example.ssl_enforcement_enabled' should equal 'true'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_postgresql_server",
+        "resource_name": "terragoat-postgresql-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "d00bd7c5788faec8e921cff1f084f5a5f89c116033012e12e1fe7e134d940396",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/27/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-5fc16f873c3a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "dfa20ffa-f476-428f-a490-424b41e91c7f",
+      "rule_aliases": [],
+      "title": "Secret Expiration Not Set",
+      "description": "Make sure that for all secrets the expiration date is set",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Secret Management",
+      "file_path": "key_vault.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/key_vault.tf",
+      "start_line": 58,
+      "end_line": null,
+      "resource": "azurerm_key_vault_secret.secret",
+      "cwe": [
+        "CWE-521"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_key_vault_secret[secret]",
+        "search_line": -1,
+        "actual_value": "'expiration_date' is missing",
+        "expected_value": "'expiration_date' should exist",
+        "resource_type": "azurerm_key_vault_secret",
+        "resource_name": "terragoat-secret-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "af326e0f3ebfb929f8c06a2c355384f782438870350e827860e51c684d017e5a",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/28/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-b5224ae8997a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "819d50fd-1cdf-45c3-9936-be408aaad93e",
+      "rule_aliases": [],
+      "title": "Security Center Pricing Tier Is Not Standard",
+      "description": "Make sure that the 'Standard' pricing tiers were selected.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "security_center.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/security_center.tf",
+      "start_line": 2,
+      "end_line": null,
+      "resource": "azurerm_security_center_subscription_pricing.pricing",
+      "cwe": [
+        "CWE-665"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"Standard\",\"before\":\"Free\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/security_center_subscription_pricing"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_security_center_subscription_pricing[pricing].tier",
+        "search_line": 2,
+        "actual_value": "'azurerm_security_center_subscription_pricing.pricing.tier' is 'Free'",
+        "expected_value": "'azurerm_security_center_subscription_pricing.pricing.tier' is 'Standard'",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_security_center_subscription_pricing",
+        "resource_name": "pricing",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "40fe4dcf153625845f0131965a798f1300b1eed5a8ed5bcc9813d38ed1e56151",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/29/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-e2aa721e63b4",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "7750fcca-dd03-4d38-b663-4b70289bcfd4",
+      "rule_aliases": [],
+      "title": "Small Flow Logs Retention Period",
+      "description": "Flow logs enable capturing information about IP traffic flowing in and out of the network security groups. Network Security Group Flow Logs must be enabled with retention period greater than or equal to 90 days. This is important, because these logs are used to check for anomalies and give information of suspected breaches",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "networking.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/networking.tf",
+      "start_line": 133,
+      "end_line": null,
+      "resource": "azurerm_network_watcher_flow_log.flow_log",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"90\",\"before\":\"10\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_watcher_flow_log"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_network_watcher_flow_log[flow_log].retention_policy.days",
+        "search_line": 133,
+        "actual_value": "'retention_policy.days' is less than 90 [10])",
+        "expected_value": "'flow_log.retention_policy.days' should be bigger than 90)",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_network_watcher_flow_log",
+        "resource_name": "flow_log",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "07673893e0f76e46021e36c24580fc63fac26fe004296a6d97d35ae0b9497aed",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/30/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-746e78327476",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "7750fcca-dd03-4d38-b663-4b70289bcfd4",
+      "rule_aliases": [],
+      "title": "Small Flow Logs Retention Period",
+      "description": "Flow logs enable capturing information about IP traffic flowing in and out of the network security groups. Network Security Group Flow Logs must be enabled with retention period greater than or equal to 90 days. This is important, because these logs are used to check for anomalies and give information of suspected breaches",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "networking.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/networking.tf",
+      "start_line": 132,
+      "end_line": null,
+      "resource": "azurerm_network_watcher_flow_log.flow_log",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_watcher_flow_log"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_network_watcher_flow_log[flow_log].retention_policy.enabled",
+        "search_line": 132,
+        "actual_value": "'flow_log.retention_policy' is disabled)",
+        "expected_value": "'flow_log.retention_policy' should be enabled)",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_network_watcher_flow_log",
+        "resource_name": "flow_log",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "7f42ddf55a4f79b4866a5e02b3b8fc65ba7291a8d7855fd9c82b654929009ebf",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/30/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-7bb303e4cbaf",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "12944ec4-1fa0-47be-8b17-42a034f937c2",
+      "rule_aliases": [],
+      "title": "Storage Account Not Forcing HTTPS",
+      "description": "Storage Accounts should enforce the use of HTTPS",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "storage.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/storage.tf",
+      "start_line": 23,
+      "end_line": null,
+      "resource": "azurerm_storage_account.example",
+      "cwe": [
+        "CWE-319"
+      ],
+      "other_ids": [],
+      "remediation": "https_traffic_only_enabled = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_storage_account[example]",
+        "search_line": 23,
+        "actual_value": "Neither 'azurerm_storage_account.example.enable_https_traffic_only' nor 'azurerm_storage_account.example.https_traffic_only_enabled' exists",
+        "expected_value": "'azurerm_storage_account.example.enable_https_traffic_only' equals 'true', or (since Terraform v4.0) 'azurerm_storage_account.example.https_traffic_only_enabled' equals 'true'",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_storage_account",
+        "resource_name": "tgsadev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "0c0ddd80d43626f94e0167dd443de290d49f57c7df6bb546e34b12431857610d",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/31/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-0731a7804e40",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "5400f379-a347-4bdd-a032-446465fdcc6f",
+      "rule_aliases": [],
+      "title": "Trusted Microsoft Services Not Enabled",
+      "description": "Trusted Microsoft Services should be enabled for Storage Account access",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_storage_account.security_storage_account",
+      "cwe": [
+        "CWE-284"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account#bypass"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_storage_account[security_storage_account]",
+        "search_line": -1,
+        "actual_value": "'network_rules' is undefined or null",
+        "expected_value": "'network_rules' should be defined and not null",
+        "resource_type": "azurerm_storage_account",
+        "resource_name": "securitystorageaccount-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "93e6653ecb75fd63f70164aa7437f0f15affcf12577404042c48e120bb6dbfc2",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/32/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-6a5a2edfbe30",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "5400f379-a347-4bdd-a032-446465fdcc6f",
+      "rule_aliases": [],
+      "title": "Trusted Microsoft Services Not Enabled",
+      "description": "Trusted Microsoft Services should be enabled for Storage Account access",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "storage.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/storage.tf",
+      "start_line": 68,
+      "end_line": null,
+      "resource": "azurerm_storage_account_network_rules.test",
+      "cwe": [
+        "CWE-284"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account#bypass"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_storage_account_network_rules[test].bypass",
+        "search_line": -1,
+        "actual_value": "'bypass' does not contain 'AzureServices'",
+        "expected_value": "'bypass' should contain 'AzureServices'",
+        "resource_type": "azurerm_storage_account_network_rules",
+        "resource_name": "test",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "dbef13067bfc0ac14b21840c87b3b0b148f976af7f815dd60927c2107e517137",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/32/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-3e95a83e90fa",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "5400f379-a347-4bdd-a032-446465fdcc6f",
+      "rule_aliases": [],
+      "title": "Trusted Microsoft Services Not Enabled",
+      "description": "Trusted Microsoft Services should be enabled for Storage Account access",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "storage.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/storage.tf",
+      "start_line": 23,
+      "end_line": null,
+      "resource": "azurerm_storage_account.example",
+      "cwe": [
+        "CWE-284"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account#bypass"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_storage_account[example]",
+        "search_line": -1,
+        "actual_value": "'network_rules' is undefined or null",
+        "expected_value": "'network_rules' should be defined and not null",
+        "resource_type": "azurerm_storage_account",
+        "resource_name": "tgsadev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "512e701d2e995bee66771be235783015f981f1c56c88a7b7c64f035cdfe9ed0d",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/32/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-78e7f5a75649",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "38c71c00-c177-4cd7-8d36-cd1007cdb190",
+      "rule_aliases": [],
+      "title": "Vault Auditing Disabled",
+      "description": "Ensure that logging for Azure KeyVault is 'Enabled'",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "key_vault.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/key_vault.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_key_vault.example",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://www.terraform.io/docs/providers/azurerm/r/key_vault.html"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_key_vault[example]",
+        "search_line": -1,
+        "actual_value": "'azurerm_key_vault' is not associated with 'azurerm_monitor_diagnostic_setting'",
+        "expected_value": "'azurerm_key_vault' should be associated with 'azurerm_monitor_diagnostic_setting'",
+        "resource_type": "azurerm_key_vault",
+        "resource_name": "terragoat-key-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "b7277c745aacb58681ac23194cc0b06f68f33460919de2de197eccecdfd7f97c",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/33/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-708bfd22c234",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "2e48d91c-50e4-45c8-9312-27b625868a72",
+      "rule_aliases": [],
+      "title": "WAF Is Disabled For Azure Application Gateway",
+      "description": "Check if Web Application Firewall is disabled or not configured for Azure's Application Gateway.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Networking and Firewall",
+      "file_path": "application_gateway.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/application_gateway.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_application_gateway.network",
+      "cwe": [
+        "CWE-693"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/application_gateway"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_application_gateway[network]",
+        "search_line": 1,
+        "actual_value": "'azurerm_application_gateway[network]' is undefined",
+        "expected_value": "'azurerm_application_gateway[network]' should be set",
+        "resource_type": "azurerm_application_gateway",
+        "resource_name": "example-appgateway",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "ff7f9e7b928b38eeeeedc762a8331dcf59187a23fbf3783604e608b90bd140a0",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/34/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-8df02097279c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "11e9a948-c6c3-4a0f-8dcf-b5cf1763cdbe",
+      "rule_aliases": [],
+      "title": "Web App Accepting Traffic Other Than HTTPS",
+      "description": "Web app should only accept HTTPS traffic in Azure Web App Service.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 27,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-319"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#https_only"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_app_service[app-service1].https_only",
+        "search_line": 27,
+        "actual_value": "'azurerm_app_service[app-service1].https_only' is not set to true",
+        "expected_value": "'azurerm_app_service[app-service1].https_only' should be set to true",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "560489a2b2c3720fb4631d901031a57b4223232d01da6f36f181fe68e517ac60",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/35/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-6b3c80299495",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "b17d8bb8-4c08-4785-867e-cb9e62a622aa",
+      "rule_aliases": [],
+      "title": "AKS Disk Encryption Set ID Undefined",
+      "description": "Azure Container Service (AKS) should use Disk Encryption Set ID in supported types of disk",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "aks.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/aks.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [
+        "CWE-311"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#disk_encryption_set_id"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_kubernetes_cluster[k8s_cluster]",
+        "search_line": 1,
+        "actual_value": "'azurerm_kubernetes_cluster[k8s_cluster].disk_encryption_set_id' is undefined or null",
+        "expected_value": "'azurerm_kubernetes_cluster[k8s_cluster].disk_encryption_set_id' should be defined and not null",
+        "resource_type": "azurerm_kubernetes_cluster",
+        "resource_name": "terragoat-aks-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "c908c8411744f0aa2dcc34e4085f60915e7cfbe65b12f7688722272edf994780",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/36/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-8fabcbfc8ccf",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "f5342045-b935-402d-adf1-8dbbd09c0eef",
+      "rule_aliases": [],
+      "title": "AKS Network Policy Misconfigured",
+      "description": "Azure Kubernetes Service should have the proper network policy configuration to ensure the principle of least privileges, which means that 'network_profile.network_policy' should be defined",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "aks.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/aks.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": "network_profile {\n\t\tnetwork_policy = \"azure\"\n\t}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/kubernetes_cluster"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_kubernetes_cluster[k8s_cluster]",
+        "search_line": 1,
+        "actual_value": "'azurerm_kubernetes_cluster[k8s_cluster].network_profile' is undefined",
+        "expected_value": "'azurerm_kubernetes_cluster[k8s_cluster].network_profile' should be set",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_kubernetes_cluster",
+        "resource_name": "terragoat-aks-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "bedd8cf692d8bb40656b0f72869aa12c2c848b16b48b42d2d2aced3ce646dd08",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/37/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-d4f1f2d54699",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "43789711-161b-4708-b5bb-9d1c626f7492",
+      "rule_aliases": [],
+      "title": "AKS Uses Azure Policies Add-On Disabled",
+      "description": "Azure Container Service (AKS) should use Azure Policies Add-On",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "aks.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/aks.tf",
+      "start_line": 14,
+      "end_line": null,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [
+        "CWE-710"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#azure_policy"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_kubernetes_cluster[k8s_cluster].addon_profile",
+        "search_line": 14,
+        "actual_value": "'azurerm_kubernetes_cluster[k8s_cluster].addon_profile.azure_policy' is undefined or null",
+        "expected_value": "'azurerm_kubernetes_cluster[k8s_cluster].addon_profile.azure_policy' should be defined and set to true",
+        "resource_type": "azurerm_kubernetes_cluster",
+        "resource_name": "k8s_cluster",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "debd2d1f534325968d514c039e9c51746f768604929788d18ecbf11b6e433048",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/38/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-e21096940735",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "b61cce4b-0cc4-472b-8096-15617a6d769b",
+      "rule_aliases": [],
+      "title": "App Service Managed Identity Disabled",
+      "description": "Azure App Service should have managed identity enabled",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Resource Management",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#identity"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_app_service[app-service1]",
+        "search_line": 22,
+        "actual_value": "'azurerm_app_service[app-service1].identity' is undefined or null",
+        "expected_value": "'azurerm_app_service[app-service1].identity' should be defined and not null",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "72497f24f06133f42425eba0f809ba1cbd105228a724c178332d6960aa46f61f",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/39/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-ff7ddec2030c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "b61cce4b-0cc4-472b-8096-15617a6d769b",
+      "rule_aliases": [],
+      "title": "App Service Managed Identity Disabled",
+      "description": "Azure App Service should have managed identity enabled",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Resource Management",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [
+        "CWE-285"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#identity"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_app_service[app-service2]",
+        "search_line": 43,
+        "actual_value": "'azurerm_app_service[app-service2].identity' is undefined or null",
+        "expected_value": "'azurerm_app_service[app-service2].identity' should be defined and not null",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "terragoat-app-service-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "67b7fb5fa41bf9dd62f920df36f6cf3af95fd65e13ac05512ac995119d325ca1",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/39/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-fc9de9689511",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "61c3cb8b-0715-47e4-b788-86dde40dd2db",
+      "rule_aliases": [],
+      "title": "Dashboard Is Enabled",
+      "description": "Check if the Kubernetes Dashboard is enabled.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Insecure Configurations",
+      "file_path": "aks.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/aks.tf",
+      "start_line": 19,
+      "end_line": null,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [
+        "CWE-779"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"false\",\"before\":\"true\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_kubernetes_cluster[k8s_cluster].addon_profile.kube_dashboard.enabled",
+        "search_line": 19,
+        "actual_value": "'azurerm_kubernetes_cluster[k8s_cluster].addon_profile.kube_dashboard.enabled' is true",
+        "expected_value": "'azurerm_kubernetes_cluster[k8s_cluster].addon_profile.kube_dashboard.enabled' should be set to false or undefined",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_kubernetes_cluster",
+        "resource_name": "terragoat-aks-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "84d8a065ff0652ac79265599c0929657d72b5d07ca79538aa52279607196b997",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/40/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-2ec82b614050",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "8b042c30-e441-453f-b162-7696982ebc58",
+      "rule_aliases": [],
+      "title": "Geo Redundancy Is Disabled",
+      "description": "Make sure that on PostgreSQL Geo Redundant Backups is enabled",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Backup",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 80,
+      "end_line": null,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [
+        "CWE-754"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"true\",\"before\":\"false\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_postgresql_server[example].geo_redundant_backup_enabled",
+        "search_line": 80,
+        "actual_value": "'azurerm_postgresql_server.example.geo_redundant_backup_enabled' is false",
+        "expected_value": "'azurerm_postgresql_server.example.geo_redundant_backup_enabled' should be true",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_postgresql_server",
+        "resource_name": "terragoat-postgresql-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "04de0369fcf25b19fe67561ab31599225b175b0cbf1db47cbe3370206320ac87",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/41/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-495cdcdf136a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "6425c98b-ca4e-41fe-896a-c78772c131f8",
+      "rule_aliases": [],
+      "title": "PostgreSQL Server Infrastructure Encryption Disabled",
+      "description": "PostgreSQL Server Infrastructure Encryption should be enabled",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Encryption",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 73,
+      "end_line": null,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [
+        "CWE-311"
+      ],
+      "other_ids": [],
+      "remediation": "infrastructure_encryption_enabled = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#infrastructure_encryption_enabled"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_postgresql_server[example]",
+        "search_line": 73,
+        "actual_value": "'azurerm_postgresql_server[example].infrastructure_encryption_enabled' is undefined or null",
+        "expected_value": "'azurerm_postgresql_server[example].infrastructure_encryption_enabled' should be defined and set to true",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_postgresql_server",
+        "resource_name": "terragoat-postgresql-dev${random_integer.rnd_int.result}",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "801947fba3c4f96e42ae3dbdcc9b29eff87213b2427203052860fac42e7e9802",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/42/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-fc79dac0c3df",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "2b856bf9-8e8c-4005-875f-303a8cba3918",
+      "rule_aliases": [],
+      "title": "Small Activity Log Retention Period",
+      "description": "Ensure that Activity Log Retention is set 365 days or greater",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Observability",
+      "file_path": "logging.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/logging.tf",
+      "start_line": 8,
+      "end_line": null,
+      "resource": "azurerm_monitor_log_profile.logging_profile",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "{\"after\":\"365\",\"before\":\"30\"}",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_log_profile"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "azurerm_monitor_log_profile[logging_profile].retention_policy.days",
+        "search_line": 8,
+        "actual_value": "'azurerm_monitor_log_profile[logging_profile].retention_policy.days' is less than 365 days or different than 0 (indefinitely)",
+        "expected_value": "'azurerm_monitor_log_profile[logging_profile].retention_policy.days' should be greater than or equal to 365 days or 0 (indefinitely)",
+        "remediation_type": "replacement",
+        "resource_type": "azurerm_monitor_log_profile",
+        "resource_name": "terragoat-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "cd099255c7ba70573f6de29c65be2bb510c958eda98b806efd0fed02c161245e",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/43/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-9c49f38e0b92",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "b4cc2c52-34a6-4b43-b57c-4bdeb4514a5a",
+      "rule_aliases": [],
+      "title": "Virtual Network with DDoS Protection Plan disabled",
+      "description": "Virtual Network should have DDoS Protection Plan enabled",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": "Availability",
+      "file_path": "networking.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/networking.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_virtual_network.example",
+      "cwe": [
+        "CWE-693"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network#ddos_protection_plan"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_virtual_network[example]",
+        "search_line": 1,
+        "actual_value": "'azurerm_virtual_network[example].ddos_protection_plan' is undefined or null",
+        "expected_value": "'azurerm_virtual_network[example].ddos_protection_plan' should be defined and not null",
+        "resource_type": "azurerm_virtual_network",
+        "resource_name": "terragoat-vn-dev",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "7bcb40f48b55d63dfed1f69a2b38ff5b416c22d317dfde9a23d2d3acbd241a3e",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/44/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-2b7d6b2e3da7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+      "rule_aliases": [],
+      "title": "Name Is Not Snake Case",
+      "description": "All names should follow snake case pattern.",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [
+        "CWE-710"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://www.terraform.io/docs/extend/best-practices/naming.html#naming"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "resource.azurerm_app_service.app-service1",
+        "search_line": 22,
+        "actual_value": "'app-service1' is not in snake case",
+        "expected_value": "All names should be on snake case pattern",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "app-service1",
+        "platform": "Terraform",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "98832af7b56243cd47ac3e7787188d754b15efd7c0f12f5c1e85202dfb06233e",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/45/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-e2057cb237a7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+      "rule_aliases": [],
+      "title": "Name Is Not Snake Case",
+      "description": "All names should follow snake case pattern.",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "policies.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/policies.tf",
+      "start_line": 1,
+      "end_line": null,
+      "resource": "azurerm_policy_definition.policy-res",
+      "cwe": [
+        "CWE-710"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://www.terraform.io/docs/extend/best-practices/naming.html#naming"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "resource.azurerm_policy_definition.policy-res",
+        "search_line": 1,
+        "actual_value": "'policy-res' is not in snake case",
+        "expected_value": "All names should be on snake case pattern",
+        "resource_type": "azurerm_policy_definition",
+        "resource_name": "policy-res",
+        "platform": "Terraform",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "900309deed47ea009da689406dbcc4581e3e17280d2c2d67df734f8d2f96659f",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/45/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-94bd88aaf018",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+      "rule_aliases": [],
+      "title": "Name Is Not Snake Case",
+      "description": "All names should follow snake case pattern.",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "app_service.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": null,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [
+        "CWE-710"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://www.terraform.io/docs/extend/best-practices/naming.html#naming"
+      ],
+      "evidence": {
+        "issue_type": "IncorrectValue",
+        "search_key": "resource.azurerm_app_service.app-service2",
+        "search_line": 43,
+        "actual_value": "'app-service2' is not in snake case",
+        "expected_value": "All names should be on snake case pattern",
+        "resource_type": "azurerm_app_service",
+        "resource_name": "app-service2",
+        "platform": "Terraform",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "69ab29f0676d8abaa2acf516fc6171c3934f29437d0ca2931bb376e5b2819740",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/45/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-eda7326b9ff1",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 209,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy5",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy5]",
+        "search_line": 209,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy5].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy5].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy5",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "d7e00a59a77b0ef0315d7dcfc4312e27f99d817fe27c083c08421f796baab750",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-dbc184a90620",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 153,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy1",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy1]",
+        "search_line": 153,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy1].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy1].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy1",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "c29752080220578f190d437bd74cad6c6c84962210ae035c341d47629970b514",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/1"
+      }
+    },
+    {
+      "finding_id": "kics-45fa0cd292ff",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 167,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy2",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy2]",
+        "search_line": 167,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy2].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy2].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy2",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "c23e9ab443d93fcacb575ca5ef6b43e0a17e0f241b7fd01c3563762110a7e351",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/2"
+      }
+    },
+    {
+      "finding_id": "kics-0aded0dcc4ed",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 195,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy4",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy4]",
+        "search_line": 195,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy4].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy4].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy4",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "39b75dbf3137f8a4fbb565a2c691758942785f6f1aab15c2a3245b689fa61960",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/3"
+      }
+    },
+    {
+      "finding_id": "kics-b6c2eec301d5",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 236,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy7",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy7]",
+        "search_line": 236,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy7].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy7].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy7",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "b11c8c6b533266d3e0c62045039832f317c5f3fb450b5dcd6960f91232ce7a70",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/4"
+      }
+    },
+    {
+      "finding_id": "kics-969b629f2429",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 181,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy3",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy3]",
+        "search_line": 181,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy3].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy3].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy3",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "33b258c01c81e1dd4e5ee902d7ea9f5fec8aa47cafe783f427df4a5d6fffdfe2",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/5"
+      }
+    },
+    {
+      "finding_id": "kics-924b5985096c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "mssql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/mssql.tf",
+      "start_line": 222,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy6",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[alertpolicy6]",
+        "search_line": 222,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy6].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[alertpolicy6].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "alertpolicy6",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "4f2879247de3763d6d14c8e75e88e42e5183304c7abb0a8b5da76dca2d307201",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/6"
+      }
+    },
+    {
+      "finding_id": "kics-d82501a9e975",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "55975007-f6e7-4134-83c3-298f1fe4b519",
+      "rule_aliases": [],
+      "title": "SQL Server Alert Email Disabled",
+      "description": "SQL Server alert email should be enabled",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "sql.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/sql.tf",
+      "start_line": 31,
+      "end_line": null,
+      "resource": "azurerm_mssql_server_security_alert_policy.example",
+      "cwe": [
+        "CWE-778"
+      ],
+      "other_ids": [],
+      "remediation": "email_account_admins = true",
+      "references": [
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "azurerm_mssql_server_security_alert_policy[example]",
+        "search_line": 31,
+        "actual_value": "'azurerm_mssql_server_security_alert_policy[example].email_account_admins' is undefined",
+        "expected_value": "'azurerm_mssql_server_security_alert_policy[example].email_account_admins' should be defined",
+        "remediation_type": "addition",
+        "resource_type": "azurerm_mssql_server_security_alert_policy",
+        "resource_name": "example",
+        "platform": "Terraform",
+        "cloud_provider": "AZURE"
+      },
+      "tool_fingerprint": "37ff5ff894d947f5afe9d86edfd1a3653cf4cdc16b4f94d2dd69bc06bf20bb58",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/46/files/7"
+      }
+    },
+    {
+      "finding_id": "kics-b8c38ab3a448",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+      "rule_aliases": [],
+      "title": "Variable Without Description",
+      "description": "All variables should contain a valid description.",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "variables.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/variables.tf",
+      "start_line": 7,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-710"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://www.terraform.io/docs/language/values/variables.html#input-variable-documentation"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "variable.{{location}}",
+        "search_line": -1,
+        "actual_value": "'description' is undefined or null",
+        "expected_value": "'description' should be defined and not null",
+        "resource_type": "n/a",
+        "resource_name": "n/a",
+        "platform": "Terraform",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "762f745f1bf00198db2acf2f167db44f119957a0dadb0bed911b6a688db9f50f",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/47/files/0"
+      }
+    },
+    {
+      "finding_id": "kics-3c67f1db0a03",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "kics",
+      "tool_version": "2.1.20",
+      "rule_id": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+      "rule_aliases": [],
+      "title": "Variable Without Type",
+      "description": "All variables should contain a valid type.",
+      "severity_original": "INFO",
+      "severity": "INFO",
+      "severity_note": null,
+      "category": "Best Practices",
+      "file_path": "variables.tf",
+      "file_path_original": "../../../../terragoat/terraform/azure/variables.tf",
+      "start_line": 12,
+      "end_line": null,
+      "resource": null,
+      "cwe": [
+        "CWE-710"
+      ],
+      "other_ids": [],
+      "remediation": null,
+      "references": [
+        "https://www.terraform.io/docs/language/values/variables.html#input-variable-documentation"
+      ],
+      "evidence": {
+        "issue_type": "MissingAttribute",
+        "search_key": "variable.{{environment}}",
+        "search_line": -1,
+        "actual_value": "'type' is undefined or null",
+        "expected_value": "'type' should be defined and not null",
+        "resource_type": "n/a",
+        "resource_name": "n/a",
+        "platform": "Terraform",
+        "cloud_provider": "COMMON"
+      },
+      "tool_fingerprint": "e31c1a791f384078235635fc0d7e216f38dcf85fb51cbb2bb18c4eb5a30c4675",
+      "source_ref": {
+        "report_file": "terraform_azure/kics/raw/results.json",
+        "pointer": "/queries/48/files/0"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "skipped": [],
+  "warnings": []
+}

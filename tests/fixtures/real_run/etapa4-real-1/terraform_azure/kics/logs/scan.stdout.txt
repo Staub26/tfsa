@@ -1,0 +1,1031 @@
+
+                                                                                                                                                   
+                                                                                                                                                                                                    
+   MLLLLLM             MLLLLLLLLL   LLLLLLL             KLLLLLLLLLLLLLLLL       LLLLLLLLLLLLLLLLLLLLLLL 
+   MMMMMMM           MMMMMMMMMML    MMMMMMMK       LMMMMMMMMMMMMMMMMMMMML   KLMMMMMMMMMMMMMMMMMMMMMMMMM 
+   MMMMMMM         MMMMMMMMML       MMMMMMMK     LMMMMMMMMMMMMMMMMMMMMMML  LMMMMMMMMMMMMMMMMMMMMMMMMMMM 
+   MMMMMMM      MMMMMMMMMML         MMMMMMMK   LMMMMMMMMMMMMMMMMMMMMMMMML LMMMMMMMMMMMMMMMMMMMMMMMMMMMM 
+   MMMMMMM    LMMMMMMMMML           MMMMMMMK  LMMMMMMMMMLLMLLLLLLLLLLLLLL LMMMMMMMLLLLLLLLLLLLLLLLLLLLM 
+   MMMMMMM  MMMMMMMMMLM             MMMMMMMK LMMMMMMMM                    LMMMMMML                      
+   MMMMMMMLMMMMMMMML                MMMMMMMK MMMMMMML                     LMMMMMMMMLLLLLLLLLLLLLMLL     
+   MMMMMMMMMMMMMMMM                 MMMMMMMK MMMMMML                       LMMMMMMMMMMMMMMMMMMMMMMMMML  
+   MMMMMMMMMMMMMMMMMM               MMMMMMMK MMMMMMM                         LMMMMMMMMMMMMMMMMMMMMMMMML 
+   MMMMMMM KLMMMMMMMMML             MMMMMMMK LMMMMMMM                                          MMMMMMMML
+   MMMMMMM    LMMMMMMMMMM           MMMMMMMK LMMMMMMMMLL                                        MMMMMMML
+   MMMMMMM      LMMMMMMMMMLL        MMMMMMMK  LMMMMMMMMMMMMMMMMMMMMMMMMML LLLLLLLLLLLLLLLLLLLLMMMMMMMMMM
+   MMMMMMM        MMMMMMMMMMML      MMMMMMMK   MMMMMMMMMMMMMMMMMMMMMMMMML LMMMMMMMMMMMMMMMMMMMMMMMMMMMM 
+   MMMMMMM          LLMMMMMMMMML    MMMMMMMK     LLMMMMMMMMMMMMMMMMMMMMML LMMMMMMMMMMMMMMMMMMMMMMMMMML  
+   MMMMMMM             MMMMMMMMMML  MMMMMMMK         KLMMMMMMMMMMMMMMMMML LMMMMMMMMMMMMMMMMMMMMMMMLK    
+                                                                                                            
+                                                                                                                                                                                                                                                                                                                        
+
+
+Scanning with Keeping Infrastructure as Code Secure 2.1.20
+
+
+
+
+
+Variable Without Type, Severity: INFO, Results: 1
+Description: All variables should contain a valid type.
+Platform: Terraform
+CWE: 710
+Risk Score: 0.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/fc5109bf-01fd-49fb-8bde-4492b543c34a
+
+	[1]: ../../../../terragoat/terraform/azure/variables.tf:12
+
+		011: 
+		012: variable "environment" {
+		013:   default     = "dev"
+
+
+Variable Without Description, Severity: INFO, Results: 1
+Description: All variables should contain a valid description.
+Platform: Terraform
+CWE: 710
+Risk Score: 0.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/2a153952-2544-4687-bcc9-cc8fea814a9b
+
+	[1]: ../../../../terragoat/terraform/azure/variables.tf:7
+
+		006: 
+		007: variable "location" {
+		008:   type    = string
+
+
+SQL Server Alert Email Disabled, Severity: INFO, Results: 8
+Description: SQL Server alert email should be enabled
+Platform: Terraform
+CWE: 778
+Risk Score: 0.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/55975007-f6e7-4134-83c3-298f1fe4b519
+
+	[1]: ../../../../terragoat/terraform/azure/mssql.tf:209
+
+		208: 
+		209: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy5" {
+		210:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[2]: ../../../../terragoat/terraform/azure/mssql.tf:153
+
+		152: 
+		153: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy1" {
+		154:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[3]: ../../../../terragoat/terraform/azure/mssql.tf:167
+
+		166: 
+		167: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy2" {
+		168:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[4]: ../../../../terragoat/terraform/azure/mssql.tf:195
+
+		194: 
+		195: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy4" {
+		196:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[5]: ../../../../terragoat/terraform/azure/mssql.tf:236
+
+		235: 
+		236: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy7" {
+		237:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[6]: ../../../../terragoat/terraform/azure/mssql.tf:181
+
+		180: 
+		181: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy3" {
+		182:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[7]: ../../../../terragoat/terraform/azure/mssql.tf:222
+
+		221: 
+		222: resource "azurerm_mssql_server_security_alert_policy" "alertpolicy6" {
+		223:   resource_group_name        = azurerm_resource_group.example.name
+
+
+	[8]: ../../../../terragoat/terraform/azure/sql.tf:31
+
+		030: 
+		031: resource "azurerm_mssql_server_security_alert_policy" "example" {
+		032:   resource_group_name        = azurerm_resource_group.example.name
+
+
+Name Is Not Snake Case, Severity: INFO, Results: 3
+Description: All names should follow snake case pattern.
+Platform: Terraform
+CWE: 710
+Risk Score: 0.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/1e434b25-8763-4b00-a5ca-ca03b7abbb66
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:22
+
+		021: 
+		022: resource azurerm_app_service "app-service1" {
+		023:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+	[2]: ../../../../terragoat/terraform/azure/policies.tf:1
+
+		001: resource "azurerm_policy_definition" "policy-res" {
+		002:   name         = "terragoat-policy-${var.environment}"
+		003:   policy_type  = "Custom"
+
+
+	[3]: ../../../../terragoat/terraform/azure/app_service.tf:43
+
+		042: 
+		043: resource azurerm_app_service "app-service2" {
+		044:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+Virtual Network with DDoS Protection Plan disabled, Severity: LOW, Results: 1
+Description: Virtual Network should have DDoS Protection Plan enabled
+Platform: Terraform
+CWE: 693
+Risk Score: 3.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/b4cc2c52-34a6-4b43-b57c-4bdeb4514a5a
+
+	[1]: ../../../../terragoat/terraform/azure/networking.tf:1
+
+		001: resource "azurerm_virtual_network" "example" {
+		002:   name                = "terragoat-vn-${var.environment}"
+		003:   address_space       = ["10.0.0.0/16"]
+
+
+Small Activity Log Retention Period, Severity: LOW, Results: 1
+Description: Ensure that Activity Log Retention is set 365 days or greater
+Platform: Terraform
+CWE: 778
+Risk Score: 2.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/2b856bf9-8e8c-4005-875f-303a8cba3918
+
+	[1]: ../../../../terragoat/terraform/azure/logging.tf:8
+
+		007:     enabled = true
+		008:     days    = 30
+		009:   }
+
+
+PostgreSQL Server Infrastructure Encryption Disabled, Severity: LOW, Results: 1
+Description: PostgreSQL Server Infrastructure Encryption should be enabled
+Platform: Terraform
+CWE: 311
+Risk Score: 2.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/6425c98b-ca4e-41fe-896a-c78772c131f8
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:73
+
+		072: 
+		073: resource "azurerm_postgresql_server" "example" {
+		074:   name                         = "terragoat-postgresql-${var.environment}${random_integer.rnd_int.result}"
+
+
+Geo Redundancy Is Disabled, Severity: LOW, Results: 1
+Description: Make sure that on PostgreSQL Geo Redundant Backups is enabled
+Platform: Terraform
+CWE: 754
+Risk Score: 2.5
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/8b042c30-e441-453f-b162-7696982ebc58
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:80
+
+		079:   backup_retention_days        = 7
+		080:   geo_redundant_backup_enabled = false
+		081:   auto_grow_enabled            = true
+
+
+Dashboard Is Enabled, Severity: LOW, Results: 1
+Description: Check if the Kubernetes Dashboard is enabled.
+Platform: Terraform
+CWE: 779
+Risk Score: 4.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/61c3cb8b-0715-47e4-b788-86dde40dd2db
+
+	[1]: ../../../../terragoat/terraform/azure/aks.tf:19
+
+		018:     kube_dashboard {
+		019:       enabled = true
+		020:     }
+
+
+App Service Managed Identity Disabled, Severity: LOW, Results: 2
+Description: Azure App Service should have managed identity enabled
+Platform: Terraform
+CWE: 285
+Risk Score: 2.6
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/b61cce4b-0cc4-472b-8096-15617a6d769b
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:22
+
+		021: 
+		022: resource azurerm_app_service "app-service1" {
+		023:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+	[2]: ../../../../terragoat/terraform/azure/app_service.tf:43
+
+		042: 
+		043: resource azurerm_app_service "app-service2" {
+		044:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+AKS Uses Azure Policies Add-On Disabled, Severity: LOW, Results: 1
+Description: Azure Container Service (AKS) should use Azure Policies Add-On
+Platform: Terraform
+CWE: 710
+Risk Score: 3.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/43789711-161b-4708-b5bb-9d1c626f7492
+
+	[1]: ../../../../terragoat/terraform/azure/aks.tf:14
+
+		013:   }
+		014:   addon_profile {
+		015:     oms_agent {
+
+
+AKS Network Policy Misconfigured, Severity: LOW, Results: 1
+Description: Azure Kubernetes Service should have the proper network policy configuration to ensure the principle of least privileges, which means that 'network_profile.network_policy' should be defined
+Platform: Terraform
+CWE: 285
+Risk Score: 2.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/f5342045-b935-402d-adf1-8dbbd09c0eef
+
+	[1]: ../../../../terragoat/terraform/azure/aks.tf:1
+
+		001: resource azurerm_kubernetes_cluster "k8s_cluster" {
+		002:   dns_prefix          = "terragoat-${var.environment}"
+		003:   location            = var.location
+
+
+AKS Disk Encryption Set ID Undefined, Severity: LOW, Results: 1
+Description: Azure Container Service (AKS) should use Disk Encryption Set ID in supported types of disk
+Platform: Terraform
+CWE: 311
+Risk Score: 2.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/b17d8bb8-4c08-4785-867e-cb9e62a622aa
+
+	[1]: ../../../../terragoat/terraform/azure/aks.tf:1
+
+		001: resource azurerm_kubernetes_cluster "k8s_cluster" {
+		002:   dns_prefix          = "terragoat-${var.environment}"
+		003:   location            = var.location
+
+
+Web App Accepting Traffic Other Than HTTPS, Severity: MEDIUM, Results: 1
+Description: Web app should only accept HTTPS traffic in Azure Web App Service.
+Platform: Terraform
+CWE: 319
+Risk Score: 6.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/11e9a948-c6c3-4a0f-8dcf-b5cf1763cdbe
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:27
+
+		026:   resource_group_name = azurerm_resource_group.example.name
+		027:   https_only          = false
+		028:   site_config {
+
+
+WAF Is Disabled For Azure Application Gateway, Severity: MEDIUM, Results: 1
+Description: Check if Web Application Firewall is disabled or not configured for Azure's Application Gateway.
+Platform: Terraform
+CWE: 693
+Risk Score: 4.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/2e48d91c-50e4-45c8-9312-27b625868a72
+
+	[1]: ../../../../terragoat/terraform/azure/application_gateway.tf:1
+
+		001: resource "azurerm_application_gateway" "network" {
+		002:   name                = "example-appgateway"
+		003:   resource_group_name = "example-resourceGroup"
+
+
+Vault Auditing Disabled, Severity: MEDIUM, Results: 1
+Description: Ensure that logging for Azure KeyVault is 'Enabled'
+Platform: Terraform
+CWE: 778
+Risk Score: 6.4
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/38c71c00-c177-4cd7-8d36-cd1007cdb190
+
+	[1]: ../../../../terragoat/terraform/azure/key_vault.tf:1
+
+		001: resource "azurerm_key_vault" "example" {
+		002:   name                = "terragoat-key-${var.environment}${random_integer.rnd_int.result}"
+		003:   location            = azurerm_resource_group.example.location
+
+
+Trusted Microsoft Services Not Enabled, Severity: MEDIUM, Results: 3
+Description: Trusted Microsoft Services should be enabled for Storage Account access
+Platform: Terraform
+CWE: 284
+Risk Score: 5.2
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/5400f379-a347-4bdd-a032-446465fdcc6f
+
+	[1]: ../../../../terragoat/terraform/azure/mssql.tf:1
+
+		001: resource "azurerm_storage_account" "security_storage_account" {
+		002:   name                      = "securitystorageaccount-${var.environment}${random_integer.rnd_int.result}"
+		003:   resource_group_name       = azurerm_resource_group.example.name
+
+
+	[2]: ../../../../terragoat/terraform/azure/storage.tf:68
+
+		067:   ip_rules       = ["127.0.0.1"]
+		068:   bypass         = ["Metrics"]
+		069: }
+
+
+	[3]: ../../../../terragoat/terraform/azure/storage.tf:23
+
+		022: 
+		023: resource "azurerm_storage_account" "example" {
+		024:   name                     = "tgsa${var.environment}${random_integer.rnd_int.result}"
+
+
+Storage Account Not Forcing HTTPS, Severity: MEDIUM, Results: 1
+Description: Storage Accounts should enforce the use of HTTPS
+Platform: Terraform
+CWE: 319
+Risk Score: 6.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/12944ec4-1fa0-47be-8b17-42a034f937c2
+
+	[1]: ../../../../terragoat/terraform/azure/storage.tf:23
+
+		022: 
+		023: resource "azurerm_storage_account" "example" {
+		024:   name                     = "tgsa${var.environment}${random_integer.rnd_int.result}"
+
+
+Small Flow Logs Retention Period, Severity: MEDIUM, Results: 2
+Description: Flow logs enable capturing information about IP traffic flowing in and out of the network security groups. Network Security Group Flow Logs must be enabled with retention period greater than or equal to 90 days. This is important, because these logs are used to check for anomalies and give information of suspected breaches
+Platform: Terraform
+CWE: 778
+Risk Score: 5.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/7750fcca-dd03-4d38-b663-4b70289bcfd4
+
+	[1]: ../../../../terragoat/terraform/azure/networking.tf:133
+
+		132:     enabled = false
+		133:     days    = 10
+		134:   }
+
+
+	[2]: ../../../../terragoat/terraform/azure/networking.tf:132
+
+		131:   retention_policy {
+		132:     enabled = false
+		133:     days    = 10
+
+
+Security Center Pricing Tier Is Not Standard, Severity: MEDIUM, Results: 1
+Description: Make sure that the 'Standard' pricing tiers were selected.
+Platform: Terraform
+CWE: 665
+Risk Score: 5.4
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/819d50fd-1cdf-45c3-9936-be408aaad93e
+
+	[1]: ../../../../terragoat/terraform/azure/security_center.tf:2
+
+		001: resource azurerm_security_center_subscription_pricing "pricing" {
+		002:   tier = "Free"
+		003: }
+
+
+Secret Expiration Not Set, Severity: MEDIUM, Results: 1
+Description: Make sure that for all secrets the expiration date is set
+Platform: Terraform
+CWE: 521
+Risk Score: 4.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/dfa20ffa-f476-428f-a490-424b41e91c7f
+
+	[1]: ../../../../terragoat/terraform/azure/key_vault.tf:58
+
+		057: 
+		058: resource "azurerm_key_vault_secret" "secret" {
+		059:   key_vault_id = azurerm_key_vault.example.id
+
+
+SSL Enforce Disabled, Severity: MEDIUM, Results: 1
+Description: Make sure that for PosgreSQL, the 'Enforce SSL connection' is set to 'ENABLED'
+Platform: Terraform
+CWE: 319
+Risk Score: 5.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/0437633b-daa6-4bbc-8526-c0d2443b946e
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:85
+
+		084:   version                      = "9.5"
+		085:   ssl_enforcement_enabled      = false
+		086:   tags = {
+
+
+SSH Is Exposed To The Internet, Severity: MEDIUM, Results: 1
+Description: Port 22 (SSH) is exposed to the internet
+Platform: Terraform
+CWE: 668
+Risk Score: 5.2
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/3e3c175e-aadf-4e2b-a464-3fdac5748d24
+
+	[1]: ../../../../terragoat/terraform/azure/networking.tf:82
+
+		081:     source_port_range          = "*"
+		082:     destination_port_range     = "22-22"
+		083:     destination_address_prefix = "*"
+
+
+SQL Server Auditing Disabled, Severity: MEDIUM, Results: 1
+Description: Make sure that for SQL Servers, 'Auditing' is set to 'On'
+Platform: Terraform
+CWE: 778
+Risk Score: 6.4
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/f7e296b0-6660-4bc5-8f87-22ac4a815edf
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:9
+
+		008: 
+		009: resource "azurerm_sql_server" "example" {
+		010:   name                         = "terragoat-sqlserver-${var.environment}${random_integer.rnd_int.result}"
+
+
+Role Definition Allows Custom Role Creation, Severity: MEDIUM, Results: 1
+Description: Role Definition should not allow custom role creation (Microsoft.Authorization/roleDefinitions/write)
+Platform: Terraform
+CWE: 284
+Risk Score: 6.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/3fa5900f-9aac-4982-96b2-a6143d9c99fb
+
+	[1]: ../../../../terragoat/terraform/azure/roles.tf:9
+
+		008:   permissions {
+		009:     actions     = ["*"]
+		010:     not_actions = []
+
+
+PostgreSQL Server Without Connection Throttling, Severity: MEDIUM, Results: 1
+Description: Ensure that Connection Throttling is set for the PostgreSQL server
+Platform: Terraform
+CWE: 770
+Risk Score: 4.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/2b3c671f-1b76-4741-8789-ed1fe0785dc4
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:102
+
+		101:   server_name         = azurerm_postgresql_server.example.name
+		102:   value               = "off"
+		103: }
+
+
+PostgreSQL Server Threat Detection Policy Disabled, Severity: MEDIUM, Results: 1
+Description: PostgreSQL Server Threat Detection Policy should be enabled
+Platform: Terraform
+CWE: 665
+Risk Score: 5.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/c407c3cf-c409-4b29-b590-db5f4138d332
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:73
+
+		072: 
+		073: resource "azurerm_postgresql_server" "example" {
+		074:   name                         = "terragoat-postgresql-${var.environment}${random_integer.rnd_int.result}"
+
+
+PostgreSQL Log Checkpoints Disabled, Severity: MEDIUM, Results: 1
+Description: Make sure that for Postgre SQL Database Server, parameter 'log_checkpoints' is set to 'ON'
+Platform: Terraform
+CWE: 778
+Risk Score: 6.4
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/3790d386-be81-4dcf-9850-eaa7df6c10d9
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:109
+
+		108:   server_name         = azurerm_postgresql_server.example.name
+		109:   value               = "off"
+		110: }
+
+
+Network Watcher Flow Disabled, Severity: MEDIUM, Results: 1
+Description: Check if enable field in the resource azurerm_network_watcher_flow_log is false.
+Platform: Terraform
+CWE: 779
+Risk Score: 6.4
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/b90842e5-6779-44d4-9760-972f4c03ba1c
+
+	[1]: ../../../../terragoat/terraform/azure/networking.tf:126
+
+		125: resource azurerm_network_watcher_flow_log "flow_log" {
+		126:   enabled                   = false
+		127:   network_security_group_id = azurerm_network_security_group.bad_sg.id
+
+
+MySQL SSL Connection Disabled, Severity: MEDIUM, Results: 1
+Description: Make sure that for MySQL Database Server, 'Enforce SSL connection' is enabled
+Platform: Terraform
+CWE: 319
+Risk Score: 5.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/73e42469-3a86-4f39-ad78-098f325b4e9f
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:60
+
+		059:   public_network_access_enabled     = true
+		060:   ssl_enforcement_enabled           = false
+		061:   tags = {
+
+
+MSSQL Server Database With Alerts Disabled, Severity: MEDIUM, Results: 8
+Description: All Alerts should be enabled in MSSQL Database Server SecurityAlerts Policy Properties
+Platform: Terraform
+CWE: 778
+Risk Score: 3.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/25cd1853-7e80-4106-9ac3-03f8636c25be
+
+	[1]: ../../../../terragoat/terraform/azure/mssql.tf:187
+
+		186:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		187:   disabled_alerts = [
+		188:     "Sql_Injection",
+
+
+	[2]: ../../../../terragoat/terraform/azure/mssql.tf:215
+
+		214:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		215:   disabled_alerts = [
+		216:     "Sql_Injection",
+
+
+	[3]: ../../../../terragoat/terraform/azure/mssql.tf:242
+
+		241:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		242:   disabled_alerts = [
+		243:     "Sql_Injection",
+
+
+	[4]: ../../../../terragoat/terraform/azure/sql.tf:37
+
+		036:   storage_account_access_key = azurerm_storage_account.example.primary_access_key
+		037:   disabled_alerts = [
+		038:     "Sql_Injection",
+
+
+	[5]: ../../../../terragoat/terraform/azure/mssql.tf:201
+
+		200:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		201:   disabled_alerts = [
+		202:     "Sql_Injection",
+
+
+	[6]: ../../../../terragoat/terraform/azure/mssql.tf:228
+
+		227:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		228:   disabled_alerts = [
+		229:     "Sql_Injection",
+
+
+	[7]: ../../../../terragoat/terraform/azure/mssql.tf:159
+
+		158:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		159:   disabled_alerts = [
+		160:     "Sql_Injection",
+
+
+	[8]: ../../../../terragoat/terraform/azure/mssql.tf:173
+
+		172:   storage_account_access_key = azurerm_storage_account.security_storage_account.primary_access_key
+		173:   disabled_alerts = [
+		174:     "Sql_Injection",
+
+
+MSSQL Server Auditing Disabled, Severity: MEDIUM, Results: 7
+Description: Make sure that for MSSQL Servers, 'Auditing' is set to 'On'
+Platform: Terraform
+CWE: 778
+Risk Score: 6.4
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/609839ae-bd81-4375-9910-5bce72ae7b92
+
+	[1]: ../../../../terragoat/terraform/azure/mssql.tf:96
+
+		095: 
+		096: resource "azurerm_mssql_server" "mssql5" {
+		097:   name                         = "mssql5-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[2]: ../../../../terragoat/terraform/azure/mssql.tf:39
+
+		038: 
+		039: resource "azurerm_mssql_server" "mssql2" {
+		040:   name                         = "mssql2-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[3]: ../../../../terragoat/terraform/azure/mssql.tf:115
+
+		114: 
+		115: resource "azurerm_mssql_server" "mssql6" {
+		116:   name                         = "mssql6-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[4]: ../../../../terragoat/terraform/azure/mssql.tf:58
+
+		057: 
+		058: resource "azurerm_mssql_server" "mssql3" {
+		059:   name                         = "mssql3-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[5]: ../../../../terragoat/terraform/azure/mssql.tf:20
+
+		019: 
+		020: resource "azurerm_mssql_server" "mssql1" {
+		021:   name                         = "terragoat-mssql1-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[6]: ../../../../terragoat/terraform/azure/mssql.tf:134
+
+		133: 
+		134: resource "azurerm_mssql_server" "mssql7" {
+		135:   name                         = "mssql7-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[7]: ../../../../terragoat/terraform/azure/mssql.tf:77
+
+		076: 
+		077: resource "azurerm_mssql_server" "mssql4" {
+		078:   name                         = "mssql4-${var.environment}${random_integer.rnd_int.result}"
+
+
+Key Vault Secrets Content Type Undefined, Severity: MEDIUM, Results: 1
+Description: Key Vault Secrets should have set Content Type
+Platform: Terraform
+CWE: 665
+Risk Score: 5.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/f8e08a38-fc6e-4915-abbe-a7aadf1d59ef
+
+	[1]: ../../../../terragoat/terraform/azure/key_vault.tf:58
+
+		057: 
+		058: resource "azurerm_key_vault_secret" "secret" {
+		059:   key_vault_id = azurerm_key_vault.example.id
+
+
+Key Expiration Not Set, Severity: MEDIUM, Results: 1
+Description: Make sure that for all keys the expiration date is set
+Platform: Terraform
+CWE: 521
+Risk Score: 5.2
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/4d080822-5ee2-49a4-8984-68f3d4c890fc
+
+	[1]: ../../../../terragoat/terraform/azure/key_vault.tf:33
+
+		032: 
+		033: resource "azurerm_key_vault_key" "generated" {
+		034:   name         = "terragoat-generated-certificate-${var.environment}"
+
+
+Encryption On Managed Disk Disabled, Severity: MEDIUM, Results: 1
+Description: Ensure that the encryption is active on the disk
+Platform: Terraform
+CWE: 311
+Risk Score: 5.5
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/a99130ab-4c0e-43aa-97f8-78d4fcb30024
+
+	[1]: ../../../../terragoat/terraform/azure/storage.tf:9
+
+		008:   encryption_settings {
+		009:     enabled = false
+		010:   }
+
+
+Email Alerts Disabled, Severity: MEDIUM, Results: 1
+Description: Make sure that alerts notifications are set to 'On' in the Azure Security Center Contact
+Platform: Terraform
+CWE: 778
+Risk Score: 5.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/9db38e87-f6aa-4b5e-a1ec-7266df259409
+
+	[1]: ../../../../terragoat/terraform/azure/security_center.tf:6
+
+		005: resource azurerm_security_center_contact "contact" {
+		006:   alert_notifications = false
+		007:   alerts_to_admins    = false
+
+
+Azure Instance Using Basic Authentication, Severity: MEDIUM, Results: 1
+Description: Azure Instances should use SSH Key instead of basic authentication
+Platform: Terraform
+CWE: 284
+Risk Score: 5.7
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/dafe30ec-325d-4516-85d1-e8e6776f012c
+
+	[1]: ../../../../terragoat/terraform/azure/instance.tf:17
+
+		016:   size                            = "Standard_F2"
+		017:   disable_password_authentication = false
+		018:   source_image_reference {
+
+
+Azure App Service Client Certificate Disabled, Severity: MEDIUM, Results: 2
+Description: Azure App Service client certificate should be enabled
+Platform: Terraform
+CWE: 295
+Risk Score: 6.2
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/a81573f9-3691-4d83-88a0-7d4af63e17a3
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:43
+
+		042: 
+		043: resource azurerm_app_service "app-service2" {
+		044:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+	[2]: ../../../../terragoat/terraform/azure/app_service.tf:22
+
+		021: 
+		022: resource azurerm_app_service "app-service1" {
+		023:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+App Service Not Using Latest TLS Encryption Version, Severity: MEDIUM, Results: 1
+Description: Ensure App Service is using the latest version of TLS encryption
+Platform: Terraform
+CWE: 326
+Risk Score: 5.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/b7b9d1c7-2d3b-49b4-b867-ebbe68d0b643
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:29
+
+		028:   site_config {
+		029:     min_tls_version = "1.1"
+		030:   }
+
+
+App Service HTTP2 Disabled, Severity: MEDIUM, Results: 2
+Description: App Service should have 'http2_enabled' enabled
+Platform: Terraform
+CWE: 311
+Risk Score: 4.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/525b53be-62ed-4244-b4df-41aecfcb4071
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:28
+
+		027:   https_only          = false
+		028:   site_config {
+		029:     min_tls_version = "1.1"
+
+
+	[2]: ../../../../terragoat/terraform/azure/app_service.tf:43
+
+		042: 
+		043: resource azurerm_app_service "app-service2" {
+		044:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+App Service Authentication Disabled, Severity: MEDIUM, Results: 2
+Description: Azure App Service authentication settings should be enabled
+Platform: Terraform
+CWE: 285
+Risk Score: 7.0
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/c7fc1481-2899-4490-bbd8-544a3a61a2f3
+
+	[1]: ../../../../terragoat/terraform/azure/app_service.tf:22
+
+		021: 
+		022: resource azurerm_app_service "app-service1" {
+		023:   app_service_plan_id = azurerm_app_service_plan.example.id
+
+
+	[2]: ../../../../terragoat/terraform/azure/app_service.tf:51
+
+		050:   auth_settings {
+		051:     enabled = false
+		052:   }
+
+
+AKS RBAC Disabled, Severity: MEDIUM, Results: 1
+Description: Azure Container Service (AKS) instance should have role-based access control (RBAC) enabled
+Platform: Terraform
+CWE: 285
+Risk Score: 6.2
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/86f92117-eed8-4614-9c6c-b26da20ff37f
+
+	[1]: ../../../../terragoat/terraform/azure/aks.tf:23
+
+		022:   role_based_access_control {
+		023:     enabled = false
+		024:   }
+
+
+AKS Private Cluster Disabled, Severity: MEDIUM, Results: 1
+Description: Azure Kubernetes Service (AKS) API should not be exposed to the internet
+Platform: Terraform
+CWE: 732
+Risk Score: 4.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/599318f2-6653-4569-9e21-041d06c63a89
+
+	[1]: ../../../../terragoat/terraform/azure/aks.tf:1
+
+		001: resource azurerm_kubernetes_cluster "k8s_cluster" {
+		002:   dns_prefix          = "terragoat-${var.environment}"
+		003:   location            = var.location
+
+
+AD Admin Not Configured For SQL Server, Severity: MEDIUM, Results: 1
+Description: The Active Directory Administrator is not configured for a SQL server
+Platform: Terraform
+CWE: 732
+Risk Score: 5.9
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/a3a055d2-9a2e-4cc9-b9fb-12850a1a3a4b
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:9
+
+		008: 
+		009: resource "azurerm_sql_server" "example" {
+		010:   name                         = "terragoat-sqlserver-${var.environment}${random_integer.rnd_int.result}"
+
+
+RDP Is Exposed To The Internet, Severity: HIGH, Results: 1
+Description: Port 3389 (Remote Desktop) is exposed to the internet
+Platform: Terraform
+CWE: 732
+Risk Score: 7.7
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/efbf6449-5ec5-4cfe-8f15-acc51e0d787c
+
+	[1]: ../../../../terragoat/terraform/azure/networking.tf:94
+
+		093:     source_port_range          = "*"
+		094:     destination_port_range     = "3389-3389"
+		095:     destination_address_prefix = "*"
+
+
+Passwords And Secrets - Generic Password, Severity: HIGH, Results: 9
+Description: Query to find passwords and secrets in infrastructure code.
+Platform: Common
+CWE: 798
+Risk Score: 7.8
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/common-queries/a88baa34-e2ad-44ea-ad6f-8cac87bc7c71
+
+	[1]: ../../../../terragoat/terraform/azure/mssql.tf:83
+
+		082:   administrator_login          = "missadministrator"
+		083:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		084:   tags = {
+
+
+	[2]: ../../../../terragoat/terraform/azure/sql.tf:15
+
+		014:   administrator_login          = "ariel"
+		015:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		016:   tags = merge({
+
+
+	[3]: ../../../../terragoat/terraform/azure/mssql.tf:102
+
+		101:   administrator_login          = "missadministrator"
+		102:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		103:   tags = {
+
+
+	[4]: ../../../../terragoat/terraform/azure/mssql.tf:26
+
+		025:   administrator_login          = "missadministrator"
+		026:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		027:   tags = {
+
+
+	[5]: ../../../../terragoat/terraform/azure/mssql.tf:64
+
+		063:   administrator_login          = "missadministrator"
+		064:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		065:   tags = {
+
+
+	[6]: ../../../../terragoat/terraform/azure/sql.tf:83
+
+		082:   administrator_login          = "terragoat"
+		083:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		084:   version                      = "9.5"
+
+
+	[7]: ../../../../terragoat/terraform/azure/mssql.tf:45
+
+		044:   administrator_login          = "missadministrator"
+		045:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		046:   tags = {
+
+
+	[8]: ../../../../terragoat/terraform/azure/mssql.tf:121
+
+		120:   administrator_login          = "missadministrator"
+		121:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		122:   tags = {
+
+
+	[9]: ../../../../terragoat/terraform/azure/mssql.tf:140
+
+		139:   administrator_login          = "missadministrator"
+		140:   administrator_login_password = <SECRET-MASKED-ON-PURPOSE>
+		141:   tags = {
+
+
+MySQL Server Public Access Enabled, Severity: HIGH, Results: 1
+Description: MySQL Server public access should be disabled
+Platform: Terraform
+CWE: 732
+Risk Score: 7.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/f118890b-2468-42b1-9ce9-af35146b425b
+
+	[1]: ../../../../terragoat/terraform/azure/sql.tf:59
+
+		058:   infrastructure_encryption_enabled = true
+		059:   public_network_access_enabled     = true
+		060:   ssl_enforcement_enabled           = false
+
+
+MSSQL Server Public Network Access Enabled, Severity: HIGH, Results: 7
+Description: MSSQL Server public network access should be disabled
+Platform: Terraform
+CWE: 732
+Risk Score: 7.1
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/ade36cf4-329f-4830-a83d-9db72c800507
+
+	[1]: ../../../../terragoat/terraform/azure/mssql.tf:39
+
+		038: 
+		039: resource "azurerm_mssql_server" "mssql2" {
+		040:   name                         = "mssql2-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[2]: ../../../../terragoat/terraform/azure/mssql.tf:20
+
+		019: 
+		020: resource "azurerm_mssql_server" "mssql1" {
+		021:   name                         = "terragoat-mssql1-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[3]: ../../../../terragoat/terraform/azure/mssql.tf:115
+
+		114: 
+		115: resource "azurerm_mssql_server" "mssql6" {
+		116:   name                         = "mssql6-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[4]: ../../../../terragoat/terraform/azure/mssql.tf:58
+
+		057: 
+		058: resource "azurerm_mssql_server" "mssql3" {
+		059:   name                         = "mssql3-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[5]: ../../../../terragoat/terraform/azure/mssql.tf:134
+
+		133: 
+		134: resource "azurerm_mssql_server" "mssql7" {
+		135:   name                         = "mssql7-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[6]: ../../../../terragoat/terraform/azure/mssql.tf:77
+
+		076: 
+		077: resource "azurerm_mssql_server" "mssql4" {
+		078:   name                         = "mssql4-${var.environment}${random_integer.rnd_int.result}"
+
+
+	[7]: ../../../../terragoat/terraform/azure/mssql.tf:96
+
+		095: 
+		096: resource "azurerm_mssql_server" "mssql5" {
+		097:   name                         = "mssql5-${var.environment}${random_integer.rnd_int.result}"
+
+
+Default Azure Storage Account Network Access Is Too Permissive, Severity: HIGH, Results: 2
+Description: Default Azure Storage Account network access should be set to Deny
+Platform: Terraform
+CWE: 285
+Risk Score: 7.5
+Learn more about this vulnerability: https://docs.kics.io/latest/queries/terraform-queries/azure/a5613650-32ec-4975-a305-31af783153ea
+
+	[1]: ../../../../terragoat/terraform/azure/storage.tf:23
+
+		022: 
+		023: resource "azurerm_storage_account" "example" {
+		024:   name                     = "tgsa${var.environment}${random_integer.rnd_int.result}"
+
+
+	[2]: ../../../../terragoat/terraform/azure/mssql.tf:1
+
+		001: resource "azurerm_storage_account" "security_storage_account" {
+		002:   name                      = "securitystorageaccount-${var.environment}${random_integer.rnd_int.result}"
+		003:   resource_group_name       = azurerm_resource_group.example.name
+
+
+
+Results Summary:
+CRITICAL: 0
+HIGH: 20
+MEDIUM: 50
+LOW: 10
+INFO: 13
+TOTAL: 93
+

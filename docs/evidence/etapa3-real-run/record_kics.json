@@ -1,0 +1,55 @@
+{
+  "analyzer": "kics",
+  "target": "terraform/azure",
+  "status": "OK_WITH_FINDINGS",
+  "status_reason": null,
+  "version": "2.1.20",
+  "version_raw": "Keeping Infrastructure as Code Secure 2.1.20",
+  "executable": "/home/runner/tools/bin/kics",
+  "steps": [
+    {
+      "name": "scan",
+      "command": [
+        "/home/runner/tools/bin/kics",
+        "scan",
+        "-p",
+        "/home/runner/terragoat/terraform/azure",
+        "-q",
+        "/home/runner/tools/kics-src/assets/queries",
+        "-o",
+        "/home/runner/real-runs/etapa3-real-1/terraform_azure/kics/raw",
+        "--output-name",
+        "results",
+        "--report-formats",
+        "json",
+        "--no-progress"
+      ],
+      "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/kics",
+      "started_at": "2026-10-16T11:16:40.607385Z",
+      "duration_seconds": 57.937,
+      "exit_code": 50,
+      "timed_out": false,
+      "spawn_error": null,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_file": "terraform_azure/kics/logs/scan.stdout.txt",
+      "stderr_file": "terraform_azure/kics/logs/scan.stderr.txt"
+    }
+  ],
+  "report_files": [
+    {
+      "path": "terraform_azure/kics/raw/results.json",
+      "sha256": "c9a52c662a3ad934948d63a4a4c0e7c797a47d6cd28a806ba511bedcb2927d0c",
+      "size_bytes": 92960
+    }
+  ],
+  "n_source_records": 93,
+  "n_findings": 93,
+  "n_diagnostics": 0,
+  "n_skipped": 0,
+  "issues": [],
+  "warnings": [],
+  "started_at": "2026-10-16T11:16:40.542829Z",
+  "finished_at": "2026-10-16T11:17:38.554136Z",
+  "duration_seconds": 58.011
+}

@@ -1,0 +1,394 @@
+{
+  "manifest_version": "0.1-etapa3",
+  "run_id": "etapa3-real-1",
+  "framework_version": "0.1.0",
+  "started_at": "2026-10-16T11:16:32.090636+00:00",
+  "finished_at": "2026-10-16T11:18:23.632573+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v139-x86_64-with-glibc2.39"
+  },
+  "settings": {
+    "repo_path": "/home/runner/terragoat",
+    "targets": [
+      "terraform/azure"
+    ],
+    "output_dir": "/home/runner/real-runs",
+    "max_output_bytes": 5000000,
+    "max_report_bytes": 100000000,
+    "analyzers": {
+      "checkov": {
+        "enabled": true,
+        "executable": null,
+        "timeout_seconds": 400.0,
+        "version_timeout_seconds": 30.0,
+        "extra_args": [],
+        "options": {}
+      },
+      "tfsec": {
+        "enabled": true,
+        "executable": null,
+        "timeout_seconds": 200.0,
+        "version_timeout_seconds": 30.0,
+        "extra_args": [],
+        "options": {}
+      },
+      "kics": {
+        "enabled": true,
+        "executable": null,
+        "timeout_seconds": 400.0,
+        "version_timeout_seconds": 30.0,
+        "extra_args": [],
+        "options": {
+          "queries_path": "/home/runner/tools/kics-src/assets/queries"
+        }
+      },
+      "terrascan": {
+        "enabled": true,
+        "executable": null,
+        "timeout_seconds": 45.0,
+        "version_timeout_seconds": 30.0,
+        "extra_args": [],
+        "options": {}
+      },
+      "terraform_validate": {
+        "enabled": true,
+        "executable": null,
+        "timeout_seconds": 120.0,
+        "version_timeout_seconds": 30.0,
+        "extra_args": [],
+        "options": {}
+      }
+    }
+  },
+  "analyzers_selected": [
+    "checkov",
+    "tfsec",
+    "kics",
+    "terrascan",
+    "terraform_validate"
+  ],
+  "analyzers_disabled_in_config": [],
+  "targets": [
+    {
+      "label": "terraform/azure",
+      "path": "/home/runner/terragoat/terraform/azure",
+      "git_commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "git_dirty": false,
+      "terraform_files": [
+        {
+          "path": "aks.tf",
+          "sha256": "15b64665afc0067b97bec93e762bb21238ad5ef4c82d8496c783ffcb92238a49",
+          "size_bytes": 1004
+        },
+        {
+          "path": "app_service.tf",
+          "sha256": "2334ccf72526a37c3fcfe0012ae82c9459d15feeb292282c1a7815ab64e3d097",
+          "size_bytes": 2382
+        },
+        {
+          "path": "application_gateway.tf",
+          "sha256": "33feb153207c06422c333e7e811515ea39609ee1a5170b64f5db248bf79c29e8",
+          "size_bytes": 2070
+        },
+        {
+          "path": "instance.tf",
+          "sha256": "517ef1884cdf992424c01d788fa036533128cc2517dff503647113cda573db5a",
+          "size_bytes": 2566
+        },
+        {
+          "path": "key_vault.tf",
+          "sha256": "a537de321a957e733f74b2ae80a3515bb87cb21ec6275be30736b5dddc50afdd",
+          "size_bytes": 2507
+        },
+        {
+          "path": "logging.tf",
+          "sha256": "e545d63c8e29f32169d9ad5c0b26e39db9de31e14fce3c0299314a7f75bd9a46",
+          "size_bytes": 303
+        },
+        {
+          "path": "mssql.tf",
+          "sha256": "fae35d22d462030e05cda465e6a557725c72157ac2471d3aa4d8894160dd69ae",
+          "size_bytes": 11183
+        },
+        {
+          "path": "networking.tf",
+          "sha256": "2adeb19ea8362e001cd182d30038420a1ee8b1957dbd360e0ab6f78cd4f2d59c",
+          "size_bytes": 5573
+        },
+        {
+          "path": "policies.tf",
+          "sha256": "e2b05b9752d012d94009bc62602f611ce9326addd4f03a0dbb18cdd05d3785e5",
+          "size_bytes": 1324
+        },
+        {
+          "path": "provider.tf",
+          "sha256": "cdb0625cfad598812bfcdfb4e9ab1af1ae37f9caf48e43c8939270fb731237e9",
+          "size_bytes": 216
+        },
+        {
+          "path": "random.tf",
+          "sha256": "00bd9ac9befe03a16b3f6df0683bc4fd072757ffe127cb454644f3d203c23b97",
+          "size_bytes": 71
+        },
+        {
+          "path": "resource_group.tf",
+          "sha256": "bc4f607c404d63c2ca62f5966e92ee922cbf28912a4f47f3c3645cd6fd90e6fd",
+          "size_bytes": 549
+        },
+        {
+          "path": "roles.tf",
+          "sha256": "81e2411d8f58bb3a18e02b14714b53721eeec6da7ae586a129b0ee3ee344bcdb",
+          "size_bytes": 409
+        },
+        {
+          "path": "security_center.tf",
+          "sha256": "852aad1e328a563f96ebbe8b057878568404e4dafb044c65354018704dace351",
+          "size_bytes": 240
+        },
+        {
+          "path": "sql.tf",
+          "sha256": "78b8f2fae75b8909f02d6ba81495b77f12bd6c9bcfc7b33403ef3cbce7bb683b",
+          "size_bytes": 4472
+        },
+        {
+          "path": "storage.tf",
+          "sha256": "e3cc09ee21061c921dcddcaba9104eda7c629f21fe8ddb7dadf31082fe6cf72e",
+          "size_bytes": 2401
+        },
+        {
+          "path": "variables.tf",
+          "sha256": "b829de444fb18b57fd54764f40d3e379aafa57bd0321eb86369f285e37fa1c60",
+          "size_bytes": 301
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "analyzer": "checkov",
+      "target": "terraform/azure",
+      "status": "OK_WITH_FINDINGS",
+      "status_reason": null,
+      "version": "3.3.29",
+      "version_raw": "3.3.29",
+      "executable": "/usr/local/bin/checkov",
+      "steps": [
+        {
+          "name": "scan",
+          "command": [
+            "/usr/local/bin/checkov",
+            "-d",
+            "/home/runner/terragoat/terraform/azure",
+            "-o",
+            "json",
+            "--output-file-path",
+            "/home/runner/real-runs/etapa3-real-1/terraform_azure/checkov/raw",
+            "--quiet",
+            "--skip-download"
+          ],
+          "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/checkov",
+          "started_at": "2026-10-16T11:16:34.717258Z",
+          "duration_seconds": 4.093,
+          "exit_code": 1,
+          "timed_out": false,
+          "spawn_error": null,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_file": "terraform_azure/checkov/logs/scan.stdout.txt",
+          "stderr_file": "terraform_azure/checkov/logs/scan.stderr.txt"
+        }
+      ],
+      "report_files": [
+        {
+          "path": "terraform_azure/checkov/raw/results_json.json",
+          "sha256": "1d701506c2956f0b9a6083094cc6c4b387c1e1b5eb8986ee430f5024ef82b54c",
+          "size_bytes": 603471
+        }
+      ],
+      "n_source_records": 175,
+      "n_findings": 175,
+      "n_diagnostics": 0,
+      "n_skipped": 0,
+      "issues": [],
+      "warnings": [],
+      "started_at": "2026-10-16T11:16:32.090849Z",
+      "finished_at": "2026-10-16T11:16:38.824139Z",
+      "duration_seconds": 6.733
+    },
+    {
+      "analyzer": "tfsec",
+      "target": "terraform/azure",
+      "status": "OK_WITH_FINDINGS",
+      "status_reason": null,
+      "version": "1.28.14",
+      "version_raw": "v1.28.14",
+      "executable": "/home/runner/tools/bin/tfsec",
+      "steps": [
+        {
+          "name": "scan",
+          "command": [
+            "/home/runner/tools/bin/tfsec",
+            "/home/runner/terragoat/terraform/azure",
+            "--format",
+            "json",
+            "--out",
+            "/home/runner/real-runs/etapa3-real-1/terraform_azure/tfsec/raw/tfsec.json",
+            "--no-color",
+            "--no-module-downloads"
+          ],
+          "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/tfsec",
+          "started_at": "2026-10-16T11:16:39.417211Z",
+          "duration_seconds": 1.119,
+          "exit_code": 1,
+          "timed_out": false,
+          "spawn_error": null,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_file": "terraform_azure/tfsec/logs/scan.stdout.txt",
+          "stderr_file": "terraform_azure/tfsec/logs/scan.stderr.txt"
+        }
+      ],
+      "report_files": [
+        {
+          "path": "terraform_azure/tfsec/raw/tfsec.json",
+          "sha256": "e315c733877f1431027d6f1936721e29bacb22a547cef38b934701d5420adfdd",
+          "size_bytes": 87482
+        }
+      ],
+      "n_source_records": 86,
+      "n_findings": 86,
+      "n_diagnostics": 0,
+      "n_skipped": 0,
+      "issues": [],
+      "warnings": [],
+      "started_at": "2026-10-16T11:16:38.847546Z",
+      "finished_at": "2026-10-16T11:16:40.539535Z",
+      "duration_seconds": 1.692
+    },
+    {
+      "analyzer": "kics",
+      "target": "terraform/azure",
+      "status": "OK_WITH_FINDINGS",
+      "status_reason": null,
+      "version": "2.1.20",
+      "version_raw": "Keeping Infrastructure as Code Secure 2.1.20",
+      "executable": "/home/runner/tools/bin/kics",
+      "steps": [
+        {
+          "name": "scan",
+          "command": [
+            "/home/runner/tools/bin/kics",
+            "scan",
+            "-p",
+            "/home/runner/terragoat/terraform/azure",
+            "-q",
+            "/home/runner/tools/kics-src/assets/queries",
+            "-o",
+            "/home/runner/real-runs/etapa3-real-1/terraform_azure/kics/raw",
+            "--output-name",
+            "results",
+            "--report-formats",
+            "json",
+            "--no-progress"
+          ],
+          "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/kics",
+          "started_at": "2026-10-16T11:16:40.607385Z",
+          "duration_seconds": 57.937,
+          "exit_code": 50,
+          "timed_out": false,
+          "spawn_error": null,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_file": "terraform_azure/kics/logs/scan.stdout.txt",
+          "stderr_file": "terraform_azure/kics/logs/scan.stderr.txt"
+        }
+      ],
+      "report_files": [
+        {
+          "path": "terraform_azure/kics/raw/results.json",
+          "sha256": "c9a52c662a3ad934948d63a4a4c0e7c797a47d6cd28a806ba511bedcb2927d0c",
+          "size_bytes": 92960
+        }
+      ],
+      "n_source_records": 93,
+      "n_findings": 93,
+      "n_diagnostics": 0,
+      "n_skipped": 0,
+      "issues": [],
+      "warnings": [],
+      "started_at": "2026-10-16T11:16:40.542829Z",
+      "finished_at": "2026-10-16T11:17:38.554136Z",
+      "duration_seconds": 58.011
+    },
+    {
+      "analyzer": "terrascan",
+      "target": "terraform/azure",
+      "status": "TIMEOUT",
+      "status_reason": "tempo limite excedido (45.0s); processo encerrado",
+      "version": "1.19.9",
+      "version_raw": "version: v1.19.9",
+      "executable": "/home/runner/tools/bin/terrascan",
+      "steps": [
+        {
+          "name": "scan",
+          "command": [
+            "/home/runner/tools/bin/terrascan",
+            "scan",
+            "-i",
+            "terraform",
+            "-d",
+            "/home/runner/terragoat/terraform/azure",
+            "-o",
+            "json"
+          ],
+          "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/terrascan",
+          "started_at": "2026-10-16T11:17:38.626918Z",
+          "duration_seconds": 45.004,
+          "exit_code": null,
+          "timed_out": true,
+          "spawn_error": null,
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "stdout_file": "terraform_azure/terrascan/logs/scan.stdout.txt",
+          "stderr_file": "terraform_azure/terrascan/logs/scan.stderr.txt"
+        }
+      ],
+      "report_files": [],
+      "n_source_records": null,
+      "n_findings": null,
+      "n_diagnostics": null,
+      "n_skipped": null,
+      "issues": [],
+      "warnings": [],
+      "started_at": "2026-10-16T11:17:38.558762Z",
+      "finished_at": "2026-10-16T11:18:23.631772Z",
+      "duration_seconds": 45.073
+    },
+    {
+      "analyzer": "terraform_validate",
+      "target": "terraform/azure",
+      "status": "UNAVAILABLE",
+      "status_reason": "executável 'terraform' não encontrado",
+      "version": null,
+      "version_raw": null,
+      "executable": null,
+      "steps": [],
+      "report_files": [],
+      "n_source_records": null,
+      "n_findings": null,
+      "n_diagnostics": null,
+      "n_skipped": null,
+      "issues": [],
+      "warnings": [],
+      "started_at": "2026-10-16T11:18:23.632044Z",
+      "finished_at": "2026-10-16T11:18:23.632325Z",
+      "duration_seconds": 0.0
+    }
+  ],
+  "status_counts": {
+    "UNAVAILABLE": 1,
+    "TIMEOUT": 1,
+    "OK_WITH_FINDINGS": 3
+  }
+}

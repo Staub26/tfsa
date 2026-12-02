@@ -1,0 +1,9 @@
+{
+  "analyzer": "terrascan",
+  "target": "terraform/azure",
+  "status": "TIMEOUT",
+  "findings": [],
+  "diagnostics": [],
+  "skipped": [],
+  "warnings": []
+}

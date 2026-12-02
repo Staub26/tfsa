@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Bridgecrew Checkov",
+          "version": "3.4.0",
+          "informationUri": "https://checkov.io",
+          "organization": "Bridgecrew",
+          "rules": [
+            {
+              "id": "CKV_AZURE_59",
+              "name": "Ensure that Storage accounts disallow public access",
+              "shortDescription": {
+                "text": "Ensure that Storage accounts disallow public access"
+              },
+              "fullDescription": {
+                "text": "Ensure that Storage accounts disallow public access"
+              },
+              "helpUri": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/azure-policies/azure-networking-policies/ensure-that-storage-accounts-disallow-public-access",
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "CKV_AZURE_30",
+              "name": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+              "shortDescription": {
+                "text": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CKV_AZURE_59",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Ensure that Storage accounts disallow public access"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "storage.tf"
+                },
+                "region": {
+                  "startLine": 23,
+                  "endLine": 60,
+                  "snippet": {
+                    "text": "  allow_blob_public_access = true"
+                  }
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "azurerm_storage_account.example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CKV_AZURE_30",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sql.tf"
+                },
+                "region": {
+                  "startLine": 105,
+                  "endLine": 110
+                }
+              }
+            }
+          ],
+          "properties": {
+            "resource": "azurerm_postgresql_configuration.example"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "terrascan",
+          "version": "1.19.9",
+          "informationUri": "https://github.com/tenable/terrascan",
+          "rules": [
+            {
+              "id": "AC_AZURE_0409",
+              "name": "postgreSqlLogsEnabled",
+              "shortDescription": {
+                "text": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "Logging and Monitoring",
+                "severity": "MEDIUM"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AC_AZURE_0409",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file://sql.tf"
+                },
+                "region": {
+                  "startLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "resource_type": "azurerm_postgresql_configuration",
+            "resource_name": "example"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "analyzer": "checkov",
+  "target": "terraform/azure",
+  "status": "OK_WITH_FINDINGS",
+  "status_reason": null,
+  "version": "3.3.29",
+  "version_raw": "3.3.29",
+  "executable": "/usr/local/bin/checkov",
+  "steps": [
+    {
+      "name": "scan",
+      "command": [
+        "/usr/local/bin/checkov",
+        "-d",
+        "/home/runner/terragoat/terraform/azure",
+        "-o",
+        "json",
+        "--output-file-path",
+        "/home/runner/real-runs/etapa3-real-1/terraform_azure/checkov/raw",
+        "--quiet",
+        "--skip-download"
+      ],
+      "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/checkov",
+      "started_at": "2026-10-16T11:16:34.717258Z",
+      "duration_seconds": 4.093,
+      "exit_code": 1,
+      "timed_out": false,
+      "spawn_error": null,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_file": "terraform_azure/checkov/logs/scan.stdout.txt",
+      "stderr_file": "terraform_azure/checkov/logs/scan.stderr.txt"
+    }
+  ],
+  "report_files": [
+    {
+      "path": "terraform_azure/checkov/raw/results_json.json",
+      "sha256": "1d701506c2956f0b9a6083094cc6c4b387c1e1b5eb8986ee430f5024ef82b54c",
+      "size_bytes": 603471
+    }
+  ],
+  "n_source_records": 175,
+  "n_findings": 175,
+  "n_diagnostics": 0,
+  "n_skipped": 0,
+  "issues": [],
+  "warnings": [],
+  "started_at": "2026-10-16T11:16:32.090849Z",
+  "finished_at": "2026-10-16T11:16:38.824139Z",
+  "duration_seconds": 6.733
+}

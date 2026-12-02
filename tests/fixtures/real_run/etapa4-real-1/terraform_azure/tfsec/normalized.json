@@ -1,0 +1,3499 @@
+{
+  "analyzer": "tfsec",
+  "target": "terraform/azure",
+  "status": "OK_WITH_FINDINGS",
+  "findings": [
+    {
+      "finding_id": "tfsec-22fd7500c67c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0002",
+      "rule_aliases": [
+        "azure-appservice-account-identity-registered"
+      ],
+      "title": "Web App has registration with AD enabled",
+      "description": "App service does not have an identity type.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": 63,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Register the app identity with AD",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/account-identity-registered/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#identity"
+      ],
+      "evidence": {
+        "impact": "Interaction between services can't easily be achieved without username/password",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/0"
+      }
+    },
+    {
+      "finding_id": "tfsec-9903ccd6c84a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0002",
+      "rule_aliases": [
+        "azure-appservice-account-identity-registered"
+      ],
+      "title": "Web App has registration with AD enabled",
+      "description": "App service does not have an identity type.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": 41,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Register the app identity with AD",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/account-identity-registered/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#identity"
+      ],
+      "evidence": {
+        "impact": "Interaction between services can't easily be achieved without username/password",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/1"
+      }
+    },
+    {
+      "finding_id": "tfsec-b0c1816f3b1b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0003",
+      "rule_aliases": [
+        "azure-appservice-authentication-enabled"
+      ],
+      "title": "App Service authentication is activated",
+      "description": "App service does not have authentication enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 51,
+      "end_line": 51,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable authentication to prevent anonymous request being accepted",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/authentication-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#enabled"
+      ],
+      "evidence": {
+        "impact": "Anonymous HTTP requests will be accepted",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/2"
+      }
+    },
+    {
+      "finding_id": "tfsec-cf3877643ad3",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0003",
+      "rule_aliases": [
+        "azure-appservice-authentication-enabled"
+      ],
+      "title": "App Service authentication is activated",
+      "description": "App service does not have authentication enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": 41,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable authentication to prevent anonymous request being accepted",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/authentication-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#enabled"
+      ],
+      "evidence": {
+        "impact": "Anonymous HTTP requests will be accepted",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/3"
+      }
+    },
+    {
+      "finding_id": "tfsec-4f46ff331af7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0005",
+      "rule_aliases": [
+        "azure-appservice-enable-http2"
+      ],
+      "title": "Web App uses the latest HTTP version",
+      "description": "App service does not have HTTP/2 enabled.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": 63,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the latest version of HTTP",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/enable-http2/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#http2_enabled"
+      ],
+      "evidence": {
+        "impact": "Outdated versions of HTTP has security vulnerabilities",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/4"
+      }
+    },
+    {
+      "finding_id": "tfsec-cd9b85b15f68",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0005",
+      "rule_aliases": [
+        "azure-appservice-enable-http2"
+      ],
+      "title": "Web App uses the latest HTTP version",
+      "description": "App service does not have HTTP/2 enabled.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 28,
+      "end_line": 30,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the latest version of HTTP",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/enable-http2/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#http2_enabled"
+      ],
+      "evidence": {
+        "impact": "Outdated versions of HTTP has security vulnerabilities",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/5"
+      }
+    },
+    {
+      "finding_id": "tfsec-a4407c033a66",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0001",
+      "rule_aliases": [
+        "azure-appservice-require-client-cert"
+      ],
+      "title": "Web App accepts incoming client certificate",
+      "description": "App service does not have client certificates enabled.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 43,
+      "end_line": 63,
+      "resource": "azurerm_app_service.app-service2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable incoming certificates for clients",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/require-client-cert/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#client_cert_enabled"
+      ],
+      "evidence": {
+        "impact": "Mutual TLS is not being used",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/6"
+      }
+    },
+    {
+      "finding_id": "tfsec-dd4933f1fd12",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0001",
+      "rule_aliases": [
+        "azure-appservice-require-client-cert"
+      ],
+      "title": "Web App accepts incoming client certificate",
+      "description": "App service does not have client certificates enabled.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 22,
+      "end_line": 41,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable incoming certificates for clients",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/require-client-cert/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#client_cert_enabled"
+      ],
+      "evidence": {
+        "impact": "Mutual TLS is not being used",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/7"
+      }
+    },
+    {
+      "finding_id": "tfsec-272c5debf9c3",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0006",
+      "rule_aliases": [
+        "azure-appservice-use-secure-tls-policy"
+      ],
+      "title": "Web App uses latest TLS version",
+      "description": "App service does not require a secure TLS version.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": null,
+      "file_path": "app_service.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/app_service.tf",
+      "start_line": 29,
+      "end_line": 29,
+      "resource": "azurerm_app_service.app-service1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "The TLS version being outdated and has known vulnerabilities",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/appservice/use-secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_service#min_tls_version"
+      ],
+      "evidence": {
+        "impact": "The minimum TLS version for apps should be TLS1_2",
+        "rule_provider": "azure",
+        "rule_service": "appservice",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/8"
+      }
+    },
+    {
+      "finding_id": "tfsec-8f27e9269836",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0039",
+      "rule_aliases": [
+        "azure-compute-disable-password-authentication"
+      ],
+      "title": "Password authentication should be disabled on Azure virtual machines",
+      "description": "Linux virtual machine allows password authentication.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": null,
+      "file_path": "instance.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/instance.tf",
+      "start_line": 17,
+      "end_line": 17,
+      "resource": "azurerm_linux_virtual_machine.linux_machine",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use ssh authentication for virtual machines",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/compute/disable-password-authentication/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine#disable_password_authentication",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine#disable_password_authentication"
+      ],
+      "evidence": {
+        "impact": "Using password authentication is less secure that ssh keys may result in compromised servers",
+        "rule_provider": "azure",
+        "rule_service": "compute",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/9"
+      }
+    },
+    {
+      "finding_id": "tfsec-7521fef7c9af",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0038",
+      "rule_aliases": [
+        "azure-compute-enable-disk-encryption"
+      ],
+      "title": "Enable disk encryption on managed disk",
+      "description": "Managed disk is not encrypted.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": null,
+      "file_path": "storage.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/storage.tf",
+      "start_line": 9,
+      "end_line": 9,
+      "resource": "azurerm_managed_disk.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable encryption on managed disks",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/compute/enable-disk-encryption/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/managed_disk"
+      ],
+      "evidence": {
+        "impact": "Data could be read if compromised",
+        "rule_provider": "azure",
+        "rule_service": "compute",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/10"
+      }
+    },
+    {
+      "finding_id": "tfsec-cb8ae3d29952",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0043",
+      "rule_aliases": [
+        "azure-container-configured-network-policy"
+      ],
+      "title": "Ensure AKS cluster has Network Policy configured",
+      "description": "Kubernetes cluster does not have a network policy set.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": null,
+      "file_path": "aks.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/aks.tf",
+      "start_line": 1,
+      "end_line": 35,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Configure a network policy",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/container/configured-network-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#network_policy"
+      ],
+      "evidence": {
+        "impact": "No network policy is protecting the AKS cluster",
+        "rule_provider": "azure",
+        "rule_service": "container",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/11"
+      }
+    },
+    {
+      "finding_id": "tfsec-e87f61055073",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0041",
+      "rule_aliases": [
+        "azure-container-limit-authorized-ips"
+      ],
+      "title": "Ensure AKS has an API Server Authorized IP Ranges enabled",
+      "description": "Cluster does not limit API access to specific IP addresses.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "aks.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/aks.tf",
+      "start_line": 1,
+      "end_line": 35,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Limit the access to the API server to a limited IP range",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/container/limit-authorized-ips/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#api_server_authorized_ip_ranges"
+      ],
+      "evidence": {
+        "impact": "Any IP can interact with the API server",
+        "rule_provider": "azure",
+        "rule_service": "container",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/12"
+      }
+    },
+    {
+      "finding_id": "tfsec-6da0615e0fba",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0040",
+      "rule_aliases": [
+        "azure-container-logging"
+      ],
+      "title": "Ensure AKS logging to Azure Monitoring is Configured",
+      "description": "Cluster does not have logging enabled via OMS Agent.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "aks.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/aks.tf",
+      "start_line": 16,
+      "end_line": 16,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable logging for AKS",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/container/logging/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster#oms_agent"
+      ],
+      "evidence": {
+        "impact": "Logging provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "container",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/13"
+      }
+    },
+    {
+      "finding_id": "tfsec-4aa23de84495",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0042",
+      "rule_aliases": [
+        "azure-container-use-rbac-permissions"
+      ],
+      "title": "Ensure RBAC is enabled on AKS clusters",
+      "description": "Cluster has RBAC disabled",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": null,
+      "file_path": "aks.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/aks.tf",
+      "start_line": 23,
+      "end_line": 23,
+      "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable RBAC",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/container/use-rbac-permissions/",
+        "https://www.terraform.io/docs/providers/azurerm/r/kubernetes_cluster.html#role_based_access_control"
+      ],
+      "evidence": {
+        "impact": "No role based access control is in place for the AKS cluster",
+        "rule_provider": "azure",
+        "rule_service": "container",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/14"
+      }
+    },
+    {
+      "finding_id": "tfsec-cf8392a25e60",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 37,
+      "end_line": 40,
+      "resource": "azurerm_mssql_server_security_alert_policy.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/15"
+      }
+    },
+    {
+      "finding_id": "tfsec-a10830804975",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 242,
+      "end_line": 245,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy7",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/16"
+      }
+    },
+    {
+      "finding_id": "tfsec-0c2a54db6eae",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 228,
+      "end_line": 231,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy6",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/17"
+      }
+    },
+    {
+      "finding_id": "tfsec-3cd93b239cf1",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 215,
+      "end_line": 218,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy5",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/18"
+      }
+    },
+    {
+      "finding_id": "tfsec-3a6fe9b836a9",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 201,
+      "end_line": 204,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy4",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/19"
+      }
+    },
+    {
+      "finding_id": "tfsec-468ee10186c0",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 187,
+      "end_line": 190,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy3",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/20"
+      }
+    },
+    {
+      "finding_id": "tfsec-c6db5d5ecf30",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 173,
+      "end_line": 176,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/21"
+      }
+    },
+    {
+      "finding_id": "tfsec-6d2680b12b1b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0028",
+      "rule_aliases": [
+        "azure-database-all-threat-alerts-enabled"
+      ],
+      "title": "No threat detections are set",
+      "description": "Server has a security alert policy which disables alerts.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 159,
+      "end_line": 162,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use all provided threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/all-threat-alerts-enabled/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#disabled_alerts"
+      ],
+      "evidence": {
+        "impact": "Disabling threat alerts means you are not getting the full benefit of server security protection",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/22"
+      }
+    },
+    {
+      "finding_id": "tfsec-f74902d28cf7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 9,
+      "end_line": 29,
+      "resource": "azurerm_sql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/23"
+      }
+    },
+    {
+      "finding_id": "tfsec-0e3e61cd196c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 96,
+      "end_line": 113,
+      "resource": "azurerm_mssql_server.mssql5",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/24"
+      }
+    },
+    {
+      "finding_id": "tfsec-4bb55d176c72",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 77,
+      "end_line": 94,
+      "resource": "azurerm_mssql_server.mssql4",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/25"
+      }
+    },
+    {
+      "finding_id": "tfsec-e7fef402918a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 58,
+      "end_line": 75,
+      "resource": "azurerm_mssql_server.mssql3",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/26"
+      }
+    },
+    {
+      "finding_id": "tfsec-8a971dfb9739",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 39,
+      "end_line": 56,
+      "resource": "azurerm_mssql_server.mssql2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/27"
+      }
+    },
+    {
+      "finding_id": "tfsec-96c86369eced",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 20,
+      "end_line": 37,
+      "resource": "azurerm_mssql_server.mssql1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/28"
+      }
+    },
+    {
+      "finding_id": "tfsec-064c84758705",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 134,
+      "end_line": 151,
+      "resource": "azurerm_mssql_server.mssql7",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/29"
+      }
+    },
+    {
+      "finding_id": "tfsec-741d86637277",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0027",
+      "rule_aliases": [
+        "azure-database-enable-audit"
+      ],
+      "title": "Auditing should be enabled on Azure SQL Databases",
+      "description": "Server does not have an extended audit policy configured.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 115,
+      "end_line": 132,
+      "resource": "azurerm_mssql_server.mssql6",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable auditing on Azure SQL databases",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-audit/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/sql_server#extended_auditing_policy"
+      ],
+      "evidence": {
+        "impact": "Auditing provides valuable information about access and usage",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/30"
+      }
+    },
+    {
+      "finding_id": "tfsec-c5823b3b9c88",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0020",
+      "rule_aliases": [
+        "azure-database-enable-ssl-enforcement"
+      ],
+      "title": "SSL should be enforced on database connections where applicable",
+      "description": "Database server does not have enforce SSL.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 85,
+      "end_line": 85,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable SSL enforcement",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-ssl-enforcement/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_enforcement_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_enforcement_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#ssl_enforcement_enabled"
+      ],
+      "evidence": {
+        "impact": "Insecure connections could lead to data loss and other vulnerabilities",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/31"
+      }
+    },
+    {
+      "finding_id": "tfsec-0e539e8d7408",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0020",
+      "rule_aliases": [
+        "azure-database-enable-ssl-enforcement"
+      ],
+      "title": "SSL should be enforced on database connections where applicable",
+      "description": "Database server does not have enforce SSL.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 60,
+      "end_line": 60,
+      "resource": "azurerm_mysql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable SSL enforcement",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/enable-ssl-enforcement/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_enforcement_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_enforcement_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#ssl_enforcement_enabled"
+      ],
+      "evidence": {
+        "impact": "Insecure connections could lead to data loss and other vulnerabilities",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/32"
+      }
+    },
+    {
+      "finding_id": "tfsec-33e781a11b2a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 9,
+      "end_line": 29,
+      "resource": "azurerm_sql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/33"
+      }
+    },
+    {
+      "finding_id": "tfsec-d3f702455093",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 73,
+      "end_line": 96,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/34"
+      }
+    },
+    {
+      "finding_id": "tfsec-d8ed1c8ef34e",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 59,
+      "end_line": 59,
+      "resource": "azurerm_mysql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/35"
+      }
+    },
+    {
+      "finding_id": "tfsec-7c99f006d800",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 96,
+      "end_line": 113,
+      "resource": "azurerm_mssql_server.mssql5",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/36"
+      }
+    },
+    {
+      "finding_id": "tfsec-7c52178e5f24",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 77,
+      "end_line": 94,
+      "resource": "azurerm_mssql_server.mssql4",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/37"
+      }
+    },
+    {
+      "finding_id": "tfsec-ac2eca0cd756",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 58,
+      "end_line": 75,
+      "resource": "azurerm_mssql_server.mssql3",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/38"
+      }
+    },
+    {
+      "finding_id": "tfsec-981dc3e0c2bb",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 39,
+      "end_line": 56,
+      "resource": "azurerm_mssql_server.mssql2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/39"
+      }
+    },
+    {
+      "finding_id": "tfsec-8d9acdb3047f",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 20,
+      "end_line": 37,
+      "resource": "azurerm_mssql_server.mssql1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/40"
+      }
+    },
+    {
+      "finding_id": "tfsec-38723bb2d37d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 134,
+      "end_line": 151,
+      "resource": "azurerm_mssql_server.mssql7",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/41"
+      }
+    },
+    {
+      "finding_id": "tfsec-c56ddfcb5818",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0022",
+      "rule_aliases": [
+        "azure-database-no-public-access"
+      ],
+      "title": "Ensure databases are not publicly accessible",
+      "description": "Database server has public network access enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 115,
+      "end_line": 132,
+      "resource": "azurerm_mssql_server.mssql6",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Disable public access to database when not required",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/no-public-access/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#public_network_access_enabled",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server#public_network_access_enabled"
+      ],
+      "evidence": {
+        "impact": "Publicly accessible database could lead to compromised data",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/42"
+      }
+    },
+    {
+      "finding_id": "tfsec-cc57ac785291",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0021",
+      "rule_aliases": [
+        "azure-database-postgres-configuration-connection-throttling"
+      ],
+      "title": "Ensure server parameter 'connection_throttling' is set to 'ON' for PostgreSQL Database Server",
+      "description": "Database server is not configured to throttle connections.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 102,
+      "end_line": 102,
+      "resource": "azurerm_postgresql_configuration.thrtottling_config",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable connection throttling logging",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/postgres-configuration-connection-throttling/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_configuration"
+      ],
+      "evidence": {
+        "impact": "No log information to help diagnosing connection contention issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/43"
+      }
+    },
+    {
+      "finding_id": "tfsec-a9f7a49dc8e0",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0024",
+      "rule_aliases": [
+        "azure-database-postgres-configuration-log-checkpoints"
+      ],
+      "title": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+      "description": "Database server is not configured to log checkpoints.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 109,
+      "end_line": 109,
+      "resource": "azurerm_postgresql_configuration.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable checkpoint logging",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/postgres-configuration-log-checkpoints/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_configuration"
+      ],
+      "evidence": {
+        "impact": "No error and query logs generated on checkpoint",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/44"
+      }
+    },
+    {
+      "finding_id": "tfsec-6d85e8d94d0c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0019",
+      "rule_aliases": [
+        "azure-database-postgres-configuration-log-connections"
+      ],
+      "title": "Ensure server parameter 'log_connections' is set to 'ON' for PostgreSQL Database Server",
+      "description": "Database server is not configured to log connections.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 73,
+      "end_line": 96,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable connection logging",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/postgres-configuration-log-connections/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_configuration",
+        "https://docs.microsoft.com/en-us/azure/postgresql/concepts-server-logs#configure-logging"
+      ],
+      "evidence": {
+        "impact": "No visibility of successful connections",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/45"
+      }
+    },
+    {
+      "finding_id": "tfsec-6bf940e8a8d8",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 9,
+      "end_line": 29,
+      "resource": "azurerm_sql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/46"
+      }
+    },
+    {
+      "finding_id": "tfsec-98bce538b842",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 73,
+      "end_line": 96,
+      "resource": "azurerm_postgresql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/47"
+      }
+    },
+    {
+      "finding_id": "tfsec-24085959f50f",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 44,
+      "end_line": 71,
+      "resource": "azurerm_mysql_server.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/48"
+      }
+    },
+    {
+      "finding_id": "tfsec-63178613bc61",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 96,
+      "end_line": 113,
+      "resource": "azurerm_mssql_server.mssql5",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/49"
+      }
+    },
+    {
+      "finding_id": "tfsec-91b6599fd0e8",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 77,
+      "end_line": 94,
+      "resource": "azurerm_mssql_server.mssql4",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/50"
+      }
+    },
+    {
+      "finding_id": "tfsec-73c5f1a87838",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 58,
+      "end_line": 75,
+      "resource": "azurerm_mssql_server.mssql3",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/51"
+      }
+    },
+    {
+      "finding_id": "tfsec-ddee38e9e93d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 39,
+      "end_line": 56,
+      "resource": "azurerm_mssql_server.mssql2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/52"
+      }
+    },
+    {
+      "finding_id": "tfsec-09fa8d51199a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 20,
+      "end_line": 37,
+      "resource": "azurerm_mssql_server.mssql1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/53"
+      }
+    },
+    {
+      "finding_id": "tfsec-dfb61236d63a",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 134,
+      "end_line": 151,
+      "resource": "azurerm_mssql_server.mssql7",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/54"
+      }
+    },
+    {
+      "finding_id": "tfsec-f5fd58f2b6f0",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0026",
+      "rule_aliases": [
+        "azure-database-secure-tls-policy"
+      ],
+      "title": "Databases should have the minimum TLS set for connections",
+      "description": "Database server does not require a secure TLS version.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 115,
+      "end_line": 132,
+      "resource": "azurerm_mssql_server.mssql6",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use the most modern TLS policies available",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server#minimum_tls_version",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server#ssl_minimal_tls_version_enforced",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server#ssl_minimal_tls_version_enforced"
+      ],
+      "evidence": {
+        "impact": "Outdated TLS policies increase exposure to known issues",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/55"
+      }
+    },
+    {
+      "finding_id": "tfsec-7de223f42b87",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0018",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-set"
+      ],
+      "title": "At least one email address is set for threat alerts",
+      "description": "Security alert policy does not include any email addresses for notification.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 31,
+      "end_line": 42,
+      "resource": "azurerm_mssql_server_security_alert_policy.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Provide at least one email address for threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-set/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_addresses"
+      ],
+      "evidence": {
+        "impact": "Nobody will be prompty alerted in the case of a threat being detected",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/56"
+      }
+    },
+    {
+      "finding_id": "tfsec-83e72234be5b",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0018",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-set"
+      ],
+      "title": "At least one email address is set for threat alerts",
+      "description": "Security alert policy does not include any email addresses for notification.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 209,
+      "end_line": 220,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy5",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Provide at least one email address for threat alerts",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-set/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_addresses"
+      ],
+      "evidence": {
+        "impact": "Nobody will be prompty alerted in the case of a threat being detected",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/57"
+      }
+    },
+    {
+      "finding_id": "tfsec-874cc44b5701",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "sql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/sql.tf",
+      "start_line": 31,
+      "end_line": 42,
+      "resource": "azurerm_mssql_server_security_alert_policy.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/58"
+      }
+    },
+    {
+      "finding_id": "tfsec-5955d38001e9",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 236,
+      "end_line": 248,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy7",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/59"
+      }
+    },
+    {
+      "finding_id": "tfsec-8babb6f769c0",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 222,
+      "end_line": 234,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy6",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/60"
+      }
+    },
+    {
+      "finding_id": "tfsec-b375c25a39d7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 209,
+      "end_line": 220,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy5",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/61"
+      }
+    },
+    {
+      "finding_id": "tfsec-eb68d3c81b4d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 195,
+      "end_line": 207,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy4",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/62"
+      }
+    },
+    {
+      "finding_id": "tfsec-0315b134885c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 181,
+      "end_line": 193,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy3",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/63"
+      }
+    },
+    {
+      "finding_id": "tfsec-ee87c72b73ef",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 167,
+      "end_line": 179,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy2",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/64"
+      }
+    },
+    {
+      "finding_id": "tfsec-05d36d7ea942",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0023",
+      "rule_aliases": [
+        "azure-database-threat-alert-email-to-owner"
+      ],
+      "title": "Security threat alerts go to subcription owners and co-administrators",
+      "description": "Security alert policy does not alert account admins.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 153,
+      "end_line": 165,
+      "resource": "azurerm_mssql_server_security_alert_policy.alertpolicy1",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable email to subscription owners",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/threat-alert-email-to-owner/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_server_security_alert_policy#email_account_admins"
+      ],
+      "evidence": {
+        "impact": "Administrators and subscription owners may have a delayed response",
+        "rule_provider": "azure",
+        "rule_service": "database",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/65"
+      }
+    },
+    {
+      "finding_id": "tfsec-98ef45843bc8",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0015",
+      "rule_aliases": [
+        "azure-keyvault-content-type-for-secret"
+      ],
+      "title": "Key vault Secret should have a content type set",
+      "description": "Secret does not have a content-type specified.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "key_vault.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/key_vault.tf",
+      "start_line": 58,
+      "end_line": 72,
+      "resource": "azurerm_key_vault_secret.secret",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Provide content type for secrets to aid interpretation on retrieval",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/keyvault/content-type-for-secret/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret#content_type"
+      ],
+      "evidence": {
+        "impact": "The secret's type is unclear without a content type",
+        "rule_provider": "azure",
+        "rule_service": "keyvault",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/66"
+      }
+    },
+    {
+      "finding_id": "tfsec-1febd6d38e6d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0014",
+      "rule_aliases": [
+        "azure-keyvault-ensure-key-expiry"
+      ],
+      "title": "Ensure that the expiration date is set on all keys",
+      "description": "Key should have an expiry date specified.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "key_vault.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/key_vault.tf",
+      "start_line": 33,
+      "end_line": 56,
+      "resource": "azurerm_key_vault_key.generated",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set an expiration date on the vault key",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/keyvault/ensure-key-expiry/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_key#expiration_date"
+      ],
+      "evidence": {
+        "impact": "Long life keys increase the attack surface when compromised",
+        "rule_provider": "azure",
+        "rule_service": "keyvault",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/67"
+      }
+    },
+    {
+      "finding_id": "tfsec-c588215e40ec",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0017",
+      "rule_aliases": [
+        "azure-keyvault-ensure-secret-expiry"
+      ],
+      "title": "Key Vault Secret should have an expiration date set",
+      "description": "Secret should have an expiry date specified.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "key_vault.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/key_vault.tf",
+      "start_line": 58,
+      "end_line": 72,
+      "resource": "azurerm_key_vault_secret.secret",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set an expiry for secrets",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/keyvault/ensure-secret-expiry/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret#expiration_date"
+      ],
+      "evidence": {
+        "impact": "Long life secrets increase the opportunity for compromise",
+        "rule_provider": "azure",
+        "rule_service": "keyvault",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/68"
+      }
+    },
+    {
+      "finding_id": "tfsec-9d6e74cf6bd7",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0016",
+      "rule_aliases": [
+        "azure-keyvault-no-purge"
+      ],
+      "title": "Key vault should have purge protection enabled",
+      "description": "Vault does not have purge protection enabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "key_vault.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/key_vault.tf",
+      "start_line": 1,
+      "end_line": 31,
+      "resource": "azurerm_key_vault.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable purge protection for key vaults",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/keyvault/no-purge/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault#purge_protection_enabled"
+      ],
+      "evidence": {
+        "impact": "Keys could be purged from the vault without protection",
+        "rule_provider": "azure",
+        "rule_service": "keyvault",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/69"
+      }
+    },
+    {
+      "finding_id": "tfsec-57818a53070e",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0013",
+      "rule_aliases": [
+        "azure-keyvault-specify-network-acl"
+      ],
+      "title": "Key vault should have the network acl block specified",
+      "description": "Vault network ACL does not block access by default.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "key_vault.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/key_vault.tf",
+      "start_line": 1,
+      "end_line": 31,
+      "resource": "azurerm_key_vault.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set a network ACL for the key vault",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/keyvault/specify-network-acl/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault#network_acls"
+      ],
+      "evidence": {
+        "impact": "Without a network ACL the key vault is freely accessible",
+        "rule_provider": "azure",
+        "rule_service": "keyvault",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/70"
+      }
+    },
+    {
+      "finding_id": "tfsec-ea0c23eba6c3",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0031",
+      "rule_aliases": [
+        "azure-monitor-activity-log-retention-set"
+      ],
+      "title": "Ensure the activity retention log is set to at least a year",
+      "description": "Profile has a log retention policy of less than 1 year.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "logging.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/logging.tf",
+      "start_line": 8,
+      "end_line": 8,
+      "resource": "azurerm_monitor_log_profile.logging_profile",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set a retention period that will allow for delayed investigation",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/monitor/activity-log-retention-set/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_log_profile#retention_policy"
+      ],
+      "evidence": {
+        "impact": "Short life activity logs can lead to missing records when investigating a breach",
+        "rule_provider": "azure",
+        "rule_service": "monitor",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/71"
+      }
+    },
+    {
+      "finding_id": "tfsec-9eee53dfad09",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0033",
+      "rule_aliases": [
+        "azure-monitor-capture-all-activities"
+      ],
+      "title": "Ensure log profile captures all activities",
+      "description": "Log profile does not require the 'Write' category.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "logging.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/logging.tf",
+      "start_line": 1,
+      "end_line": 10,
+      "resource": "azurerm_monitor_log_profile.logging_profile",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Configure log profile to capture all activities",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/monitor/capture-all-activities/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_log_profile#categories"
+      ],
+      "evidence": {
+        "impact": "Log profile must capture all activity to be able to ensure that all relevant information possible is available for an investigation",
+        "rule_provider": "azure",
+        "rule_service": "monitor",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/72"
+      }
+    },
+    {
+      "finding_id": "tfsec-3d022951c433",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0033",
+      "rule_aliases": [
+        "azure-monitor-capture-all-activities"
+      ],
+      "title": "Ensure log profile captures all activities",
+      "description": "Log profile does not require the 'Delete' category.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "logging.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/logging.tf",
+      "start_line": 1,
+      "end_line": 10,
+      "resource": "azurerm_monitor_log_profile.logging_profile",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Configure log profile to capture all activities",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/monitor/capture-all-activities/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_log_profile#categories"
+      ],
+      "evidence": {
+        "impact": "Log profile must capture all activity to be able to ensure that all relevant information possible is available for an investigation",
+        "rule_provider": "azure",
+        "rule_service": "monitor",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/73"
+      }
+    },
+    {
+      "finding_id": "tfsec-d16b9d968542",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0032",
+      "rule_aliases": [
+        "azure-monitor-capture-all-regions"
+      ],
+      "title": "Ensure activitys are captured for all locations",
+      "description": "Log profile does not log to all regions (68 regions missing).",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "logging.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/logging.tf",
+      "start_line": 1,
+      "end_line": 10,
+      "resource": "azurerm_monitor_log_profile.logging_profile",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable capture for all locations",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/monitor/capture-all-regions/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_log_profile#locations"
+      ],
+      "evidence": {
+        "impact": "Activity may be occurring in locations that aren't being monitored",
+        "rule_provider": "azure",
+        "rule_service": "monitor",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/74"
+      }
+    },
+    {
+      "finding_id": "tfsec-b039ed3dd9f0",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0048",
+      "rule_aliases": [
+        "azure-network-disable-rdp-from-internet"
+      ],
+      "title": "RDP access should not be accessible from the Internet, should be blocked on port 3389",
+      "description": "Security group rule allows ingress to RDP port from multiple public internet addresses.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "networking.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/networking.tf",
+      "start_line": 92,
+      "end_line": 92,
+      "resource": "azurerm_network_security_group.bad_sg",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Block RDP port from internet",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/network/disable-rdp-from-internet/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/network_security_group#security_rule",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule#source_port_ranges"
+      ],
+      "evidence": {
+        "impact": "Anyone from the internet can potentially RDP onto an instance",
+        "rule_provider": "azure",
+        "rule_service": "network",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/75"
+      }
+    },
+    {
+      "finding_id": "tfsec-bbf0fcef6777",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0047",
+      "rule_aliases": [
+        "azure-network-no-public-ingress"
+      ],
+      "title": "An inbound network security rule allows traffic from /0.",
+      "description": "Security group rule allows ingress from public internet.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "networking.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/networking.tf",
+      "start_line": 92,
+      "end_line": 92,
+      "resource": "azurerm_network_security_group.bad_sg",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set a more restrictive cidr range",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/network/no-public-ingress/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule"
+      ],
+      "evidence": {
+        "impact": "The port is exposed for ingress from the internet",
+        "rule_provider": "azure",
+        "rule_service": "network",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/76"
+      }
+    },
+    {
+      "finding_id": "tfsec-b8047ca0143d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0047",
+      "rule_aliases": [
+        "azure-network-no-public-ingress"
+      ],
+      "title": "An inbound network security rule allows traffic from /0.",
+      "description": "Security group rule allows ingress from public internet.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "networking.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/networking.tf",
+      "start_line": 80,
+      "end_line": 80,
+      "resource": "azurerm_network_security_group.bad_sg",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set a more restrictive cidr range",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/network/no-public-ingress/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule"
+      ],
+      "evidence": {
+        "impact": "The port is exposed for ingress from the internet",
+        "rule_provider": "azure",
+        "rule_service": "network",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/77"
+      }
+    },
+    {
+      "finding_id": "tfsec-3e3b15c1fccc",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0049",
+      "rule_aliases": [
+        "azure-network-retention-policy-set"
+      ],
+      "title": "Retention policy for flow logs should be enabled and set to greater than 90 days",
+      "description": "Flow log does not enable the log retention policy.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "networking.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/networking.tf",
+      "start_line": 132,
+      "end_line": 132,
+      "resource": "azurerm_network_watcher_flow_log.flow_log",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Ensure flow log retention is turned on with an expiry of >90 days",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/network/retention-policy-set/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_watcher_flow_log#retention_policy"
+      ],
+      "evidence": {
+        "impact": "Not enabling retention or having short expiry on flow logs could lead to compromise being undetected limiting time for analysis",
+        "rule_provider": "azure",
+        "rule_service": "network",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/78"
+      }
+    },
+    {
+      "finding_id": "tfsec-6270803bc8de",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0050",
+      "rule_aliases": [
+        "azure-network-ssh-blocked-from-internet"
+      ],
+      "title": "SSH access should not be accessible from the Internet, should be blocked on port 22",
+      "description": "Security group rule allows ingress to SSH port from multiple public internet addresses.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "networking.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/networking.tf",
+      "start_line": 80,
+      "end_line": 80,
+      "resource": "azurerm_network_security_group.bad_sg",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Block port 22 access from the internet",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/network/ssh-blocked-from-internet/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/network_security_group#security_rule",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_rule#source_port_ranges"
+      ],
+      "evidence": {
+        "impact": "Its dangerous to allow SSH access from the internet",
+        "rule_provider": "azure",
+        "rule_service": "network",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/79"
+      }
+    },
+    {
+      "finding_id": "tfsec-41dd33f94f81",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0044",
+      "rule_aliases": [
+        "azure-security-center-alert-on-severe-notifications"
+      ],
+      "title": "Send notification emails for high severity alerts",
+      "description": "Security contact has alert notifications disabled.",
+      "severity_original": "MEDIUM",
+      "severity": "MEDIUM",
+      "severity_note": null,
+      "category": null,
+      "file_path": "security_center.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/security_center.tf",
+      "start_line": 6,
+      "end_line": 6,
+      "resource": "azurerm_security_center_contact.contact",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set alert notifications to be on",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/security-center/alert-on-severe-notifications/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/security_center_contact#alert_notifications"
+      ],
+      "evidence": {
+        "impact": "The ability to react to high severity notifications could be delayed",
+        "rule_provider": "azure",
+        "rule_service": "security-center",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/80"
+      }
+    },
+    {
+      "finding_id": "tfsec-e4b321d59231",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0045",
+      "rule_aliases": [
+        "azure-security-center-enable-standard-subscription"
+      ],
+      "title": "Enable the standard security center subscription tier",
+      "description": "Security center subscription uses the free tier.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "security_center.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/security_center.tf",
+      "start_line": 2,
+      "end_line": 2,
+      "resource": "azurerm_security_center_subscription_pricing.pricing",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Enable standard subscription tier to benefit from Azure Defender",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/security-center/enable-standard-subscription/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/security_center_subscription_pricing#tier"
+      ],
+      "evidence": {
+        "impact": "Using free subscription does not enable Azure Defender for the resource type",
+        "rule_provider": "azure",
+        "rule_service": "security-center",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/81"
+      }
+    },
+    {
+      "finding_id": "tfsec-492e87f29d2c",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0046",
+      "rule_aliases": [
+        "azure-security-center-set-required-contact-details"
+      ],
+      "title": "The required contact details should be set for security center",
+      "description": "Security contact does not have a phone number listed.",
+      "severity_original": "LOW",
+      "severity": "LOW",
+      "severity_note": null,
+      "category": null,
+      "file_path": "security_center.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/security_center.tf",
+      "start_line": 5,
+      "end_line": 9,
+      "resource": "azurerm_security_center_contact.contact",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Set a telephone number for security center contact",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/security-center/set-required-contact-details/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/security_center_contact#phone"
+      ],
+      "evidence": {
+        "impact": "Without a telephone number set, Azure support can't contact",
+        "rule_provider": "azure",
+        "rule_service": "security-center",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/82"
+      }
+    },
+    {
+      "finding_id": "tfsec-9f7b0fba86bf",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0010",
+      "rule_aliases": [
+        "azure-storage-allow-microsoft-service-bypass"
+      ],
+      "title": "Trusted Microsoft Services should have bypass access to Storage accounts",
+      "description": "Network rules do not allow bypass for Microsoft Services.",
+      "severity_original": "HIGH",
+      "severity": "HIGH",
+      "severity_note": null,
+      "category": null,
+      "file_path": "storage.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/storage.tf",
+      "start_line": 62,
+      "end_line": 69,
+      "resource": "azurerm_storage_account_network_rules.test",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Allow Trusted Microsoft Services to bypass",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/storage/allow-microsoft-service-bypass/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account#bypass",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account_network_rules#bypass"
+      ],
+      "evidence": {
+        "impact": "Trusted Microsoft Services won't be able to access storage account unless rules set to allow",
+        "rule_provider": "azure",
+        "rule_service": "storage",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/83"
+      }
+    },
+    {
+      "finding_id": "tfsec-e68f3f80adcb",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0011",
+      "rule_aliases": [
+        "azure-storage-use-secure-tls-policy"
+      ],
+      "title": "The minimum TLS version for Storage Accounts should be TLS1_2",
+      "description": "Storage account uses an insecure TLS version.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "storage.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/storage.tf",
+      "start_line": 23,
+      "end_line": 60,
+      "resource": "azurerm_storage_account.example",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use a more recent TLS/SSL policy for the load balancer",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/storage/use-secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account#min_tls_version"
+      ],
+      "evidence": {
+        "impact": "The TLS version being outdated and has known vulnerabilities",
+        "rule_provider": "azure",
+        "rule_service": "storage",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/84"
+      }
+    },
+    {
+      "finding_id": "tfsec-ed7d5fbb4a6d",
+      "run_id": "etapa4-real-1",
+      "executed_at": "2026-10-19T16:33:26.931155Z",
+      "tool": "tfsec",
+      "tool_version": "1.28.14",
+      "rule_id": "AVD-AZU-0011",
+      "rule_aliases": [
+        "azure-storage-use-secure-tls-policy"
+      ],
+      "title": "The minimum TLS version for Storage Accounts should be TLS1_2",
+      "description": "Storage account uses an insecure TLS version.",
+      "severity_original": "CRITICAL",
+      "severity": "CRITICAL",
+      "severity_note": null,
+      "category": null,
+      "file_path": "mssql.tf",
+      "file_path_original": "/home/runner/terragoat/terraform/azure/mssql.tf",
+      "start_line": 1,
+      "end_line": 18,
+      "resource": "azurerm_storage_account.security_storage_account",
+      "cwe": [],
+      "other_ids": [],
+      "remediation": "Use a more recent TLS/SSL policy for the load balancer",
+      "references": [
+        "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/storage/use-secure-tls-policy/",
+        "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account#min_tls_version"
+      ],
+      "evidence": {
+        "impact": "The TLS version being outdated and has known vulnerabilities",
+        "rule_provider": "azure",
+        "rule_service": "storage",
+        "warning": false
+      },
+      "tool_fingerprint": null,
+      "source_ref": {
+        "report_file": "terraform_azure/tfsec/raw/tfsec.json",
+        "pointer": "/results/85"
+      }
+    }
+  ],
+  "diagnostics": [],
+  "skipped": [],
+  "warnings": []
+}

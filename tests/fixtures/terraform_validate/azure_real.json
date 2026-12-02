@@ -1,0 +1,920 @@
+{
+  "format_version": "1.0",
+  "valid": false,
+  "error_count": 34,
+  "warning_count": 1,
+  "diagnostics": [
+    {
+      "severity": "warning",
+      "summary": "Version constraints inside provider configuration blocks are deprecated",
+      "detail": "Terraform 0.13 and earlier allowed provider version constraints inside the provider configuration block, but that is now deprecated and will be removed in a future version of Terraform. To silence this warning, move the provider version constraint into the required_providers block.",
+      "range": {
+        "filename": "provider.tf",
+        "start": {
+          "line": 3,
+          "column": 13,
+          "byte": 73
+        },
+        "end": {
+          "line": 3,
+          "column": 23,
+          "byte": 83
+        }
+      },
+      "snippet": {
+        "context": "provider \"azurerm\"",
+        "code": "  version = \"\u003e= 2.0.0\"",
+        "start_line": 3,
+        "highlight_start_offset": 12,
+        "highlight_end_offset": 22,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_sql_firewall_rule\". Did you mean \"azurerm_mssql_firewall_rule\"?",
+      "range": {
+        "filename": "sql.tf",
+        "start": {
+          "line": 1,
+          "column": 10,
+          "byte": 9
+        },
+        "end": {
+          "line": 1,
+          "column": 37,
+          "byte": 36
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_sql_firewall_rule\" \"example\"",
+        "code": "resource \"azurerm_sql_firewall_rule\" \"example\" {",
+        "start_line": 1,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 36,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Missing required argument",
+      "detail": "The argument \"storage_account_id\" is required, but no definition was found.",
+      "range": {
+        "filename": "storage.tf",
+        "start": {
+          "line": 62,
+          "column": 57,
+          "byte": 2183
+        },
+        "end": {
+          "line": 62,
+          "column": 58,
+          "byte": 2184
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_storage_account_network_rules\" \"test\"",
+        "code": "resource \"azurerm_storage_account_network_rules\" \"test\" {",
+        "start_line": 62,
+        "highlight_start_offset": 56,
+        "highlight_end_offset": 57,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported argument",
+      "detail": "An argument named \"resource_group_name\" is not expected here.",
+      "range": {
+        "filename": "storage.tf",
+        "start": {
+          "line": 63,
+          "column": 3,
+          "byte": 2187
+        },
+        "end": {
+          "line": 63,
+          "column": 22,
+          "byte": 2206
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_storage_account_network_rules\" \"test\"",
+        "code": "  resource_group_name  = azurerm_resource_group.example.name",
+        "start_line": 63,
+        "highlight_start_offset": 2,
+        "highlight_end_offset": 21,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported argument",
+      "detail": "An argument named \"storage_account_name\" is not expected here.",
+      "range": {
+        "filename": "storage.tf",
+        "start": {
+          "line": 64,
+          "column": 3,
+          "byte": 2248
+        },
+        "end": {
+          "line": 64,
+          "column": 23,
+          "byte": 2268
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_storage_account_network_rules\" \"test\"",
+        "code": "  storage_account_name = azurerm_storage_account.example.name",
+        "start_line": 64,
+        "highlight_start_offset": 2,
+        "highlight_end_offset": 22,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported argument",
+      "detail": "An argument named \"enable_https_traffic_only\" is not expected here.",
+      "range": {
+        "filename": "mssql.tf",
+        "start": {
+          "line": 7,
+          "column": 3,
+          "byte": 385
+        },
+        "end": {
+          "line": 7,
+          "column": 28,
+          "byte": 410
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_storage_account\" \"security_storage_account\"",
+        "code": "  enable_https_traffic_only = true",
+        "start_line": 7,
+        "highlight_start_offset": 2,
+        "highlight_end_offset": 27,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_postgresql_configuration\".",
+      "range": {
+        "filename": "sql.tf",
+        "start": {
+          "line": 105,
+          "column": 10,
+          "byte": 4229
+        },
+        "end": {
+          "line": 105,
+          "column": 44,
+          "byte": 4263
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_postgresql_configuration\" \"example\"",
+        "code": "resource \"azurerm_postgresql_configuration\" \"example\" {",
+        "start_line": 105,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 43,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_postgresql_server\".",
+      "range": {
+        "filename": "sql.tf",
+        "start": {
+          "line": 73,
+          "column": 10,
+          "byte": 2859
+        },
+        "end": {
+          "line": 73,
+          "column": 37,
+          "byte": 2886
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_postgresql_server\" \"example\"",
+        "code": "resource \"azurerm_postgresql_server\" \"example\" {",
+        "start_line": 73,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 36,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "expected security_rule.0.protocol to be one of [\"Ah\" \"*\" \"Esp\" \"Icmp\" \"Tcp\" \"Udp\"], got TCP",
+      "detail": "",
+      "address": "azurerm_network_security_group.bad_sg",
+      "range": {
+        "filename": "networking.tf",
+        "start": {
+          "line": 69,
+          "column": 50,
+          "byte": 2700
+        },
+        "end": {
+          "line": 69,
+          "column": 51,
+          "byte": 2701
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_network_security_group\" \"bad_sg\"",
+        "code": "resource azurerm_network_security_group \"bad_sg\" {",
+        "start_line": 69,
+        "highlight_start_offset": 49,
+        "highlight_end_offset": 50,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "expected security_rule.1.protocol to be one of [\"Ah\" \"*\" \"Esp\" \"Icmp\" \"Tcp\" \"Udp\"], got TCP",
+      "detail": "",
+      "address": "azurerm_network_security_group.bad_sg",
+      "range": {
+        "filename": "networking.tf",
+        "start": {
+          "line": 69,
+          "column": 50,
+          "byte": 2700
+        },
+        "end": {
+          "line": 69,
+          "column": 51,
+          "byte": 2701
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_network_security_group\" \"bad_sg\"",
+        "code": "resource azurerm_network_security_group \"bad_sg\" {",
+        "start_line": 69,
+        "highlight_start_offset": 49,
+        "highlight_end_offset": 50,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_app_service_plan\".",
+      "range": {
+        "filename": "app_service.tf",
+        "start": {
+          "line": 1,
+          "column": 10,
+          "byte": 9
+        },
+        "end": {
+          "line": 1,
+          "column": 34,
+          "byte": 33
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_app_service_plan\" \"example\"",
+        "code": "resource azurerm_app_service_plan \"example\" {",
+        "start_line": 1,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 33,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Missing required argument",
+      "detail": "The argument \"rbac_authorization_enabled\" is required, but no definition was found.",
+      "range": {
+        "filename": "key_vault.tf",
+        "start": {
+          "line": 1,
+          "column": 40,
+          "byte": 39
+        },
+        "end": {
+          "line": 1,
+          "column": 41,
+          "byte": 40
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_key_vault\" \"example\"",
+        "code": "resource \"azurerm_key_vault\" \"example\" {",
+        "start_line": 1,
+        "highlight_start_offset": 39,
+        "highlight_end_offset": 40,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_postgresql_configuration\".",
+      "range": {
+        "filename": "sql.tf",
+        "start": {
+          "line": 98,
+          "column": 10,
+          "byte": 3958
+        },
+        "end": {
+          "line": 98,
+          "column": 44,
+          "byte": 3992
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_postgresql_configuration\" \"thrtottling_config\"",
+        "code": "resource \"azurerm_postgresql_configuration\" \"thrtottling_config\" {",
+        "start_line": 98,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 43,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_app_service\".",
+      "range": {
+        "filename": "app_service.tf",
+        "start": {
+          "line": 43,
+          "column": 10,
+          "byte": 1559
+        },
+        "end": {
+          "line": 43,
+          "column": 29,
+          "byte": 1578
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_app_service\" \"app-service2\"",
+        "code": "resource azurerm_app_service \"app-service2\" {",
+        "start_line": 43,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 28,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_policy_assignment\".\n\nDid you intend to use the data source \"azurerm_policy_assignment\"? If so, declare this using a \"data\" block instead of a \"resource\" block.",
+      "range": {
+        "filename": "policies.tf",
+        "start": {
+          "line": 38,
+          "column": 10,
+          "byte": 807
+        },
+        "end": {
+          "line": 38,
+          "column": 37,
+          "byte": 834
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_policy_assignment\" \"example\"",
+        "code": "resource \"azurerm_policy_assignment\" \"example\" {",
+        "start_line": 38,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 36,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported block type",
+      "detail": "Blocks of type \"queue_properties\" are not expected here.",
+      "range": {
+        "filename": "storage.tf",
+        "start": {
+          "line": 29,
+          "column": 3,
+          "byte": 1124
+        },
+        "end": {
+          "line": 29,
+          "column": 19,
+          "byte": 1140
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_storage_account\" \"example\"",
+        "code": "  queue_properties {",
+        "start_line": 29,
+        "highlight_start_offset": 2,
+        "highlight_end_offset": 18,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_monitor_log_profile\".",
+      "range": {
+        "filename": "logging.tf",
+        "start": {
+          "line": 1,
+          "column": 10,
+          "byte": 9
+        },
+        "end": {
+          "line": 1,
+          "column": 37,
+          "byte": 36
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_monitor_log_profile\" \"logging_profile\"",
+        "code": "resource azurerm_monitor_log_profile \"logging_profile\" {",
+        "start_line": 1,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 36,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Missing required argument",
+      "detail": "The argument \"name\" is required, but no definition was found.",
+      "range": {
+        "filename": "security_center.tf",
+        "start": {
+          "line": 5,
+          "column": 52,
+          "byte": 136
+        },
+        "end": {
+          "line": 5,
+          "column": 53,
+          "byte": 137
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_security_center_contact\" \"contact\"",
+        "code": "resource azurerm_security_center_contact \"contact\" {",
+        "start_line": 5,
+        "highlight_start_offset": 51,
+        "highlight_end_offset": 52,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_mysql_server\". Did you mean \"azurerm_mssql_server\"?",
+      "range": {
+        "filename": "sql.tf",
+        "start": {
+          "line": 44,
+          "column": 10,
+          "byte": 1750
+        },
+        "end": {
+          "line": 44,
+          "column": 32,
+          "byte": 1772
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_mysql_server\" \"example\"",
+        "code": "resource \"azurerm_mysql_server\" \"example\" {",
+        "start_line": 44,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 31,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"backend_address_pool_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 30,
+          "column": 12,
+          "byte": 735
+        },
+        "end": {
+          "line": 30,
+          "column": 43,
+          "byte": 766
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    name = local.backend_address_pool_name",
+        "start_line": 30,
+        "highlight_start_offset": 11,
+        "highlight_end_offset": 42,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"http_setting_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 34,
+          "column": 29,
+          "byte": 826
+        },
+        "end": {
+          "line": 34,
+          "column": 52,
+          "byte": 849
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    name                  = local.http_setting_name",
+        "start_line": 34,
+        "highlight_start_offset": 28,
+        "highlight_end_offset": 51,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"listener_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 43,
+          "column": 38,
+          "byte": 1084
+        },
+        "end": {
+          "line": 43,
+          "column": 57,
+          "byte": 1103
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    name                           = local.listener_name",
+        "start_line": 43,
+        "highlight_start_offset": 37,
+        "highlight_end_offset": 56,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"frontend_port_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 45,
+          "column": 38,
+          "byte": 1215
+        },
+        "end": {
+          "line": 45,
+          "column": 62,
+          "byte": 1239
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    frontend_port_name             = local.frontend_port_name",
+        "start_line": 45,
+        "highlight_start_offset": 37,
+        "highlight_end_offset": 61,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"frontend_ip_configuration_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 44,
+          "column": 38,
+          "byte": 1141
+        },
+        "end": {
+          "line": 44,
+          "column": 74,
+          "byte": 1177
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    frontend_ip_configuration_name = local.frontend_ip_configuration_name",
+        "start_line": 44,
+        "highlight_start_offset": 37,
+        "highlight_end_offset": 73,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"listener_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 52,
+          "column": 34,
+          "byte": 1453
+        },
+        "end": {
+          "line": 52,
+          "column": 53,
+          "byte": 1472
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    http_listener_name         = local.listener_name",
+        "start_line": 52,
+        "highlight_start_offset": 33,
+        "highlight_end_offset": 52,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"backend_address_pool_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 53,
+          "column": 34,
+          "byte": 1506
+        },
+        "end": {
+          "line": 53,
+          "column": 65,
+          "byte": 1537
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    backend_address_pool_name  = local.backend_address_pool_name",
+        "start_line": 53,
+        "highlight_start_offset": 33,
+        "highlight_end_offset": 64,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"request_routing_rule_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 50,
+          "column": 34,
+          "byte": 1347
+        },
+        "end": {
+          "line": 50,
+          "column": 65,
+          "byte": 1378
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    name                       = local.request_routing_rule_name",
+        "start_line": 50,
+        "highlight_start_offset": 33,
+        "highlight_end_offset": 64,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Reference to undeclared local value",
+      "detail": "A local value with the name \"http_setting_name\" has not been declared.",
+      "range": {
+        "filename": "application_gateway.tf",
+        "start": {
+          "line": 54,
+          "column": 34,
+          "byte": 1571
+        },
+        "end": {
+          "line": 54,
+          "column": 57,
+          "byte": 1594
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_application_gateway\" \"network\"",
+        "code": "    backend_http_settings_name = local.http_setting_name",
+        "start_line": 54,
+        "highlight_start_offset": 33,
+        "highlight_end_offset": 56,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported argument",
+      "detail": "An argument named \"enabled\" is not expected here.",
+      "range": {
+        "filename": "storage.tf",
+        "start": {
+          "line": 9,
+          "column": 5,
+          "byte": 332
+        },
+        "end": {
+          "line": 9,
+          "column": 12,
+          "byte": 339
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_managed_disk\" \"example\"",
+        "code": "    enabled = false",
+        "start_line": 9,
+        "highlight_start_offset": 4,
+        "highlight_end_offset": 11,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Insufficient disk_encryption_key blocks",
+      "detail": "At least 1 \"disk_encryption_key\" blocks are required.",
+      "range": {
+        "filename": "storage.tf",
+        "start": {
+          "line": 8,
+          "column": 23,
+          "byte": 326
+        },
+        "end": {
+          "line": 8,
+          "column": 24,
+          "byte": 327
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_managed_disk\" \"example\"",
+        "code": "  encryption_settings {",
+        "start_line": 8,
+        "highlight_start_offset": 22,
+        "highlight_end_offset": 23,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported block type",
+      "detail": "Blocks of type \"addon_profile\" are not expected here.",
+      "range": {
+        "filename": "aks.tf",
+        "start": {
+          "line": 14,
+          "column": 3,
+          "byte": 416
+        },
+        "end": {
+          "line": 14,
+          "column": 16,
+          "byte": 429
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_kubernetes_cluster\" \"k8s_cluster\"",
+        "code": "  addon_profile {",
+        "start_line": 14,
+        "highlight_start_offset": 2,
+        "highlight_end_offset": 15,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Unsupported block type",
+      "detail": "Blocks of type \"role_based_access_control\" are not expected here.",
+      "range": {
+        "filename": "aks.tf",
+        "start": {
+          "line": 22,
+          "column": 3,
+          "byte": 530
+        },
+        "end": {
+          "line": 22,
+          "column": 28,
+          "byte": 555
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_kubernetes_cluster\" \"k8s_cluster\"",
+        "code": "  role_based_access_control {",
+        "start_line": 22,
+        "highlight_start_offset": 2,
+        "highlight_end_offset": 27,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Insufficient node_provisioning_profile blocks",
+      "detail": "At least 1 \"node_provisioning_profile\" blocks are required.",
+      "range": {
+        "filename": "aks.tf",
+        "start": {
+          "line": 1,
+          "column": 51,
+          "byte": 50
+        },
+        "end": {
+          "line": 1,
+          "column": 52,
+          "byte": 51
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_kubernetes_cluster\" \"k8s_cluster\"",
+        "code": "resource azurerm_kubernetes_cluster \"k8s_cluster\" {",
+        "start_line": 1,
+        "highlight_start_offset": 50,
+        "highlight_end_offset": 51,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_app_service\".",
+      "range": {
+        "filename": "app_service.tf",
+        "start": {
+          "line": 22,
+          "column": 10,
+          "byte": 733
+        },
+        "end": {
+          "line": 22,
+          "column": 29,
+          "byte": 752
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_app_service\" \"app-service1\"",
+        "code": "resource azurerm_app_service \"app-service1\" {",
+        "start_line": 22,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 28,
+        "values": []
+      }
+    },
+    {
+      "severity": "error",
+      "summary": "Invalid resource type",
+      "detail": "The provider hashicorp/azurerm does not support resource type \"azurerm_sql_server\". Did you mean \"azurerm_mssql_server\"?",
+      "range": {
+        "filename": "sql.tf",
+        "start": {
+          "line": 9,
+          "column": 10,
+          "byte": 320
+        },
+        "end": {
+          "line": 9,
+          "column": 30,
+          "byte": 340
+        }
+      },
+      "snippet": {
+        "context": "resource \"azurerm_sql_server\" \"example\"",
+        "code": "resource \"azurerm_sql_server\" \"example\" {",
+        "start_line": 9,
+        "highlight_start_offset": 9,
+        "highlight_end_offset": 29,
+        "values": []
+      }
+    }
+  ]
+}

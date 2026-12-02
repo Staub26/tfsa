@@ -1,0 +1,1481 @@
+{
+  "$defs": {
+    "AnalyzerId": {
+      "enum": [
+        "checkov",
+        "tfsec",
+        "kics",
+        "terrascan",
+        "terraform_validate"
+      ],
+      "title": "AnalyzerId",
+      "type": "string"
+    },
+    "ConfigDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnostic_id": {
+          "pattern": "^tfvalidate-[0-9a-f]{12}$",
+          "title": "Diagnostic Id",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "severity": {
+          "description": "Valor original do Terraform: 'error' ou 'warning'",
+          "title": "Severity",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Path"
+        },
+        "file_path_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Path Original"
+        },
+        "start_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Line"
+        },
+        "end_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Line"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/SourceRef"
+        }
+      },
+      "required": [
+        "diagnostic_id",
+        "severity",
+        "summary",
+        "source_ref"
+      ],
+      "title": "ConfigDiagnostic",
+      "type": "object"
+    },
+    "ConsolidatedFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "consolidated_id": {
+          "pattern": "^cf-[0-9a-f]{12}$",
+          "title": "Consolidated Id",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/CorrelationState"
+        },
+        "member_ids": {
+          "description": "finding_id de todos os registros de origem",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Member Ids",
+          "type": "array"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/Tool"
+          },
+          "minItems": 1,
+          "title": "Tools",
+          "type": "array"
+        },
+        "criterion": {
+          "description": "Regra determinística que produziu o agrupamento",
+          "title": "Criterion",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        },
+        "severity_by_tool": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Severity"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Tool"
+          },
+          "title": "Severity By Tool",
+          "type": "object"
+        },
+        "scope": {
+          "default": "cross_tool",
+          "description": "intra_tool_duplicate: duplicatas exatas de UMA ferramenta (1 ferramenta, >= 2 registros)",
+          "enum": [
+            "cross_tool",
+            "intra_tool_duplicate"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "intra_tool_duplicates": {
+          "description": "finding_id dos registros colapsados como duplicata exata",
+          "items": {
+            "type": "string"
+          },
+          "title": "Intra Tool Duplicates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "consolidated_id",
+        "state",
+        "member_ids",
+        "tools",
+        "criterion",
+        "justification"
+      ],
+      "title": "ConsolidatedFinding",
+      "type": "object"
+    },
+    "CorrelationState": {
+      "enum": [
+        "MATCHED",
+        "POSSIBLE_MATCH",
+        "DISTINCT"
+      ],
+      "title": "CorrelationState",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "pattern": "^(checkov|tfsec|kics|terrascan)-[0-9a-f]{12}$",
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "executed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executed At"
+        },
+        "tool": {
+          "$ref": "#/$defs/Tool"
+        },
+        "tool_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Version"
+        },
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Aliases",
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "severity_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity Original"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "severity_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity Note"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Category"
+        },
+        "file_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Caminho normalizado, relativo ao diretório analisado quando possível",
+          "title": "File Path"
+        },
+        "file_path_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File Path Original"
+        },
+        "start_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Line"
+        },
+        "end_line": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Line"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Endereço Terraform tipo.nome, quando a ferramenta o informa",
+          "title": "Resource"
+        },
+        "cwe": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cwe",
+          "type": "array"
+        },
+        "other_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Other Ids",
+          "type": "array"
+        },
+        "remediation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Remediation"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "evidence": {
+          "additionalProperties": true,
+          "title": "Evidence",
+          "type": "object"
+        },
+        "tool_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Fingerprint"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/SourceRef"
+        }
+      },
+      "required": [
+        "finding_id",
+        "tool",
+        "rule_id",
+        "severity",
+        "source_ref"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "IntegrityCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "pattern": "^(passed|failed|not_applicable|not_checked)$",
+          "title": "Status",
+          "type": "string"
+        },
+        "n_checked": {
+          "default": 0,
+          "title": "N Checked",
+          "type": "integer"
+        },
+        "n_failed": {
+          "default": 0,
+          "title": "N Failed",
+          "type": "integer"
+        },
+        "failures": {
+          "description": "No máximo 20 exemplos",
+          "items": {
+            "type": "string"
+          },
+          "title": "Failures",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "status"
+      ],
+      "title": "IntegrityCheck",
+      "type": "object"
+    },
+    "IntegrityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "overall": {
+          "pattern": "^(passed|passed_with_unchecked|failed)$",
+          "title": "Overall",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/IntegrityCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "authenticity_note": {
+          "title": "Authenticity Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "overall",
+        "checks",
+        "authenticity_note"
+      ],
+      "title": "IntegrityReport",
+      "type": "object"
+    },
+    "Methodology": {
+      "additionalProperties": false,
+      "properties": {
+        "correlation_config": {
+          "additionalProperties": true,
+          "title": "Correlation Config",
+          "type": "object"
+        },
+        "criteria": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Criteria",
+          "type": "array"
+        },
+        "severity_mapping": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Severity Mapping",
+          "type": "object"
+        },
+        "category_equivalences": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "title": "Category Equivalences",
+          "type": "object"
+        },
+        "correlation_stats": {
+          "additionalProperties": true,
+          "title": "Correlation Stats",
+          "type": "object"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "authenticity_note": {
+          "title": "Authenticity Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "correlation_config",
+        "criteria",
+        "severity_mapping",
+        "category_equivalences",
+        "correlation_stats",
+        "limitations",
+        "authenticity_note"
+      ],
+      "title": "Methodology",
+      "type": "object"
+    },
+    "Metric": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "definition": {
+          "$ref": "#/$defs/MetricDefinition"
+        },
+        "tools_considered": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools Considered",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/MetricValue"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "definition",
+        "values"
+      ],
+      "title": "Metric",
+      "type": "object"
+    },
+    "MetricDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "formula": {
+          "title": "Formula",
+          "type": "string"
+        },
+        "numerator": {
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "title": "Denominator",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "inclusion": {
+          "title": "Inclusion",
+          "type": "string"
+        },
+        "exclusion": {
+          "title": "Exclusion",
+          "type": "string"
+        },
+        "undefined_when": {
+          "title": "Undefined When",
+          "type": "string"
+        },
+        "limitations": {
+          "title": "Limitations",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formula",
+        "numerator",
+        "denominator",
+        "unit",
+        "inclusion",
+        "exclusion",
+        "undefined_when",
+        "limitations"
+      ],
+      "title": "MetricDefinition",
+      "type": "object"
+    },
+    "MetricStatus": {
+      "enum": [
+        "computed",
+        "undefined",
+        "not_applicable"
+      ],
+      "title": "MetricStatus",
+      "type": "string"
+    },
+    "MetricValue": {
+      "additionalProperties": false,
+      "description": "Um valor de métrica. ``value`` é None se e somente se ``status != computed``: nunca se usa 0 para 'sem dados'.",
+      "properties": {
+        "key": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Key",
+          "type": "object"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numerator"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator"
+        },
+        "status": {
+          "$ref": "#/$defs/MetricStatus"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "MetricValue",
+      "type": "object"
+    },
+    "PairLink": {
+      "additionalProperties": false,
+      "description": "Evidência entre dois achados de ferramentas diferentes (somente vínculos não-DISTINCT são listados).",
+      "properties": {
+        "link_id": {
+          "pattern": "^lk-[0-9a-f]{12}$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "a_id": {
+          "title": "A Id",
+          "type": "string"
+        },
+        "b_id": {
+          "title": "B Id",
+          "type": "string"
+        },
+        "a_tool": {
+          "$ref": "#/$defs/Tool"
+        },
+        "b_tool": {
+          "$ref": "#/$defs/Tool"
+        },
+        "state": {
+          "$ref": "#/$defs/CorrelationState"
+        },
+        "criterion": {
+          "title": "Criterion",
+          "type": "string"
+        },
+        "confidence": {
+          "description": "Ordinal heurística; NÃO é probabilidade calibrada",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/Signal"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Grupo consolidado em que o vínculo foi usado/está contido, se houver",
+          "title": "Group Id"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "link_id",
+        "a_id",
+        "b_id",
+        "a_tool",
+        "b_tool",
+        "state",
+        "criterion",
+        "confidence"
+      ],
+      "title": "PairLink",
+      "type": "object"
+    },
+    "ReportFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Relativo ao diretório da execução",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "ReportFile",
+      "type": "object"
+    },
+    "RunInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "framework_version_at_scan": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framework Version At Scan"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        },
+        "manifest_path": {
+          "title": "Manifest Path",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "environment": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Environment",
+          "type": "object"
+        },
+        "analyzers_selected": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Analyzers Selected",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at",
+        "finished_at",
+        "manifest_path",
+        "manifest_sha256"
+      ],
+      "title": "RunInfo",
+      "type": "object"
+    },
+    "RunStatus": {
+      "enum": [
+        "UNAVAILABLE",
+        "EXEC_ERROR",
+        "TIMEOUT",
+        "INVALID_REPORT",
+        "OK_WITH_FINDINGS",
+        "OK_NO_FINDINGS"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO",
+        "UNKNOWN"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Signal": {
+      "additionalProperties": false,
+      "description": "Um sinal avaliado pela correlação (confirma, contradiz ou indisponível).",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True=confirma, False=contradiz, None=dado indisponível",
+          "title": "Outcome"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Signal",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Referência rastreável ao registro no relatório original.",
+      "properties": {
+        "report_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Caminho do relatório original preservado",
+          "title": "Report File"
+        },
+        "pointer": {
+          "description": "JSON Pointer (RFC 6901) do registro dentro do relatório",
+          "title": "Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pointer"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "StepRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "command": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Command",
+          "type": "array"
+        },
+        "cwd": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cwd"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Code"
+        },
+        "timed_out": {
+          "default": false,
+          "title": "Timed Out",
+          "type": "boolean"
+        },
+        "spawn_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spawn Error"
+        },
+        "stdout_truncated": {
+          "default": false,
+          "title": "Stdout Truncated",
+          "type": "boolean"
+        },
+        "stderr_truncated": {
+          "default": false,
+          "title": "Stderr Truncated",
+          "type": "boolean"
+        },
+        "stdout_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stdout File"
+        },
+        "stderr_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stderr File"
+        }
+      },
+      "required": [
+        "name",
+        "command",
+        "started_at",
+        "duration_seconds"
+      ],
+      "title": "StepRecord",
+      "type": "object"
+    },
+    "TargetInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "git_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Commit"
+        },
+        "git_dirty": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Git Dirty"
+        },
+        "terraform_files": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Terraform Files",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "path"
+      ],
+      "title": "TargetInfo",
+      "type": "object"
+    },
+    "Tool": {
+      "enum": [
+        "checkov",
+        "tfsec",
+        "kics",
+        "terrascan"
+      ],
+      "title": "Tool",
+      "type": "string"
+    },
+    "ToolRunRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzer": {
+          "$ref": "#/$defs/AnalyzerId"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RunStatus"
+        },
+        "status_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Reason"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "version_raw": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Raw"
+        },
+        "executable": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executable"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/StepRecord"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "report_files": {
+          "items": {
+            "$ref": "#/$defs/ReportFile"
+          },
+          "title": "Report Files",
+          "type": "array"
+        },
+        "n_source_records": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Source Records"
+        },
+        "n_findings": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Findings"
+        },
+        "n_diagnostics": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Diagnostics"
+        },
+        "n_skipped": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Skipped"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "finished_at": {
+          "format": "date-time",
+          "title": "Finished At",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "title": "Duration Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "analyzer",
+        "target",
+        "status",
+        "started_at",
+        "finished_at",
+        "duration_seconds"
+      ],
+      "title": "ToolRunRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "framework_version": {
+      "title": "Framework Version",
+      "type": "string"
+    },
+    "run": {
+      "$ref": "#/$defs/RunInfo"
+    },
+    "target": {
+      "$ref": "#/$defs/TargetInfo"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolRunRecord"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "groups": {
+      "items": {
+        "$ref": "#/$defs/ConsolidatedFinding"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/PairLink"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/ConfigDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/Metric"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "integrity": {
+      "$ref": "#/$defs/IntegrityReport"
+    },
+    "methodology": {
+      "$ref": "#/$defs/Methodology"
+    }
+  },
+  "required": [
+    "generated_at",
+    "framework_version",
+    "run",
+    "target",
+    "tools",
+    "findings",
+    "groups",
+    "links",
+    "diagnostics",
+    "metrics",
+    "integrity",
+    "methodology"
+  ],
+  "title": "ConsolidatedReport",
+  "type": "object"
+}

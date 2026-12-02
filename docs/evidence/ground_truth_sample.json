@@ -1,0 +1,4092 @@
+{
+  "schema_version": "1.0",
+  "description": "Amostra rotulada manualmente (ground truth) para avaliação empírica de Precisão, Revocação e F1-score da correlação entre Checkov, tfsec, KICS e Terrascan nos alvos terraform/azure, terraform/aws e terraform/gcp do TerraGoat.",
+  "n_cases": 60,
+  "decision_counts": {
+    "SAME_ISSUE": 45,
+    "DIFFERENT_ISSUE": 11,
+    "UNCERTAIN": 4
+  },
+  "cases": [
+    {
+      "case_id": "GT-001",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_30",
+        "file_path": "sql.tf",
+        "start_line": 105,
+        "resource": "azurerm_postgresql_configuration.example",
+        "finding_id": "checkov-c8607aac78a1",
+        "title": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0409",
+        "file_path": "sql.tf",
+        "start_line": 105,
+        "resource": "azurerm_postgresql_configuration.example",
+        "finding_id": "terrascan-dfbb7df615ac",
+        "title": "postgreSqlLogsEnabled",
+        "description": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+        "category": "Logging and Monitoring",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_30",
+        "terrascan": "AC_AZURE_0409"
+      },
+      "finding_ids": [
+        "checkov-c8607aac78a1",
+        "terrascan-dfbb7df615ac"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_configuration.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_30",
+          "start_line": 105,
+          "resource": "azurerm_postgresql_configuration.example",
+          "title": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0409",
+          "start_line": 105,
+          "resource": "azurerm_postgresql_configuration.example",
+          "title": "postgreSqlLogsEnabled",
+          "description": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+          "category": "Logging and Monitoring",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_postgresql_configuration.example em sql.tf:105-110) e mesmo parâmetro PostgreSQL (name = 'log_checkpoints', value = 'off'); ambas as regras exigem log_checkpoints = 'ON'."
+    },
+    {
+      "case_id": "GT-002",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "3790d386-be81-4dcf-9850-eaa7df6c10d9",
+        "file_path": "sql.tf",
+        "start_line": 109,
+        "resource": "azurerm_postgresql_configuration.example",
+        "finding_id": "kics-0bbb97b1e32b",
+        "title": "PostgreSQL Log Checkpoints Disabled",
+        "description": "Make sure that for Postgre SQL Database Server, parameter 'log_checkpoints' is set to 'ON'",
+        "category": "Observability",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0409",
+        "file_path": "sql.tf",
+        "start_line": 105,
+        "resource": "azurerm_postgresql_configuration.example",
+        "finding_id": "terrascan-dfbb7df615ac",
+        "title": "postgreSqlLogsEnabled",
+        "description": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+        "category": "Logging and Monitoring",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "3790d386-be81-4dcf-9850-eaa7df6c10d9",
+        "terrascan": "AC_AZURE_0409"
+      },
+      "finding_ids": [
+        "kics-0bbb97b1e32b",
+        "terrascan-dfbb7df615ac"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_configuration.example"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "3790d386-be81-4dcf-9850-eaa7df6c10d9",
+          "start_line": 109,
+          "resource": "azurerm_postgresql_configuration.example",
+          "title": "PostgreSQL Log Checkpoints Disabled",
+          "description": "Make sure that for Postgre SQL Database Server, parameter 'log_checkpoints' is set to 'ON'",
+          "category": "Observability",
+          "severity": "MEDIUM"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0409",
+          "start_line": 105,
+          "resource": "azurerm_postgresql_configuration.example",
+          "title": "postgreSqlLogsEnabled",
+          "description": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+          "category": "Logging and Monitoring",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_postgresql_configuration.example em sql.tf) e mesma condição de segurança (parâmetro log_checkpoints desabilitado); KICS aponta para a linha do atributo value (L109) e Terrascan para o cabeçalho do recurso (L105)."
+    },
+    {
+      "case_id": "GT-003",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0409",
+        "file_path": "sql.tf",
+        "start_line": 105,
+        "resource": "azurerm_postgresql_configuration.example",
+        "finding_id": "terrascan-dfbb7df615ac",
+        "title": "postgreSqlLogsEnabled",
+        "description": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+        "category": "Logging and Monitoring",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0024",
+        "file_path": "sql.tf",
+        "start_line": 109,
+        "resource": "azurerm_postgresql_configuration.example",
+        "finding_id": "tfsec-a9f7a49dc8e0",
+        "title": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+        "description": "Database server is not configured to log checkpoints.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "terrascan",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "terrascan": "AC_AZURE_0409",
+        "tfsec": "AVD-AZU-0024"
+      },
+      "finding_ids": [
+        "terrascan-dfbb7df615ac",
+        "tfsec-a9f7a49dc8e0"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_configuration.example"
+      ],
+      "descriptions_and_evidence": {
+        "terrascan": {
+          "rule_id": "AC_AZURE_0409",
+          "start_line": 105,
+          "resource": "azurerm_postgresql_configuration.example",
+          "title": "postgreSqlLogsEnabled",
+          "description": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+          "category": "Logging and Monitoring",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0024",
+          "start_line": 109,
+          "resource": "azurerm_postgresql_configuration.example",
+          "title": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server",
+          "description": "Database server is not configured to log checkpoints.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_postgresql_configuration.example em sql.tf) e mesmo parâmetro log_checkpoints = 'off' (L105/L109); ambos exigem ativação do log de checkpoints no PostgreSQL."
+    },
+    {
+      "case_id": "GT-004",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "2b3c671f-1b76-4741-8789-ed1fe0785dc4",
+        "file_path": "sql.tf",
+        "start_line": 102,
+        "resource": "azurerm_postgresql_configuration.thrtottling_config",
+        "finding_id": "kics-ae762b6ec5df",
+        "title": "PostgreSQL Server Without Connection Throttling",
+        "description": "Ensure that Connection Throttling is set for the PostgreSQL server",
+        "category": "Observability",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0414",
+        "file_path": "sql.tf",
+        "start_line": 98,
+        "resource": "azurerm_postgresql_configuration.thrtottling_config",
+        "finding_id": "terrascan-5e0ac2c6c1e0",
+        "title": "reme_connectionThrottling",
+        "description": "Ensure server parameter 'connection_throttling' is set to 'ON' for PostgreSQL Database Server",
+        "category": "Logging and Monitoring",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "2b3c671f-1b76-4741-8789-ed1fe0785dc4",
+        "terrascan": "AC_AZURE_0414"
+      },
+      "finding_ids": [
+        "kics-ae762b6ec5df",
+        "terrascan-5e0ac2c6c1e0"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_configuration.thrtottling_config"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "2b3c671f-1b76-4741-8789-ed1fe0785dc4",
+          "start_line": 102,
+          "resource": "azurerm_postgresql_configuration.thrtottling_config",
+          "title": "PostgreSQL Server Without Connection Throttling",
+          "description": "Ensure that Connection Throttling is set for the PostgreSQL server",
+          "category": "Observability",
+          "severity": "MEDIUM"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0414",
+          "start_line": 98,
+          "resource": "azurerm_postgresql_configuration.thrtottling_config",
+          "title": "reme_connectionThrottling",
+          "description": "Ensure server parameter 'connection_throttling' is set to 'ON' for PostgreSQL Database Server",
+          "category": "Logging and Monitoring",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_postgresql_configuration.thrtottling_config em sql.tf:98-103) e mesmo parâmetro connection_throttling = 'off'; ambas as ferramentas reportam a desativação de connection_throttling."
+    },
+    {
+      "case_id": "GT-005",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+        "file_path": "sql.tf",
+        "start_line": 85,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "kics-f353ad73d35f",
+        "title": "SSL Enforce Disabled",
+        "description": "Make sure that for PosgreSQL, the 'Enforce SSL connection' is set to 'ENABLED'",
+        "category": "Encryption",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0408",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "terrascan-6049714e19ca",
+        "title": "reme_sslEnforceDisabled",
+        "description": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for PostgreSQL Database Server",
+        "category": "Infrastructure Security",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+        "terrascan": "AC_AZURE_0408"
+      },
+      "finding_ids": [
+        "kics-f353ad73d35f",
+        "terrascan-6049714e19ca"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_server.example"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+          "start_line": 85,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "SSL Enforce Disabled",
+          "description": "Make sure that for PosgreSQL, the 'Enforce SSL connection' is set to 'ENABLED'",
+          "category": "Encryption",
+          "severity": "MEDIUM"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0408",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "reme_sslEnforceDisabled",
+          "description": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for PostgreSQL Database Server",
+          "category": "Infrastructure Security",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (azurerm_postgresql_server.example em sql.tf:73-96) e mesmo atributo (ssl_enforcement_enabled = false na linha 85); ambas exigem que a conexão SSL seja obrigatória (ENABLED)."
+    },
+    {
+      "case_id": "GT-006",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_29",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "checkov-1e99bc6063a1",
+        "title": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for PostgreSQL Database Server",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0020",
+        "file_path": "sql.tf",
+        "start_line": 85,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "tfsec-c5823b3b9c88",
+        "title": "SSL should be enforced on database connections where applicable",
+        "description": "Database server does not have enforce SSL.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_29",
+        "tfsec": "AVD-AZU-0020"
+      },
+      "finding_ids": [
+        "checkov-1e99bc6063a1",
+        "tfsec-c5823b3b9c88"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_server.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_29",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for PostgreSQL Database Server",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0020",
+          "start_line": 85,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "SSL should be enforced on database connections where applicable",
+          "description": "Database server does not have enforce SSL.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (azurerm_postgresql_server.example em sql.tf) e mesmo atributo ssl_enforcement_enabled = false (linha 85)."
+    },
+    {
+      "case_id": "GT-007",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_7",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "checkov-12704a98094d",
+        "title": "Ensure AKS cluster has Network Policy configured",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0158",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "terrascan-a5519042aa52",
+        "title": "networkPolicyEnabled",
+        "description": "Ensure AKS cluster has Network Policy configured.",
+        "category": "Infrastructure Security",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_7",
+        "terrascan": "AC_AZURE_0158"
+      },
+      "finding_ids": [
+        "checkov-12704a98094d",
+        "terrascan-a5519042aa52"
+      ],
+      "file_path": "aks.tf",
+      "resources": [
+        "azurerm_kubernetes_cluster.k8s_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_7",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "Ensure AKS cluster has Network Policy configured",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0158",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "networkPolicyEnabled",
+          "description": "Ensure AKS cluster has Network Policy configured.",
+          "category": "Infrastructure Security",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (azurerm_kubernetes_cluster.k8s_cluster em aks.tf:1-35) e mesma condição: ausência de network_profile.network_policy configurado no cluster AKS."
+    },
+    {
+      "case_id": "GT-008",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0158",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "terrascan-a5519042aa52",
+        "title": "networkPolicyEnabled",
+        "description": "Ensure AKS cluster has Network Policy configured.",
+        "category": "Infrastructure Security",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0043",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "tfsec-cb8ae3d29952",
+        "title": "Ensure AKS cluster has Network Policy configured",
+        "description": "Kubernetes cluster does not have a network policy set.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "terrascan",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "terrascan": "AC_AZURE_0158",
+        "tfsec": "AVD-AZU-0043"
+      },
+      "finding_ids": [
+        "terrascan-a5519042aa52",
+        "tfsec-cb8ae3d29952"
+      ],
+      "file_path": "aks.tf",
+      "resources": [
+        "azurerm_kubernetes_cluster.k8s_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "terrascan": {
+          "rule_id": "AC_AZURE_0158",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "networkPolicyEnabled",
+          "description": "Ensure AKS cluster has Network Policy configured.",
+          "category": "Infrastructure Security",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0043",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "Ensure AKS cluster has Network Policy configured",
+          "description": "Kubernetes cluster does not have a network policy set.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (azurerm_kubernetes_cluster.k8s_cluster em aks.tf:1-35) e mesma omissão de network_policy no bloco network_profile do cluster AKS."
+    },
+    {
+      "case_id": "GT-009",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_28",
+        "file_path": "sql.tf",
+        "start_line": 44,
+        "resource": "azurerm_mysql_server.example",
+        "finding_id": "checkov-3452ad1e21cb",
+        "title": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for MySQL Database Server",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0131",
+        "file_path": "sql.tf",
+        "start_line": 44,
+        "resource": "azurerm_mysql_server.example",
+        "finding_id": "terrascan-ebd509b39b84",
+        "title": "sslConnectionEnabled",
+        "description": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for MySQL Database Server.",
+        "category": "Infrastructure Security",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_28",
+        "terrascan": "AC_AZURE_0131"
+      },
+      "finding_ids": [
+        "checkov-3452ad1e21cb",
+        "terrascan-ebd509b39b84"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_mysql_server.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_28",
+          "start_line": 44,
+          "resource": "azurerm_mysql_server.example",
+          "title": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for MySQL Database Server",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0131",
+          "start_line": 44,
+          "resource": "azurerm_mysql_server.example",
+          "title": "sslConnectionEnabled",
+          "description": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for MySQL Database Server.",
+          "category": "Infrastructure Security",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (azurerm_mysql_server.example em sql.tf:44-71) e mesmo atributo ssl_enforcement_enabled = false (linha 60)."
+    },
+    {
+      "case_id": "GT-010",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_37",
+        "file_path": "logging.tf",
+        "start_line": 1,
+        "resource": "azurerm_monitor_log_profile.logging_profile",
+        "finding_id": "checkov-0aeb79f88cb0",
+        "title": "Ensure that Activity Log Retention is set 365 days or greater",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "kics",
+        "rule_id": "2b856bf9-8e8c-4005-875f-303a8cba3918",
+        "file_path": "logging.tf",
+        "start_line": 8,
+        "resource": "azurerm_monitor_log_profile.logging_profile",
+        "finding_id": "kics-fc79dac0c3df",
+        "title": "Small Activity Log Retention Period",
+        "description": "Ensure that Activity Log Retention is set 365 days or greater",
+        "category": "Observability",
+        "severity": "LOW"
+      },
+      "tools": [
+        "checkov",
+        "kics"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_37",
+        "kics": "2b856bf9-8e8c-4005-875f-303a8cba3918"
+      },
+      "finding_ids": [
+        "checkov-0aeb79f88cb0",
+        "kics-fc79dac0c3df"
+      ],
+      "file_path": "logging.tf",
+      "resources": [
+        "azurerm_monitor_log_profile.logging_profile"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_37",
+          "start_line": 1,
+          "resource": "azurerm_monitor_log_profile.logging_profile",
+          "title": "Ensure that Activity Log Retention is set 365 days or greater",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "kics": {
+          "rule_id": "2b856bf9-8e8c-4005-875f-303a8cba3918",
+          "start_line": 8,
+          "resource": "azurerm_monitor_log_profile.logging_profile",
+          "title": "Small Activity Log Retention Period",
+          "description": "Ensure that Activity Log Retention is set 365 days or greater",
+          "category": "Observability",
+          "severity": "LOW"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_monitor_log_profile.logging_profile em logging.tf:1-10) e mesmo atributo retention_policy.days = 7 (linha 8), abaixo do mínimo de 365 dias."
+    },
+    {
+      "case_id": "GT-011",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "2b856bf9-8e8c-4005-875f-303a8cba3918",
+        "file_path": "logging.tf",
+        "start_line": 8,
+        "resource": "azurerm_monitor_log_profile.logging_profile",
+        "finding_id": "kics-fc79dac0c3df",
+        "title": "Small Activity Log Retention Period",
+        "description": "Ensure that Activity Log Retention is set 365 days or greater",
+        "category": "Observability",
+        "severity": "LOW"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0031",
+        "file_path": "logging.tf",
+        "start_line": 8,
+        "resource": "azurerm_monitor_log_profile.logging_profile",
+        "finding_id": "tfsec-ea0c23eba6c3",
+        "title": "Ensure the activity retention log is set to at least a year",
+        "description": "Profile has a log retention policy of less than 1 year.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "2b856bf9-8e8c-4005-875f-303a8cba3918",
+        "tfsec": "AVD-AZU-0031"
+      },
+      "finding_ids": [
+        "kics-fc79dac0c3df",
+        "tfsec-ea0c23eba6c3"
+      ],
+      "file_path": "logging.tf",
+      "resources": [
+        "azurerm_monitor_log_profile.logging_profile"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "2b856bf9-8e8c-4005-875f-303a8cba3918",
+          "start_line": 8,
+          "resource": "azurerm_monitor_log_profile.logging_profile",
+          "title": "Small Activity Log Retention Period",
+          "description": "Ensure that Activity Log Retention is set 365 days or greater",
+          "category": "Observability",
+          "severity": "LOW"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0031",
+          "start_line": 8,
+          "resource": "azurerm_monitor_log_profile.logging_profile",
+          "title": "Ensure the activity retention log is set to at least a year",
+          "description": "Profile has a log retention policy of less than 1 year.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_monitor_log_profile.logging_profile em logging.tf) e mesma linha 8 (retention_policy.days = 7 < 365 dias)."
+    },
+    {
+      "case_id": "GT-012",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "38c71c00-c177-4cd7-8d36-cd1007cdb190",
+        "file_path": "key_vault.tf",
+        "start_line": 1,
+        "resource": "azurerm_key_vault.example",
+        "finding_id": "kics-78e7f5a75649",
+        "title": "Vault Auditing Disabled",
+        "description": "Ensure that logging for Azure KeyVault is 'Enabled'",
+        "category": "Observability",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0169",
+        "file_path": "key_vault.tf",
+        "start_line": 1,
+        "resource": "azurerm_key_vault.example",
+        "finding_id": "terrascan-274bb28321c7",
+        "title": "reme_keyVaultAuditLoggingEnabled",
+        "description": "Ensure that logging for Azure KeyVault is 'Enabled'",
+        "category": "Logging and Monitoring",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "38c71c00-c177-4cd7-8d36-cd1007cdb190",
+        "terrascan": "AC_AZURE_0169"
+      },
+      "finding_ids": [
+        "kics-78e7f5a75649",
+        "terrascan-274bb28321c7"
+      ],
+      "file_path": "key_vault.tf",
+      "resources": [
+        "azurerm_key_vault.example"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "38c71c00-c177-4cd7-8d36-cd1007cdb190",
+          "start_line": 1,
+          "resource": "azurerm_key_vault.example",
+          "title": "Vault Auditing Disabled",
+          "description": "Ensure that logging for Azure KeyVault is 'Enabled'",
+          "category": "Observability",
+          "severity": "MEDIUM"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0169",
+          "start_line": 1,
+          "resource": "azurerm_key_vault.example",
+          "title": "reme_keyVaultAuditLoggingEnabled",
+          "description": "Ensure that logging for Azure KeyVault is 'Enabled'",
+          "category": "Logging and Monitoring",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (azurerm_key_vault.example em key_vault.tf:1-31) e mesma condição: ausência de diagnóstico/auditoria de logs (Ensure that logging for Azure KeyVault is 'Enabled'). Caso limítrofe pois ambas apontam apenas para a linha 1 sem atributo estruturado."
+    },
+    {
+      "case_id": "GT-013",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV2_AZURE_31",
+        "file_path": "networking.tf",
+        "start_line": 18,
+        "resource": "azurerm_subnet.example",
+        "finding_id": "checkov-ac1818ec7896",
+        "title": "Ensure VNET subnet is configured with a Network Security Group (NSG)",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0356",
+        "file_path": "networking.tf",
+        "start_line": 18,
+        "resource": "azurerm_subnet.example",
+        "finding_id": "terrascan-8bbfefc58ea3",
+        "title": "reme_noSecurityGroupAssociated",
+        "description": "Ensure that Azure Virtual Network subnet is configured with a Network Security Group",
+        "category": "Infrastructure Security",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV2_AZURE_31",
+        "terrascan": "AC_AZURE_0356"
+      },
+      "finding_ids": [
+        "checkov-ac1818ec7896",
+        "terrascan-8bbfefc58ea3"
+      ],
+      "file_path": "networking.tf",
+      "resources": [
+        "azurerm_subnet.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV2_AZURE_31",
+          "start_line": 18,
+          "resource": "azurerm_subnet.example",
+          "title": "Ensure VNET subnet is configured with a Network Security Group (NSG)",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0356",
+          "start_line": 18,
+          "resource": "azurerm_subnet.example",
+          "title": "reme_noSecurityGroupAssociated",
+          "description": "Ensure that Azure Virtual Network subnet is configured with a Network Security Group",
+          "category": "Infrastructure Security",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (azurerm_subnet.example em networking.tf:18-23) e mesma condição: sub-rede sem associação a um Network Security Group (NSG)."
+    },
+    {
+      "case_id": "GT-014",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_147",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "checkov-6796e29b80a2",
+        "title": "Ensure PostgreSQL is using the latest version of TLS encryption",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0026",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "tfsec-98bce538b842",
+        "title": "Databases should have the minimum TLS set for connections",
+        "description": "Database server does not require a secure TLS version.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_147",
+        "tfsec": "AVD-AZU-0026"
+      },
+      "finding_ids": [
+        "checkov-6796e29b80a2",
+        "tfsec-98bce538b842"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_server.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_147",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "Ensure PostgreSQL is using the latest version of TLS encryption",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0026",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "Databases should have the minimum TLS set for connections",
+          "description": "Database server does not require a secure TLS version.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (azurerm_postgresql_server.example em sql.tf:73-96) e mesma condição: versão mínima de TLS insegura/ausente (ssl_minimal_tls_version_enforced). Caso limítrofe sem linha estreita nem atributo extraído em ambas."
+    },
+    {
+      "case_id": "GT-015",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_8",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "checkov-2fc0df346290",
+        "title": "Ensure Kubernetes Dashboard is disabled",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0161",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "terrascan-b6ae6187a770",
+        "title": "kubeDashboardDisabled",
+        "description": "Ensure Kube Dashboard is disabled",
+        "category": "Infrastructure Security",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_8",
+        "terrascan": "AC_AZURE_0161"
+      },
+      "finding_ids": [
+        "checkov-2fc0df346290",
+        "terrascan-b6ae6187a770"
+      ],
+      "file_path": "aks.tf",
+      "resources": [
+        "azurerm_kubernetes_cluster.k8s_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_8",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "Ensure Kubernetes Dashboard is disabled",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0161",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "kubeDashboardDisabled",
+          "description": "Ensure Kube Dashboard is disabled",
+          "category": "Infrastructure Security",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "configuration_and_best_practices",
+      "justification": "Mesmo recurso (azurerm_kubernetes_cluster.k8s_cluster em aks.tf) e mesmo atributo (addon_profile.kube_dashboard.enabled = true na linha 19). Caso difícil: Checkov usa 'Kubernetes Dashboard' e já formou par confirmado com KICS por attribute_match, enquanto Terrascan usa a abreviação 'Kube Dashboard'."
+    },
+    {
+      "case_id": "GT-016",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_109",
+        "file_path": "key_vault.tf",
+        "start_line": 1,
+        "resource": "azurerm_key_vault.example",
+        "finding_id": "checkov-553b1b9e08ff",
+        "title": "Ensure that key vault allows firewall rules settings",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0013",
+        "file_path": "key_vault.tf",
+        "start_line": 1,
+        "resource": "azurerm_key_vault.example",
+        "finding_id": "tfsec-57818a53070e",
+        "title": "Key vault should have the network acl block specified",
+        "description": "Vault network ACL does not block access by default.",
+        "category": null,
+        "severity": "CRITICAL"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_109",
+        "tfsec": "AVD-AZU-0013"
+      },
+      "finding_ids": [
+        "checkov-553b1b9e08ff",
+        "tfsec-57818a53070e"
+      ],
+      "file_path": "key_vault.tf",
+      "resources": [
+        "azurerm_key_vault.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_109",
+          "start_line": 1,
+          "resource": "azurerm_key_vault.example",
+          "title": "Ensure that key vault allows firewall rules settings",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0013",
+          "start_line": 1,
+          "resource": "azurerm_key_vault.example",
+          "title": "Key vault should have the network acl block specified",
+          "description": "Vault network ACL does not block access by default.",
+          "category": null,
+          "severity": "CRITICAL"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (azurerm_key_vault.example em key_vault.tf:1-31) e mesmo bloco/atributo (network_acls.default_action ausente/Allow). Caso difícil: Checkov se uniu ao KICS via attribute_match e bloqueou a entrada do tfsec por cross_group."
+    },
+    {
+      "case_id": "GT-017",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_189",
+        "file_path": "key_vault.tf",
+        "start_line": 1,
+        "resource": "azurerm_key_vault.example",
+        "finding_id": "checkov-4f51728e6f83",
+        "title": "Ensure that Azure Key Vault disables public network access",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0013",
+        "file_path": "key_vault.tf",
+        "start_line": 1,
+        "resource": "azurerm_key_vault.example",
+        "finding_id": "tfsec-57818a53070e",
+        "title": "Key vault should have the network acl block specified",
+        "description": "Vault network ACL does not block access by default.",
+        "category": null,
+        "severity": "CRITICAL"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_189",
+        "tfsec": "AVD-AZU-0013"
+      },
+      "finding_ids": [
+        "checkov-4f51728e6f83",
+        "tfsec-57818a53070e"
+      ],
+      "file_path": "key_vault.tf",
+      "resources": [
+        "azurerm_key_vault.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_189",
+          "start_line": 1,
+          "resource": "azurerm_key_vault.example",
+          "title": "Ensure that Azure Key Vault disables public network access",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0013",
+          "start_line": 1,
+          "resource": "azurerm_key_vault.example",
+          "title": "Key vault should have the network acl block specified",
+          "description": "Vault network ACL does not block access by default.",
+          "category": null,
+          "severity": "CRITICAL"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (azurerm_key_vault.example em key_vault.tf), porém atributos Terraform distintos: CKV_AZURE_189 verifica o atributo booleano de nível superior public_network_access_enabled = false, enquanto AVD-AZU-0013 exige o bloco aninhado network_acls com default_action = 'Deny'."
+    },
+    {
+      "case_id": "GT-018",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_29",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "checkov-1e99bc6063a1",
+        "title": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for PostgreSQL Database Server",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AZURE_0407",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "terrascan-8973770bd3a0",
+        "title": "reme_geoRedundancyDisabled",
+        "description": "Ensure that Geo Redundant Backups is enabled on PostgreSQL",
+        "category": "Resilience",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_29",
+        "terrascan": "AC_AZURE_0407"
+      },
+      "finding_ids": [
+        "checkov-1e99bc6063a1",
+        "terrascan-8973770bd3a0"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_server.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_29",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "Ensure 'Enforce SSL connection' is set to 'ENABLED' for PostgreSQL Database Server",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AZURE_0407",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "reme_geoRedundancyDisabled",
+          "description": "Ensure that Geo Redundant Backups is enabled on PostgreSQL",
+          "category": "Resilience",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "backup_and_resilience",
+      "justification": "Mesmo recurso (azurerm_postgresql_server.example em sql.tf:73-96), mas problemas distintos: CKV_AZURE_29 avalia ssl_enforcement_enabled (linha 85), enquanto AC_AZURE_0407 avalia geo_redundant_backup_enabled (linha 80)."
+    },
+    {
+      "case_id": "GT-019",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+        "file_path": "sql.tf",
+        "start_line": 85,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "kics-f353ad73d35f",
+        "title": "SSL Enforce Disabled",
+        "description": "Make sure that for PosgreSQL, the 'Enforce SSL connection' is set to 'ENABLED'",
+        "category": "Encryption",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0022",
+        "file_path": "sql.tf",
+        "start_line": 73,
+        "resource": "azurerm_postgresql_server.example",
+        "finding_id": "tfsec-d3f702455093",
+        "title": "Ensure databases are not publicly accessible",
+        "description": "Database server has public network access enabled.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+        "tfsec": "AVD-AZU-0022"
+      },
+      "finding_ids": [
+        "kics-f353ad73d35f",
+        "tfsec-d3f702455093"
+      ],
+      "file_path": "sql.tf",
+      "resources": [
+        "azurerm_postgresql_server.example"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "0437633b-daa6-4bbc-8526-c0d2443b946e",
+          "start_line": 85,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "SSL Enforce Disabled",
+          "description": "Make sure that for PosgreSQL, the 'Enforce SSL connection' is set to 'ENABLED'",
+          "category": "Encryption",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0022",
+          "start_line": 73,
+          "resource": "azurerm_postgresql_server.example",
+          "title": "Ensure databases are not publicly accessible",
+          "description": "Database server has public network access enabled.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (azurerm_postgresql_server.example em sql.tf), mas controles independentes: KICS 0437633b verifica ssl_enforcement_enabled (L85) e tfsec AVD-AZU-0022 verifica public_network_access_enabled (L84)."
+    },
+    {
+      "case_id": "GT-020",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_59",
+        "file_path": "storage.tf",
+        "start_line": 23,
+        "resource": "azurerm_storage_account.example",
+        "finding_id": "checkov-2594ce96b2fc",
+        "title": "Ensure that Storage accounts disallow public access",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0011",
+        "file_path": "storage.tf",
+        "start_line": 23,
+        "resource": "azurerm_storage_account.example",
+        "finding_id": "tfsec-e68f3f80adcb",
+        "title": "The minimum TLS version for Storage Accounts should be TLS1_2",
+        "description": "Storage account uses an insecure TLS version.",
+        "category": null,
+        "severity": "CRITICAL"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_59",
+        "tfsec": "AVD-AZU-0011"
+      },
+      "finding_ids": [
+        "checkov-2594ce96b2fc",
+        "tfsec-e68f3f80adcb"
+      ],
+      "file_path": "storage.tf",
+      "resources": [
+        "azurerm_storage_account.example"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_59",
+          "start_line": 23,
+          "resource": "azurerm_storage_account.example",
+          "title": "Ensure that Storage accounts disallow public access",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0011",
+          "start_line": 23,
+          "resource": "azurerm_storage_account.example",
+          "title": "The minimum TLS version for Storage Accounts should be TLS1_2",
+          "description": "Storage account uses an insecure TLS version.",
+          "category": null,
+          "severity": "CRITICAL"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (azurerm_storage_account.example em storage.tf:23-60), porém problemas distintos: CKV_AZURE_59 avalia controle de acesso de rede (default_action = 'Deny'), enquanto AVD-AZU-0011 avalia min_tls_version = 'TLS1_2'."
+    },
+    {
+      "case_id": "GT-021",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_4",
+        "file_path": "aks.tf",
+        "start_line": 1,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "checkov-954727714f55",
+        "title": "Ensure AKS logging to Azure Monitoring is Configured",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0042",
+        "file_path": "aks.tf",
+        "start_line": 23,
+        "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+        "finding_id": "tfsec-4aa23de84495",
+        "title": "Ensure RBAC is enabled on AKS clusters",
+        "description": "Cluster has RBAC disabled",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_4",
+        "tfsec": "AVD-AZU-0042"
+      },
+      "finding_ids": [
+        "checkov-954727714f55",
+        "tfsec-4aa23de84495"
+      ],
+      "file_path": "aks.tf",
+      "resources": [
+        "azurerm_kubernetes_cluster.k8s_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_4",
+          "start_line": 1,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "Ensure AKS logging to Azure Monitoring is Configured",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0042",
+          "start_line": 23,
+          "resource": "azurerm_kubernetes_cluster.k8s_cluster",
+          "title": "Ensure RBAC is enabled on AKS clusters",
+          "description": "Cluster has RBAC disabled",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (azurerm_kubernetes_cluster.k8s_cluster em aks.tf), mas atributos distintos: CKV_AZURE_4 verifica addon_profile.oms_agent (monitoramento, L16) e AVD-AZU-0042 verifica role_based_access_control.enabled (RBAC, L23)."
+    },
+    {
+      "case_id": "GT-022",
+      "target": "terraform/azure",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AZURE_38",
+        "file_path": "logging.tf",
+        "start_line": 1,
+        "resource": "azurerm_monitor_log_profile.logging_profile",
+        "finding_id": "checkov-e32999fcffc9",
+        "title": "Ensure audit profile captures all the activities",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AZU-0033",
+        "file_path": "logging.tf",
+        "start_line": 1,
+        "resource": "azurerm_monitor_log_profile.logging_profile",
+        "finding_id": "tfsec-3d022951c433",
+        "title": "Ensure log profile captures all activities",
+        "description": "Log profile does not require the 'Delete' category.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AZURE_38",
+        "tfsec": "AVD-AZU-0033"
+      },
+      "finding_ids": [
+        "checkov-e32999fcffc9",
+        "tfsec-3d022951c433"
+      ],
+      "file_path": "logging.tf",
+      "resources": [
+        "azurerm_monitor_log_profile.logging_profile"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AZURE_38",
+          "start_line": 1,
+          "resource": "azurerm_monitor_log_profile.logging_profile",
+          "title": "Ensure audit profile captures all the activities",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AZU-0033",
+          "start_line": 1,
+          "resource": "azurerm_monitor_log_profile.logging_profile",
+          "title": "Ensure log profile captures all activities",
+          "description": "Log profile does not require the 'Delete' category.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "UNCERTAIN",
+      "expected_group": "UNCERTAIN",
+      "canonical_category": "observability_and_logging",
+      "justification": "Ambos inspecionam o atributo categories de azurerm_monitor_log_profile.logging_profile (logging.tf:1-10), mas CKV_AZURE_38 é uma regra única que exige todas as 3 categorias ('Write', 'Delete', 'Action') simultaneamente, enquanto o tfsec emite diagnósticos AVD-AZU-0033 separados por categoria faltante ('Delete' e 'Write'). A equivalência 1-para-1 entre a regra agregada e um diagnóstico parcial é metodologicamente ambígua."
+    },
+    {
+      "case_id": "GT-023",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_126",
+        "file_path": "ec2.tf",
+        "start_line": 1,
+        "resource": "aws_instance.web_host",
+        "finding_id": "checkov-8b85e908421c",
+        "title": "Ensure that detailed monitoring is enabled for EC2 instances",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0480",
+        "file_path": "ec2.tf",
+        "start_line": 1,
+        "resource": "aws_instance.web_host",
+        "finding_id": "terrascan-3e210528394e",
+        "title": "detailedMonitoringEnabledInstance",
+        "description": "Ensure that detailed monitoring is enabled for EC2 instances.",
+        "category": "Logging and Monitoring",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_126",
+        "terrascan": "AC_AWS_0480"
+      },
+      "finding_ids": [
+        "checkov-8b85e908421c",
+        "terrascan-3e210528394e"
+      ],
+      "file_path": "ec2.tf",
+      "resources": [
+        "aws_instance.web_host"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_126",
+          "start_line": 1,
+          "resource": "aws_instance.web_host",
+          "title": "Ensure that detailed monitoring is enabled for EC2 instances",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0480",
+          "start_line": 1,
+          "resource": "aws_instance.web_host",
+          "title": "detailedMonitoringEnabledInstance",
+          "description": "Ensure that detailed monitoring is enabled for EC2 instances.",
+          "category": "Logging and Monitoring",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (aws_instance.web_host em ec2.tf:1-32) e mesmo atributo (monitoring = true ausente/false); ambos exigem monitoramento detalhado habilitado na instância EC2."
+    },
+    {
+      "case_id": "GT-024",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_16",
+        "file_path": "db-app.tf",
+        "start_line": 1,
+        "resource": "aws_db_instance.default",
+        "finding_id": "checkov-629e5db40acf",
+        "title": "Ensure all data stored in the RDS is securely encrypted at rest",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "kics",
+        "rule_id": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+        "file_path": "db-app.tf",
+        "start_line": 19,
+        "resource": "aws_db_instance.default",
+        "finding_id": "kics-2bb439444099",
+        "title": "DB Instance Storage Not Encrypted",
+        "description": "AWS DB Instance should have its storage encrypted by setting the parameter to 'true'. The storage_encrypted default value is 'false'.",
+        "category": "Encryption",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "kics"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_16",
+        "kics": "08bd0760-8752-44e1-9779-7bb369b2b4e4"
+      },
+      "finding_ids": [
+        "checkov-629e5db40acf",
+        "kics-2bb439444099"
+      ],
+      "file_path": "db-app.tf",
+      "resources": [
+        "aws_db_instance.default"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_16",
+          "start_line": 1,
+          "resource": "aws_db_instance.default",
+          "title": "Ensure all data stored in the RDS is securely encrypted at rest",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "kics": {
+          "rule_id": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+          "start_line": 19,
+          "resource": "aws_db_instance.default",
+          "title": "DB Instance Storage Not Encrypted",
+          "description": "AWS DB Instance should have its storage encrypted by setting the parameter to 'true'. The storage_encrypted default value is 'false'.",
+          "category": "Encryption",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_db_instance.default em db-app.tf:1-42) e mesmo atributo storage_encrypted = false (linha 19)."
+    },
+    {
+      "case_id": "GT-025",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+        "file_path": "db-app.tf",
+        "start_line": 19,
+        "resource": "aws_db_instance.default",
+        "finding_id": "kics-2bb439444099",
+        "title": "DB Instance Storage Not Encrypted",
+        "description": "AWS DB Instance should have its storage encrypted by setting the parameter to 'true'. The storage_encrypted default value is 'false'.",
+        "category": "Encryption",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0080",
+        "file_path": "db-app.tf",
+        "start_line": 19,
+        "resource": "aws_db_instance.default",
+        "finding_id": "tfsec-f8b8076152b7",
+        "title": "RDS encryption has not been enabled at a DB Instance level.",
+        "description": "Instance does not have storage encryption enabled.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+        "tfsec": "AVD-AWS-0080"
+      },
+      "finding_ids": [
+        "kics-2bb439444099",
+        "tfsec-f8b8076152b7"
+      ],
+      "file_path": "db-app.tf",
+      "resources": [
+        "aws_db_instance.default"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "08bd0760-8752-44e1-9779-7bb369b2b4e4",
+          "start_line": 19,
+          "resource": "aws_db_instance.default",
+          "title": "DB Instance Storage Not Encrypted",
+          "description": "AWS DB Instance should have its storage encrypted by setting the parameter to 'true'. The storage_encrypted default value is 'false'.",
+          "category": "Encryption",
+          "severity": "HIGH"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0080",
+          "start_line": 19,
+          "resource": "aws_db_instance.default",
+          "title": "RDS encryption has not been enabled at a DB Instance level.",
+          "description": "Instance does not have storage encryption enabled.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_db_instance.default em db-app.tf) e mesma linha 19 (storage_encrypted = false)."
+    },
+    {
+      "case_id": "GT-026",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_133",
+        "file_path": "db-app.tf",
+        "start_line": 1,
+        "resource": "aws_db_instance.default",
+        "finding_id": "checkov-8fb615eec536",
+        "title": "Ensure that RDS instances has backup policy",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0077",
+        "file_path": "db-app.tf",
+        "start_line": 18,
+        "resource": "aws_db_instance.default",
+        "finding_id": "tfsec-2d8d8a439455",
+        "title": "RDS Cluster and RDS instance should have backup retention longer than default 1 day",
+        "description": "Instance has very low backup retention period.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_133",
+        "tfsec": "AVD-AWS-0077"
+      },
+      "finding_ids": [
+        "checkov-8fb615eec536",
+        "tfsec-2d8d8a439455"
+      ],
+      "file_path": "db-app.tf",
+      "resources": [
+        "aws_db_instance.default"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_133",
+          "start_line": 1,
+          "resource": "aws_db_instance.default",
+          "title": "Ensure that RDS instances has backup policy",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0077",
+          "start_line": 18,
+          "resource": "aws_db_instance.default",
+          "title": "RDS Cluster and RDS instance should have backup retention longer than default 1 day",
+          "description": "Instance has very low backup retention period.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "backup_and_resilience",
+      "justification": "Mesmo recurso (aws_db_instance.default em db-app.tf) e mesmo atributo backup_retention_period = 0 (linha 18)."
+    },
+    {
+      "case_id": "GT-027",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_17",
+        "file_path": "db-app.tf",
+        "start_line": 1,
+        "resource": "aws_db_instance.default",
+        "finding_id": "checkov-c1ebc89578bd",
+        "title": "Ensure all data stored in RDS is not publicly accessible",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0082",
+        "file_path": "db-app.tf",
+        "start_line": 22,
+        "resource": "aws_db_instance.default",
+        "finding_id": "tfsec-a49308e9c09d",
+        "title": "A database resource is marked as publicly accessible.",
+        "description": "Instance is exposed publicly.",
+        "category": null,
+        "severity": "CRITICAL"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_17",
+        "tfsec": "AVD-AWS-0082"
+      },
+      "finding_ids": [
+        "checkov-c1ebc89578bd",
+        "tfsec-a49308e9c09d"
+      ],
+      "file_path": "db-app.tf",
+      "resources": [
+        "aws_db_instance.default"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_17",
+          "start_line": 1,
+          "resource": "aws_db_instance.default",
+          "title": "Ensure all data stored in RDS is not publicly accessible",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0082",
+          "start_line": 22,
+          "resource": "aws_db_instance.default",
+          "title": "A database resource is marked as publicly accessible.",
+          "description": "Instance is exposed publicly.",
+          "category": null,
+          "severity": "CRITICAL"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (aws_db_instance.default em db-app.tf) e mesmo atributo publicly_accessible = true (linha 22)."
+    },
+    {
+      "case_id": "GT-028",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV2_AWS_11",
+        "file_path": "eks.tf",
+        "start_line": 44,
+        "resource": "aws_vpc.eks_vpc",
+        "finding_id": "checkov-c7b06b16bd91",
+        "title": "Ensure VPC flow logging is enabled in all VPCs",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0369",
+        "file_path": "eks.tf",
+        "start_line": 44,
+        "resource": "aws_vpc.eks_vpc",
+        "finding_id": "terrascan-16d56ead7e04",
+        "title": "vpcFlowLogsNotEnabled",
+        "description": "Ensure VPC flow logging is enabled in all VPCs",
+        "category": "Logging and Monitoring",
+        "severity": "LOW"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV2_AWS_11",
+        "terrascan": "AC_AWS_0369"
+      },
+      "finding_ids": [
+        "checkov-c7b06b16bd91",
+        "terrascan-16d56ead7e04"
+      ],
+      "file_path": "eks.tf",
+      "resources": [
+        "aws_vpc.eks_vpc"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV2_AWS_11",
+          "start_line": 44,
+          "resource": "aws_vpc.eks_vpc",
+          "title": "Ensure VPC flow logging is enabled in all VPCs",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0369",
+          "start_line": 44,
+          "resource": "aws_vpc.eks_vpc",
+          "title": "vpcFlowLogsNotEnabled",
+          "description": "Ensure VPC flow logging is enabled in all VPCs",
+          "category": "Logging and Monitoring",
+          "severity": "LOW"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (aws_vpc.eks_vpc em eks.tf:44-60) e mesma condição: ausência de VPC Flow Logs associados à VPC."
+    },
+    {
+      "case_id": "GT-029",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_7",
+        "file_path": "kms.tf",
+        "start_line": 1,
+        "resource": "aws_kms_key.logs_key",
+        "finding_id": "checkov-d7450af3feff",
+        "title": "Ensure rotation for customer created CMKs is enabled",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0160",
+        "file_path": "kms.tf",
+        "start_line": 1,
+        "resource": "aws_kms_key.logs_key",
+        "finding_id": "terrascan-351fb2b89b20",
+        "title": "kmsKeyRotationDisabled",
+        "description": "Ensure rotation for customer created CMKs is enabled",
+        "category": "Data Protection",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_7",
+        "terrascan": "AC_AWS_0160"
+      },
+      "finding_ids": [
+        "checkov-d7450af3feff",
+        "terrascan-351fb2b89b20"
+      ],
+      "file_path": "kms.tf",
+      "resources": [
+        "aws_kms_key.logs_key"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_7",
+          "start_line": 1,
+          "resource": "aws_kms_key.logs_key",
+          "title": "Ensure rotation for customer created CMKs is enabled",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0160",
+          "start_line": 1,
+          "resource": "aws_kms_key.logs_key",
+          "title": "kmsKeyRotationDisabled",
+          "description": "Ensure rotation for customer created CMKs is enabled",
+          "category": "Data Protection",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_kms_key.logs_key em kms.tf:1-16) e mesmo atributo omitido (enable_key_rotation = true)."
+    },
+    {
+      "case_id": "GT-030",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_44",
+        "file_path": "neptune.tf",
+        "start_line": 1,
+        "resource": "aws_neptune_cluster.default",
+        "finding_id": "checkov-4c4cc5470eb4",
+        "title": "Ensure Neptune storage is securely encrypted",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0076",
+        "file_path": "neptune.tf",
+        "start_line": 9,
+        "resource": "aws_neptune_cluster.default",
+        "finding_id": "tfsec-c9bc18313a2f",
+        "title": "Neptune storage must be encrypted at rest",
+        "description": "Cluster does not have storage encryption enabled.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_44",
+        "tfsec": "AVD-AWS-0076"
+      },
+      "finding_ids": [
+        "checkov-4c4cc5470eb4",
+        "tfsec-c9bc18313a2f"
+      ],
+      "file_path": "neptune.tf",
+      "resources": [
+        "aws_neptune_cluster.default"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_44",
+          "start_line": 1,
+          "resource": "aws_neptune_cluster.default",
+          "title": "Ensure Neptune storage is securely encrypted",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0076",
+          "start_line": 9,
+          "resource": "aws_neptune_cluster.default",
+          "title": "Neptune storage must be encrypted at rest",
+          "description": "Cluster does not have storage encryption enabled.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_neptune_cluster.default em neptune.tf:1-20) e mesmo atributo storage_encrypted = false na linha 9."
+    },
+    {
+      "case_id": "GT-031",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_45",
+        "file_path": "lambda.tf",
+        "start_line": 32,
+        "resource": "aws_lambda_function.analysis_lambda",
+        "finding_id": "checkov-8b1e1c1f71c2",
+        "title": "Ensure no hard-coded secrets exist in lambda environment",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "kics",
+        "rule_id": "1402afd8-a95c-4e84-8b0b-6fb43758e6ce",
+        "file_path": "lambda.tf",
+        "start_line": 45,
+        "resource": "aws_lambda_function.analysis_lambda",
+        "finding_id": "kics-e691c03cc9b1",
+        "title": "Hardcoded AWS Access Key In Lambda",
+        "description": "Lambda access/secret keys should not be hardcoded",
+        "category": "Secret Management",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "kics"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_45",
+        "kics": "1402afd8-a95c-4e84-8b0b-6fb43758e6ce"
+      },
+      "finding_ids": [
+        "checkov-8b1e1c1f71c2",
+        "kics-e691c03cc9b1"
+      ],
+      "file_path": "lambda.tf",
+      "resources": [
+        "aws_lambda_function.analysis_lambda"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_45",
+          "start_line": 32,
+          "resource": "aws_lambda_function.analysis_lambda",
+          "title": "Ensure no hard-coded secrets exist in lambda environment",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "kics": {
+          "rule_id": "1402afd8-a95c-4e84-8b0b-6fb43758e6ce",
+          "start_line": 45,
+          "resource": "aws_lambda_function.analysis_lambda",
+          "title": "Hardcoded AWS Access Key In Lambda",
+          "description": "Lambda access/secret keys should not be hardcoded",
+          "category": "Secret Management",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "secrets_management",
+      "justification": "Mesmo recurso (aws_lambda_function.analysis_lambda em lambda.tf:32-59) e mesma condição: credenciais AWS hardcoded no bloco environment.variables (linha 45)."
+    },
+    {
+      "case_id": "GT-032",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_96",
+        "file_path": "rds.tf",
+        "start_line": 1,
+        "resource": "aws_rds_cluster.app1-rds-cluster",
+        "finding_id": "checkov-2804d054a2ba",
+        "title": "Ensure all data stored in Aurora is securely encrypted at rest",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0186",
+        "file_path": "rds.tf",
+        "start_line": 1,
+        "resource": "aws_rds_cluster.app1-rds-cluster",
+        "finding_id": "terrascan-880deb50fcad",
+        "title": "storageNotEncrypted",
+        "description": "Encrypt Amazon RDS instances and snapshots at rest, by enabling the encryption option for your Amazon RDS DB instance",
+        "category": "Data Protection",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_96",
+        "terrascan": "AC_AWS_0186"
+      },
+      "finding_ids": [
+        "checkov-2804d054a2ba",
+        "terrascan-880deb50fcad"
+      ],
+      "file_path": "rds.tf",
+      "resources": [
+        "aws_rds_cluster.app1-rds-cluster"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_96",
+          "start_line": 1,
+          "resource": "aws_rds_cluster.app1-rds-cluster",
+          "title": "Ensure all data stored in Aurora is securely encrypted at rest",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0186",
+          "start_line": 1,
+          "resource": "aws_rds_cluster.app1-rds-cluster",
+          "title": "storageNotEncrypted",
+          "description": "Encrypt Amazon RDS instances and snapshots at rest, by enabling the encryption option for your Amazon RDS DB instance",
+          "category": "Data Protection",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_rds_cluster.app1-rds-cluster em rds.tf:1-15) e mesmo atributo omitido (storage_encrypted = true). Caso limítrofe: por ser omissão de atributo, as ferramentas reportam apenas o bloco amplo L1-15/L1 sem chave de atributo estruturada em comum."
+    },
+    {
+      "case_id": "GT-033",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+        "file_path": "rds.tf",
+        "start_line": 1,
+        "resource": "aws_rds_cluster.app1-rds-cluster",
+        "finding_id": "kics-f448e405f319",
+        "title": "RDS Storage Not Encrypted",
+        "description": "RDS Storage should be encrypted, which means the attribute 'storage_encrypted' should be set to 'true'",
+        "category": "Encryption",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0079",
+        "file_path": "rds.tf",
+        "start_line": 1,
+        "resource": "aws_rds_cluster.app1-rds-cluster",
+        "finding_id": "tfsec-500e2d9ca333",
+        "title": "There is no encryption specified or encryption is disabled on the RDS Cluster.",
+        "description": "Cluster does not have storage encryption enabled.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+        "tfsec": "AVD-AWS-0079"
+      },
+      "finding_ids": [
+        "kics-f448e405f319",
+        "tfsec-500e2d9ca333"
+      ],
+      "file_path": "rds.tf",
+      "resources": [
+        "aws_rds_cluster.app1-rds-cluster"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "3199c26c-7871-4cb3-99c2-10a59244ce7f",
+          "start_line": 1,
+          "resource": "aws_rds_cluster.app1-rds-cluster",
+          "title": "RDS Storage Not Encrypted",
+          "description": "RDS Storage should be encrypted, which means the attribute 'storage_encrypted' should be set to 'true'",
+          "category": "Encryption",
+          "severity": "HIGH"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0079",
+          "start_line": 1,
+          "resource": "aws_rds_cluster.app1-rds-cluster",
+          "title": "There is no encryption specified or encryption is disabled on the RDS Cluster.",
+          "description": "Cluster does not have storage encryption enabled.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_rds_cluster.app1-rds-cluster em rds.tf:1-15) e mesma omissão de storage_encrypted = true."
+    },
+    {
+      "case_id": "GT-034",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "24e16922-4330-4e9d-be8a-caa90299466a",
+        "file_path": "es.tf",
+        "start_line": 1,
+        "resource": "aws_elasticsearch_domain.monitoring-framework",
+        "finding_id": "kics-abaddf9eaae0",
+        "title": "ElasticSearch Not Encrypted At Rest",
+        "description": "Check if ElasticSearch encryption is disabled at Rest",
+        "category": "Encryption",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0112",
+        "file_path": "es.tf",
+        "start_line": 1,
+        "resource": "aws_elasticsearch_domain.monitoring-framework",
+        "finding_id": "terrascan-97842b84c4f0",
+        "title": "elastiSearchEncryptAtRest",
+        "description": "Enable AWS ElasticSearch Encryption At Rest",
+        "category": "Data Protection",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "24e16922-4330-4e9d-be8a-caa90299466a",
+        "terrascan": "AC_AWS_0112"
+      },
+      "finding_ids": [
+        "kics-abaddf9eaae0",
+        "terrascan-97842b84c4f0"
+      ],
+      "file_path": "es.tf",
+      "resources": [
+        "aws_elasticsearch_domain.monitoring-framework"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "24e16922-4330-4e9d-be8a-caa90299466a",
+          "start_line": 1,
+          "resource": "aws_elasticsearch_domain.monitoring-framework",
+          "title": "ElasticSearch Not Encrypted At Rest",
+          "description": "Check if ElasticSearch encryption is disabled at Rest",
+          "category": "Encryption",
+          "severity": "HIGH"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0112",
+          "start_line": 1,
+          "resource": "aws_elasticsearch_domain.monitoring-framework",
+          "title": "elastiSearchEncryptAtRest",
+          "description": "Enable AWS ElasticSearch Encryption At Rest",
+          "category": "Data Protection",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_elasticsearch_domain.monitoring-framework em es.tf:1-28) e mesma condição: criptografia em repouso (encrypt_at_rest) desabilitada."
+    },
+    {
+      "case_id": "GT-035",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0112",
+        "file_path": "es.tf",
+        "start_line": 1,
+        "resource": "aws_elasticsearch_domain.monitoring-framework",
+        "finding_id": "terrascan-97842b84c4f0",
+        "title": "elastiSearchEncryptAtRest",
+        "description": "Enable AWS ElasticSearch Encryption At Rest",
+        "category": "Data Protection",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0048",
+        "file_path": "es.tf",
+        "start_line": 1,
+        "resource": "aws_elasticsearch_domain.monitoring-framework",
+        "finding_id": "tfsec-0337ed636728",
+        "title": "Elasticsearch domain isn't encrypted at rest.",
+        "description": "Domain does not have at-rest encryption enabled.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "terrascan",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "terrascan": "AC_AWS_0112",
+        "tfsec": "AVD-AWS-0048"
+      },
+      "finding_ids": [
+        "terrascan-97842b84c4f0",
+        "tfsec-0337ed636728"
+      ],
+      "file_path": "es.tf",
+      "resources": [
+        "aws_elasticsearch_domain.monitoring-framework"
+      ],
+      "descriptions_and_evidence": {
+        "terrascan": {
+          "rule_id": "AC_AWS_0112",
+          "start_line": 1,
+          "resource": "aws_elasticsearch_domain.monitoring-framework",
+          "title": "elastiSearchEncryptAtRest",
+          "description": "Enable AWS ElasticSearch Encryption At Rest",
+          "category": "Data Protection",
+          "severity": "HIGH"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0048",
+          "start_line": 1,
+          "resource": "aws_elasticsearch_domain.monitoring-framework",
+          "title": "Elasticsearch domain isn't encrypted at rest.",
+          "description": "Domain does not have at-rest encryption enabled.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_elasticsearch_domain.monitoring-framework em es.tf:1-28) e mesmo bloco encrypt_at_rest desabilitado."
+    },
+    {
+      "case_id": "GT-036",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_161",
+        "file_path": "db-app.tf",
+        "start_line": 1,
+        "resource": "aws_db_instance.default",
+        "finding_id": "checkov-3749576001ea",
+        "title": "Ensure RDS database has IAM authentication enabled",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0176",
+        "file_path": "db-app.tf",
+        "start_line": 1,
+        "resource": "aws_db_instance.default",
+        "finding_id": "tfsec-d2fd101274fc",
+        "title": "RDS IAM Database Authentication Disabled",
+        "description": "Instance does not have IAM Authentication enabled",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_161",
+        "tfsec": "AVD-AWS-0176"
+      },
+      "finding_ids": [
+        "checkov-3749576001ea",
+        "tfsec-d2fd101274fc"
+      ],
+      "file_path": "db-app.tf",
+      "resources": [
+        "aws_db_instance.default"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_161",
+          "start_line": 1,
+          "resource": "aws_db_instance.default",
+          "title": "Ensure RDS database has IAM authentication enabled",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0176",
+          "start_line": 1,
+          "resource": "aws_db_instance.default",
+          "title": "RDS IAM Database Authentication Disabled",
+          "description": "Instance does not have IAM Authentication enabled",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (aws_db_instance.default em db-app.tf:1-42) e mesmo atributo omitido (iam_database_authentication_enabled = true)."
+    },
+    {
+      "case_id": "GT-037",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+        "file_path": "ecr.tf",
+        "start_line": 1,
+        "resource": "aws_ecr_repository.repository",
+        "finding_id": "kics-432082b795bf",
+        "title": "ECR Repository Without Policy",
+        "description": "ECR Repository should have Policies attached to it",
+        "category": "Best Practices",
+        "severity": "LOW"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0462",
+        "file_path": "ecr.tf",
+        "start_line": 1,
+        "resource": "aws_ecr_repository.repository",
+        "finding_id": "terrascan-f68da05cd07e",
+        "title": "ecrNoSecurePolicyAttached",
+        "description": "Ensure ECR repository has policy attached.",
+        "category": "Identity and Access Management",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+        "terrascan": "AC_AWS_0462"
+      },
+      "finding_ids": [
+        "kics-432082b795bf",
+        "terrascan-f68da05cd07e"
+      ],
+      "file_path": "ecr.tf",
+      "resources": [
+        "aws_ecr_repository.repository"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "69e7c320-b65d-41bb-be02-d63ecc0bcc9d",
+          "start_line": 1,
+          "resource": "aws_ecr_repository.repository",
+          "title": "ECR Repository Without Policy",
+          "description": "ECR Repository should have Policies attached to it",
+          "category": "Best Practices",
+          "severity": "LOW"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0462",
+          "start_line": 1,
+          "resource": "aws_ecr_repository.repository",
+          "title": "ecrNoSecurePolicyAttached",
+          "description": "Ensure ECR repository has policy attached.",
+          "category": "Identity and Access Management",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (aws_ecr_repository.repository em ecr.tf:1-18) e mesma condição: ausência de política de acesso (aws_ecr_repository_policy) associada ao repositório ECR."
+    },
+    {
+      "case_id": "GT-038",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_16",
+        "file_path": "db-app.tf",
+        "start_line": 1,
+        "resource": "aws_db_instance.default",
+        "finding_id": "checkov-629e5db40acf",
+        "title": "Ensure all data stored in the RDS is securely encrypted at rest",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0082",
+        "file_path": "db-app.tf",
+        "start_line": 22,
+        "resource": "aws_db_instance.default",
+        "finding_id": "tfsec-a49308e9c09d",
+        "title": "A database resource is marked as publicly accessible.",
+        "description": "Instance is exposed publicly.",
+        "category": null,
+        "severity": "CRITICAL"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_16",
+        "tfsec": "AVD-AWS-0082"
+      },
+      "finding_ids": [
+        "checkov-629e5db40acf",
+        "tfsec-a49308e9c09d"
+      ],
+      "file_path": "db-app.tf",
+      "resources": [
+        "aws_db_instance.default"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_16",
+          "start_line": 1,
+          "resource": "aws_db_instance.default",
+          "title": "Ensure all data stored in the RDS is securely encrypted at rest",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0082",
+          "start_line": 22,
+          "resource": "aws_db_instance.default",
+          "title": "A database resource is marked as publicly accessible.",
+          "description": "Instance is exposed publicly.",
+          "category": null,
+          "severity": "CRITICAL"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (aws_db_instance.default em db-app.tf), mas atributos distintos: CKV_AWS_16 avalia storage_encrypted (L19) e AVD-AWS-0082 avalia publicly_accessible (L22)."
+    },
+    {
+      "case_id": "GT-039",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_126",
+        "file_path": "ec2.tf",
+        "start_line": 1,
+        "resource": "aws_instance.web_host",
+        "finding_id": "checkov-8b85e908421c",
+        "title": "Ensure that detailed monitoring is enabled for EC2 instances",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0028",
+        "file_path": "ec2.tf",
+        "start_line": 1,
+        "resource": "aws_instance.web_host",
+        "finding_id": "tfsec-73f0efb9e989",
+        "title": "aws_instance should activate session tokens for Instance Metadata Service.",
+        "description": "Instance does not require IMDS access to require a token",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_126",
+        "tfsec": "AVD-AWS-0028"
+      },
+      "finding_ids": [
+        "checkov-8b85e908421c",
+        "tfsec-73f0efb9e989"
+      ],
+      "file_path": "ec2.tf",
+      "resources": [
+        "aws_instance.web_host"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_126",
+          "start_line": 1,
+          "resource": "aws_instance.web_host",
+          "title": "Ensure that detailed monitoring is enabled for EC2 instances",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0028",
+          "start_line": 1,
+          "resource": "aws_instance.web_host",
+          "title": "aws_instance should activate session tokens for Instance Metadata Service.",
+          "description": "Instance does not require IMDS access to require a token",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "configuration_and_best_practices",
+      "justification": "Mesmo recurso (aws_instance.web_host em ec2.tf:1-32), porém controles distintos: CKV_AWS_126 verifica detailed monitoring (monitoring = true), enquanto AVD-AWS-0028 verifica exigência de tokens de sessão no IMDSv2 (metadata_options.http_tokens = 'required')."
+    },
+    {
+      "case_id": "GT-040",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+        "file_path": "neptune.tf",
+        "start_line": 7,
+        "resource": "aws_neptune_cluster.default",
+        "finding_id": "kics-e0eae9f72353",
+        "title": "Neptune Cluster With IAM Database Authentication Disabled",
+        "description": "Neptune Cluster should have IAM Database Authentication enabled",
+        "category": "Access Control",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0494",
+        "file_path": "neptune.tf",
+        "start_line": 1,
+        "resource": "aws_neptune_cluster.default",
+        "finding_id": "terrascan-7a0a328dd01e",
+        "title": "neptuneClusterLoggingDisabled",
+        "description": "Ensure AWS Neptune clusters have logging enabled.",
+        "category": "Logging and Monitoring",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+        "terrascan": "AC_AWS_0494"
+      },
+      "finding_ids": [
+        "kics-e0eae9f72353",
+        "terrascan-7a0a328dd01e"
+      ],
+      "file_path": "neptune.tf",
+      "resources": [
+        "aws_neptune_cluster.default"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "c91d7ea0-d4d1-403b-8fe1-c9961ac082c5",
+          "start_line": 7,
+          "resource": "aws_neptune_cluster.default",
+          "title": "Neptune Cluster With IAM Database Authentication Disabled",
+          "description": "Neptune Cluster should have IAM Database Authentication enabled",
+          "category": "Access Control",
+          "severity": "HIGH"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0494",
+          "start_line": 1,
+          "resource": "aws_neptune_cluster.default",
+          "title": "neptuneClusterLoggingDisabled",
+          "description": "Ensure AWS Neptune clusters have logging enabled.",
+          "category": "Logging and Monitoring",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (aws_neptune_cluster.default em neptune.tf:1-20), mas atributos distintos: KICS c91d7ea0 verifica iam_database_authentication_enabled (L7) e Terrascan AC_AWS_0494 verifica exportação de logs de auditoria (enable_cloudwatch_logs_exports)."
+    },
+    {
+      "case_id": "GT-041",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_51",
+        "file_path": "ecr.tf",
+        "start_line": 1,
+        "resource": "aws_ecr_repository.repository",
+        "finding_id": "checkov-b21a58dee8f4",
+        "title": "Ensure ECR Image Tags are immutable",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_AWS_0461",
+        "file_path": "ecr.tf",
+        "start_line": 1,
+        "resource": "aws_ecr_repository.repository",
+        "finding_id": "terrascan-f7bbf7f1f239",
+        "title": "ecrNotEncrypted",
+        "description": "Ensure ECR repository is encrypted at rest",
+        "category": "Data Protection",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_51",
+        "terrascan": "AC_AWS_0461"
+      },
+      "finding_ids": [
+        "checkov-b21a58dee8f4",
+        "terrascan-f7bbf7f1f239"
+      ],
+      "file_path": "ecr.tf",
+      "resources": [
+        "aws_ecr_repository.repository"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_51",
+          "start_line": 1,
+          "resource": "aws_ecr_repository.repository",
+          "title": "Ensure ECR Image Tags are immutable",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_AWS_0461",
+          "start_line": 1,
+          "resource": "aws_ecr_repository.repository",
+          "title": "ecrNotEncrypted",
+          "description": "Ensure ECR repository is encrypted at rest",
+          "category": "Data Protection",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (aws_ecr_repository.repository em ecr.tf:1-18), mas atributos distintos: CKV_AWS_51 verifica image_tag_mutability = 'IMMUTABLE' (L3), enquanto AC_AWS_0461 verifica encryption_configuration em repouso."
+    },
+    {
+      "case_id": "GT-042",
+      "target": "terraform/aws",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_AWS_84",
+        "file_path": "es.tf",
+        "start_line": 1,
+        "resource": "aws_elasticsearch_domain.monitoring-framework",
+        "finding_id": "checkov-432403619e57",
+        "title": "Ensure Elasticsearch Domain Logging is enabled",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-AWS-0042",
+        "file_path": "es.tf",
+        "start_line": 1,
+        "resource": "aws_elasticsearch_domain.monitoring-framework",
+        "finding_id": "tfsec-622f72549b58",
+        "title": "Domain logging should be enabled for Elastic Search domains",
+        "description": "Domain audit logging is not enabled.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_AWS_84",
+        "tfsec": "AVD-AWS-0042"
+      },
+      "finding_ids": [
+        "checkov-432403619e57",
+        "tfsec-622f72549b58"
+      ],
+      "file_path": "es.tf",
+      "resources": [
+        "aws_elasticsearch_domain.monitoring-framework"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_AWS_84",
+          "start_line": 1,
+          "resource": "aws_elasticsearch_domain.monitoring-framework",
+          "title": "Ensure Elasticsearch Domain Logging is enabled",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-AWS-0042",
+          "start_line": 1,
+          "resource": "aws_elasticsearch_domain.monitoring-framework",
+          "title": "Domain logging should be enabled for Elastic Search domains",
+          "description": "Domain audit logging is not enabled.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "UNCERTAIN",
+      "expected_group": "UNCERTAIN",
+      "canonical_category": "observability_and_logging",
+      "justification": "Ambos avaliam o bloco log_publishing_options de aws_elasticsearch_domain.monitoring-framework (es.tf:1-28), mas CKV_AWS_84 exige publicação geral de logs (qualquer log_type como INDEX_SLOW_LOGS/SEARCH_SLOW_LOGS), enquanto AVD-AWS-0042 exige especificamente log_type = 'AUDIT_LOGS' (equivalente a CKV_AWS_317). Trata-se de sobreposição entre regra geral e regra específica no mesmo bloco."
+    },
+    {
+      "case_id": "GT-043",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_28",
+        "file_path": "gcs.tf",
+        "start_line": 17,
+        "resource": "google_storage_bucket_iam_binding.allow_public_read",
+        "finding_id": "checkov-c131d00ce567",
+        "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0237",
+        "file_path": "gcs.tf",
+        "start_line": 17,
+        "resource": "google_storage_bucket_iam_binding.allow_public_read",
+        "finding_id": "terrascan-5c4756ef0f16",
+        "title": "checkPubliclyAccessible",
+        "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+        "category": "Identity and Access Management",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_28",
+        "terrascan": "AC_GCP_0237"
+      },
+      "finding_ids": [
+        "checkov-c131d00ce567",
+        "terrascan-5c4756ef0f16"
+      ],
+      "file_path": "gcs.tf",
+      "resources": [
+        "google_storage_bucket_iam_binding.allow_public_read"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_28",
+          "start_line": 17,
+          "resource": "google_storage_bucket_iam_binding.allow_public_read",
+          "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0237",
+          "start_line": 17,
+          "resource": "google_storage_bucket_iam_binding.allow_public_read",
+          "title": "checkPubliclyAccessible",
+          "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+          "category": "Identity and Access Management",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_storage_bucket_iam_binding.allow_public_read em gcs.tf:17-21) e mesmo atributo members = ['allUsers'] (linha 19), expondo o bucket publicamente."
+    },
+    {
+      "case_id": "GT-044",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "a6cd52a1-3056-4910-96a5-894de9f3f3b3",
+        "file_path": "gcs.tf",
+        "start_line": 19,
+        "resource": "google_storage_bucket_iam_binding.allow_public_read",
+        "finding_id": "kics-c4ba9e0f2fa6",
+        "title": "Cloud Storage Anonymous or Publicly Accessible",
+        "description": "Cloud Storage Buckets must not be anonymously or publicly accessible, which means the attribute 'members' must not possess 'allUsers' or 'allAuthenticatedUsers'",
+        "category": "Access Control",
+        "severity": "CRITICAL"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0237",
+        "file_path": "gcs.tf",
+        "start_line": 17,
+        "resource": "google_storage_bucket_iam_binding.allow_public_read",
+        "finding_id": "terrascan-5c4756ef0f16",
+        "title": "checkPubliclyAccessible",
+        "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+        "category": "Identity and Access Management",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "a6cd52a1-3056-4910-96a5-894de9f3f3b3",
+        "terrascan": "AC_GCP_0237"
+      },
+      "finding_ids": [
+        "kics-c4ba9e0f2fa6",
+        "terrascan-5c4756ef0f16"
+      ],
+      "file_path": "gcs.tf",
+      "resources": [
+        "google_storage_bucket_iam_binding.allow_public_read"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "a6cd52a1-3056-4910-96a5-894de9f3f3b3",
+          "start_line": 19,
+          "resource": "google_storage_bucket_iam_binding.allow_public_read",
+          "title": "Cloud Storage Anonymous or Publicly Accessible",
+          "description": "Cloud Storage Buckets must not be anonymously or publicly accessible, which means the attribute 'members' must not possess 'allUsers' or 'allAuthenticatedUsers'",
+          "category": "Access Control",
+          "severity": "CRITICAL"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0237",
+          "start_line": 17,
+          "resource": "google_storage_bucket_iam_binding.allow_public_read",
+          "title": "checkPubliclyAccessible",
+          "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+          "category": "Identity and Access Management",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_storage_bucket_iam_binding.allow_public_read em gcs.tf:17-21) e mesma condição: permissão de leitura anônima/pública via allUsers."
+    },
+    {
+      "case_id": "GT-045",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0237",
+        "file_path": "gcs.tf",
+        "start_line": 17,
+        "resource": "google_storage_bucket_iam_binding.allow_public_read",
+        "finding_id": "terrascan-5c4756ef0f16",
+        "title": "checkPubliclyAccessible",
+        "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+        "category": "Identity and Access Management",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0001",
+        "file_path": "gcs.tf",
+        "start_line": 19,
+        "resource": "google_storage_bucket_iam_binding.allow_public_read",
+        "finding_id": "tfsec-d3d52d38e6b5",
+        "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+        "description": "Bucket allows public access.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "terrascan",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "terrascan": "AC_GCP_0237",
+        "tfsec": "AVD-GCP-0001"
+      },
+      "finding_ids": [
+        "terrascan-5c4756ef0f16",
+        "tfsec-d3d52d38e6b5"
+      ],
+      "file_path": "gcs.tf",
+      "resources": [
+        "google_storage_bucket_iam_binding.allow_public_read"
+      ],
+      "descriptions_and_evidence": {
+        "terrascan": {
+          "rule_id": "AC_GCP_0237",
+          "start_line": 17,
+          "resource": "google_storage_bucket_iam_binding.allow_public_read",
+          "title": "checkPubliclyAccessible",
+          "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+          "category": "Identity and Access Management",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0001",
+          "start_line": 19,
+          "resource": "google_storage_bucket_iam_binding.allow_public_read",
+          "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+          "description": "Bucket allows public access.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_storage_bucket_iam_binding.allow_public_read em gcs.tf:17-21) e mesma exposição pública (allUsers na linha 19)."
+    },
+    {
+      "case_id": "GT-046",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_29",
+        "file_path": "gcs.tf",
+        "start_line": 1,
+        "resource": "google_storage_bucket.terragoat_website",
+        "finding_id": "checkov-f1cd021bbc64",
+        "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0234",
+        "file_path": "gcs.tf",
+        "start_line": 1,
+        "resource": "google_storage_bucket.terragoat_website",
+        "finding_id": "terrascan-4801cc416ee5",
+        "title": "uniformBucketEnabled",
+        "description": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled.",
+        "category": "Identity and Access Management",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_29",
+        "terrascan": "AC_GCP_0234"
+      },
+      "finding_ids": [
+        "checkov-f1cd021bbc64",
+        "terrascan-4801cc416ee5"
+      ],
+      "file_path": "gcs.tf",
+      "resources": [
+        "google_storage_bucket.terragoat_website"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_29",
+          "start_line": 1,
+          "resource": "google_storage_bucket.terragoat_website",
+          "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0234",
+          "start_line": 1,
+          "resource": "google_storage_bucket.terragoat_website",
+          "title": "uniformBucketEnabled",
+          "description": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled.",
+          "category": "Identity and Access Management",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_storage_bucket.terragoat_website em gcs.tf:1-15) e mesma condição: uniform_bucket_level_access ausente/desabilitado."
+    },
+    {
+      "case_id": "GT-047",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0234",
+        "file_path": "gcs.tf",
+        "start_line": 1,
+        "resource": "google_storage_bucket.terragoat_website",
+        "finding_id": "terrascan-4801cc416ee5",
+        "title": "uniformBucketEnabled",
+        "description": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled.",
+        "category": "Identity and Access Management",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0002",
+        "file_path": "gcs.tf",
+        "start_line": 1,
+        "resource": "google_storage_bucket.terragoat_website",
+        "finding_id": "tfsec-41ef327b5be5",
+        "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+        "description": "Bucket has uniform bucket level access disabled.",
+        "category": null,
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "terrascan",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "terrascan": "AC_GCP_0234",
+        "tfsec": "AVD-GCP-0002"
+      },
+      "finding_ids": [
+        "terrascan-4801cc416ee5",
+        "tfsec-41ef327b5be5"
+      ],
+      "file_path": "gcs.tf",
+      "resources": [
+        "google_storage_bucket.terragoat_website"
+      ],
+      "descriptions_and_evidence": {
+        "terrascan": {
+          "rule_id": "AC_GCP_0234",
+          "start_line": 1,
+          "resource": "google_storage_bucket.terragoat_website",
+          "title": "uniformBucketEnabled",
+          "description": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled.",
+          "category": "Identity and Access Management",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0002",
+          "start_line": 1,
+          "resource": "google_storage_bucket.terragoat_website",
+          "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+          "description": "Bucket has uniform bucket level access disabled.",
+          "category": null,
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_storage_bucket.terragoat_website em gcs.tf:1-15) e mesma condição: uniform_bucket_level_access desabilitado."
+    },
+    {
+      "case_id": "GT-048",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+        "file_path": "gke.tf",
+        "start_line": 12,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "kics-5bd0391736f2",
+        "title": "GKE Legacy Authorization Enabled",
+        "description": "Kubernetes Engine Clusters must have Legacy Authorization set to disabled, which means the attribute 'enable_legacy_abac' must not be true",
+        "category": "Insecure Configurations",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0028",
+        "file_path": "gke.tf",
+        "start_line": 6,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "terrascan-248ed3a50c77",
+        "title": "legacyAuthEnabled",
+        "description": "Ensure Legacy Authorization is set to disabled on Kubernetes Engine Clusters.",
+        "category": "Identity and Access Management",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+        "terrascan": "AC_GCP_0028"
+      },
+      "finding_ids": [
+        "kics-5bd0391736f2",
+        "terrascan-248ed3a50c77"
+      ],
+      "file_path": "gke.tf",
+      "resources": [
+        "google_container_cluster.workload_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+          "start_line": 12,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "GKE Legacy Authorization Enabled",
+          "description": "Kubernetes Engine Clusters must have Legacy Authorization set to disabled, which means the attribute 'enable_legacy_abac' must not be true",
+          "category": "Insecure Configurations",
+          "severity": "HIGH"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0028",
+          "start_line": 6,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "legacyAuthEnabled",
+          "description": "Ensure Legacy Authorization is set to disabled on Kubernetes Engine Clusters.",
+          "category": "Identity and Access Management",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_container_cluster.workload_cluster em gke.tf:6-22) e mesmo atributo enable_legacy_abac = true (linha 12)."
+    },
+    {
+      "case_id": "GT-049",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "cf3c7631-cd1e-42f3-8801-a561214a6e79",
+        "file_path": "big_data.tf",
+        "start_line": 16,
+        "resource": "google_sql_database_instance.master_instance",
+        "finding_id": "kics-af20cc9ca3eb",
+        "title": "SQL DB Instance Backup Disabled",
+        "description": "Checks if backup configuration is enabled for all Cloud SQL Database instances",
+        "category": "Backup",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0001",
+        "file_path": "big_data.tf",
+        "start_line": 1,
+        "resource": "google_sql_database_instance.master_instance",
+        "finding_id": "terrascan-db123511a883",
+        "title": "backupConfigEnabled",
+        "description": "Ensure all Cloud SQL database instance have backup configuration enabled.",
+        "category": "Resilience",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "cf3c7631-cd1e-42f3-8801-a561214a6e79",
+        "terrascan": "AC_GCP_0001"
+      },
+      "finding_ids": [
+        "kics-af20cc9ca3eb",
+        "terrascan-db123511a883"
+      ],
+      "file_path": "big_data.tf",
+      "resources": [
+        "google_sql_database_instance.master_instance"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "cf3c7631-cd1e-42f3-8801-a561214a6e79",
+          "start_line": 16,
+          "resource": "google_sql_database_instance.master_instance",
+          "title": "SQL DB Instance Backup Disabled",
+          "description": "Checks if backup configuration is enabled for all Cloud SQL Database instances",
+          "category": "Backup",
+          "severity": "MEDIUM"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0001",
+          "start_line": 1,
+          "resource": "google_sql_database_instance.master_instance",
+          "title": "backupConfigEnabled",
+          "description": "Ensure all Cloud SQL database instance have backup configuration enabled.",
+          "category": "Resilience",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "backup_and_resilience",
+      "justification": "Mesmo recurso (google_sql_database_instance.master_instance em big_data.tf:1-19) e mesmo atributo settings.backup_configuration.enabled = false (linha 16)."
+    },
+    {
+      "case_id": "GT-050",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_37",
+        "file_path": "instances.tf",
+        "start_line": 36,
+        "resource": "google_compute_disk.unencrypted_disk",
+        "finding_id": "checkov-cae1466ccf3e",
+        "title": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK)",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0229",
+        "file_path": "instances.tf",
+        "start_line": 36,
+        "resource": "google_compute_disk.unencrypted_disk",
+        "finding_id": "terrascan-34c1003092f3",
+        "title": "vmEncryptedwithCsek",
+        "description": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK) .",
+        "category": "Data Protection",
+        "severity": "MEDIUM"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_37",
+        "terrascan": "AC_GCP_0229"
+      },
+      "finding_ids": [
+        "checkov-cae1466ccf3e",
+        "terrascan-34c1003092f3"
+      ],
+      "file_path": "instances.tf",
+      "resources": [
+        "google_compute_disk.unencrypted_disk"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_37",
+          "start_line": 36,
+          "resource": "google_compute_disk.unencrypted_disk",
+          "title": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK)",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0229",
+          "start_line": 36,
+          "resource": "google_compute_disk.unencrypted_disk",
+          "title": "vmEncryptedwithCsek",
+          "description": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK) .",
+          "category": "Data Protection",
+          "severity": "MEDIUM"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (google_compute_disk.unencrypted_disk em instances.tf:36-48) e mesma exigência de criptografia de disco com Customer Supplied Encryption Keys (CSEK / disk_encryption_key.raw_key)."
+    },
+    {
+      "case_id": "GT-051",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_1",
+        "file_path": "gke.tf",
+        "start_line": 6,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "checkov-1bd65ba3006c",
+        "title": "Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0060",
+        "file_path": "gke.tf",
+        "start_line": 8,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "tfsec-83fca606366d",
+        "title": "Stackdriver Logging should be enabled",
+        "description": "Cluster does not use the logging.googleapis.com/kubernetes StackDriver logging service.",
+        "category": null,
+        "severity": "LOW"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_1",
+        "tfsec": "AVD-GCP-0060"
+      },
+      "finding_ids": [
+        "checkov-1bd65ba3006c",
+        "tfsec-83fca606366d"
+      ],
+      "file_path": "gke.tf",
+      "resources": [
+        "google_container_cluster.workload_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_1",
+          "start_line": 6,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0060",
+          "start_line": 8,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Stackdriver Logging should be enabled",
+          "description": "Cluster does not use the logging.googleapis.com/kubernetes StackDriver logging service.",
+          "category": null,
+          "severity": "LOW"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (google_container_cluster.workload_cluster em gke.tf:6-22) e mesmo atributo logging_service = 'none' (linha 8)."
+    },
+    {
+      "case_id": "GT-052",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "30e8dfd2-3591-4d19-8d11-79e93106c93d",
+        "file_path": "gke.tf",
+        "start_line": 13,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "kics-27830a54c1e9",
+        "title": "Stackdriver Monitoring Disabled",
+        "description": "Kubernetes Engine Clusters must have Stackdriver Monitoring enabled, which means the attribute 'monitoring_service' must be defined and different than 'none'",
+        "category": "Observability",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0052",
+        "file_path": "gke.tf",
+        "start_line": 13,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "tfsec-a33a3fac236c",
+        "title": "Stackdriver Monitoring should be enabled",
+        "description": "Cluster does not use the monitoring.googleapis.com/kubernetes StackDriver monitoring service.",
+        "category": null,
+        "severity": "LOW"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "30e8dfd2-3591-4d19-8d11-79e93106c93d",
+        "tfsec": "AVD-GCP-0052"
+      },
+      "finding_ids": [
+        "kics-27830a54c1e9",
+        "tfsec-a33a3fac236c"
+      ],
+      "file_path": "gke.tf",
+      "resources": [
+        "google_container_cluster.workload_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "30e8dfd2-3591-4d19-8d11-79e93106c93d",
+          "start_line": 13,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Stackdriver Monitoring Disabled",
+          "description": "Kubernetes Engine Clusters must have Stackdriver Monitoring enabled, which means the attribute 'monitoring_service' must be defined and different than 'none'",
+          "category": "Observability",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0052",
+          "start_line": 13,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Stackdriver Monitoring should be enabled",
+          "description": "Cluster does not use the monitoring.googleapis.com/kubernetes StackDriver monitoring service.",
+          "category": null,
+          "severity": "LOW"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (google_container_cluster.workload_cluster em gke.tf:6-22) e mesmo atributo monitoring_service = 'none' (linha 13)."
+    },
+    {
+      "case_id": "GT-053",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "02474449-71aa-40a1-87ae-e14497747b00",
+        "file_path": "big_data.tf",
+        "start_line": 8,
+        "resource": "google_sql_database_instance.master_instance",
+        "finding_id": "kics-3c2b318aefcd",
+        "title": "SQL DB Instance With SSL Disabled",
+        "description": "Cloud SQL Database Instance should have SSL enabled",
+        "category": "Encryption",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0003",
+        "file_path": "big_data.tf",
+        "start_line": 1,
+        "resource": "google_sql_database_instance.master_instance",
+        "finding_id": "terrascan-757169d4bbe7",
+        "title": "checkRequireSSLEnabled",
+        "description": "Ensure that Cloud SQL database instance requires all incoming connections to use SSL",
+        "category": "Infrastructure Security",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "02474449-71aa-40a1-87ae-e14497747b00",
+        "terrascan": "AC_GCP_0003"
+      },
+      "finding_ids": [
+        "kics-3c2b318aefcd",
+        "terrascan-757169d4bbe7"
+      ],
+      "file_path": "big_data.tf",
+      "resources": [
+        "google_sql_database_instance.master_instance"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "02474449-71aa-40a1-87ae-e14497747b00",
+          "start_line": 8,
+          "resource": "google_sql_database_instance.master_instance",
+          "title": "SQL DB Instance With SSL Disabled",
+          "description": "Cloud SQL Database Instance should have SSL enabled",
+          "category": "Encryption",
+          "severity": "HIGH"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0003",
+          "start_line": 1,
+          "resource": "google_sql_database_instance.master_instance",
+          "title": "checkRequireSSLEnabled",
+          "description": "Ensure that Cloud SQL database instance requires all incoming connections to use SSL",
+          "category": "Infrastructure Security",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (google_sql_database_instance.master_instance em big_data.tf:1-19) e mesmo atributo settings.ip_configuration.require_ssl (linha 8). Caso limítrofe: Terrascan reporta apenas L1 sem atributo estruturado."
+    },
+    {
+      "case_id": "GT-054",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "8a893e46-e267-485a-8690-51f39951de58",
+        "file_path": "gke.tf",
+        "start_line": 29,
+        "resource": "google_container_node_pool.custom_node_pool",
+        "finding_id": "kics-0fe8c3996ddb",
+        "title": "COS Node Image Not Used",
+        "description": "The node image should be Container-Optimized OS(COS)",
+        "category": "Insecure Configurations",
+        "severity": "LOW"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0016",
+        "file_path": "gke.tf",
+        "start_line": 24,
+        "resource": "google_container_node_pool.custom_node_pool",
+        "finding_id": "terrascan-3974a3ce18fd",
+        "title": "cosNodeImageUsed",
+        "description": "Ensure Container-Optimized OS (cos) is used for Kubernetes Engine Clusters Node image.",
+        "category": "Compliance Validation",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "kics": "8a893e46-e267-485a-8690-51f39951de58",
+        "terrascan": "AC_GCP_0016"
+      },
+      "finding_ids": [
+        "kics-0fe8c3996ddb",
+        "terrascan-3974a3ce18fd"
+      ],
+      "file_path": "gke.tf",
+      "resources": [
+        "google_container_node_pool.custom_node_pool"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "8a893e46-e267-485a-8690-51f39951de58",
+          "start_line": 29,
+          "resource": "google_container_node_pool.custom_node_pool",
+          "title": "COS Node Image Not Used",
+          "description": "The node image should be Container-Optimized OS(COS)",
+          "category": "Insecure Configurations",
+          "severity": "LOW"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0016",
+          "start_line": 24,
+          "resource": "google_container_node_pool.custom_node_pool",
+          "title": "cosNodeImageUsed",
+          "description": "Ensure Container-Optimized OS (cos) is used for Kubernetes Engine Clusters Node image.",
+          "category": "Compliance Validation",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "configuration_and_best_practices",
+      "justification": "Mesmo recurso (google_container_node_pool.custom_node_pool em gke.tf:24-31) e mesmo atributo node_config.image_type != 'COS' (linha 29)."
+    },
+    {
+      "case_id": "GT-055",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+        "file_path": "gke.tf",
+        "start_line": 12,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "kics-5bd0391736f2",
+        "title": "GKE Legacy Authorization Enabled",
+        "description": "Kubernetes Engine Clusters must have Legacy Authorization set to disabled, which means the attribute 'enable_legacy_abac' must not be true",
+        "category": "Insecure Configurations",
+        "severity": "HIGH"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0062",
+        "file_path": "gke.tf",
+        "start_line": 12,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "tfsec-29ede8434c4f",
+        "title": "Legacy ABAC permissions are enabled.",
+        "description": "Cluster has legacy ABAC enabled.",
+        "category": null,
+        "severity": "HIGH"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+        "tfsec": "AVD-GCP-0062"
+      },
+      "finding_ids": [
+        "kics-5bd0391736f2",
+        "tfsec-29ede8434c4f"
+      ],
+      "file_path": "gke.tf",
+      "resources": [
+        "google_container_cluster.workload_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+          "start_line": 12,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "GKE Legacy Authorization Enabled",
+          "description": "Kubernetes Engine Clusters must have Legacy Authorization set to disabled, which means the attribute 'enable_legacy_abac' must not be true",
+          "category": "Insecure Configurations",
+          "severity": "HIGH"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0062",
+          "start_line": 12,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Legacy ABAC permissions are enabled.",
+          "description": "Cluster has legacy ABAC enabled.",
+          "category": null,
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_container_cluster.workload_cluster em gke.tf) e mesma linha 12 (enable_legacy_abac = true). Caso difícil de grupo de 4 ferramentas: como Terrascan AC_GCP_0028 entrou primeiro no grupo confirmado com Checkov e KICS mas usa o termo 'Legacy Authorization' em vez da sigla 'ABAC' usada pelo tfsec, a invariante de clique completo bloqueia a fusão do tfsec (inconsistent_group)."
+    },
+    {
+      "case_id": "GT-056",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_15",
+        "file_path": "big_data.tf",
+        "start_line": 21,
+        "resource": "google_bigquery_dataset.dataset",
+        "finding_id": "checkov-2057d65b9fa7",
+        "title": "Ensure that BigQuery datasets are not anonymously or publicly accessible",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0230",
+        "file_path": "big_data.tf",
+        "start_line": 21,
+        "resource": "google_bigquery_dataset.dataset",
+        "finding_id": "terrascan-3d1f1a5659e8",
+        "title": "bqDatasetPubliclyAccessible",
+        "description": "BigQuery datasets may be anonymously or publicly accessible.",
+        "category": "Identity and Access Management",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_15",
+        "terrascan": "AC_GCP_0230"
+      },
+      "finding_ids": [
+        "checkov-2057d65b9fa7",
+        "terrascan-3d1f1a5659e8"
+      ],
+      "file_path": "big_data.tf",
+      "resources": [
+        "google_bigquery_dataset.dataset"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_15",
+          "start_line": 21,
+          "resource": "google_bigquery_dataset.dataset",
+          "title": "Ensure that BigQuery datasets are not anonymously or publicly accessible",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0230",
+          "start_line": 21,
+          "resource": "google_bigquery_dataset.dataset",
+          "title": "bqDatasetPubliclyAccessible",
+          "description": "BigQuery datasets may be anonymously or publicly accessible.",
+          "category": "Identity and Access Management",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "SAME_ISSUE",
+      "expected_group": "MERGED",
+      "canonical_category": "access_control_and_iam",
+      "justification": "Mesmo recurso (google_bigquery_dataset.dataset em big_data.tf:21-37) e mesmo problema: bloco access concedendo acesso a allAuthenticatedUsers (linha 24). Caso difícil: Checkov uniu-se ao KICS por attribute_match, enquanto Terrascan AC_GCP_0230 tem título camelCase (bqDatasetPubliclyAccessible) e ficou fora por cross_group."
+    },
+    {
+      "case_id": "GT-057",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_81",
+        "file_path": "big_data.tf",
+        "start_line": 21,
+        "resource": "google_bigquery_dataset.dataset",
+        "finding_id": "checkov-d0b34182084d",
+        "title": "Ensure Big Query Datasets are encrypted with Customer Supplied Encryption Keys (CSEK)",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "terrascan",
+        "rule_id": "AC_GCP_0230",
+        "file_path": "big_data.tf",
+        "start_line": 21,
+        "resource": "google_bigquery_dataset.dataset",
+        "finding_id": "terrascan-3d1f1a5659e8",
+        "title": "bqDatasetPubliclyAccessible",
+        "description": "BigQuery datasets may be anonymously or publicly accessible.",
+        "category": "Identity and Access Management",
+        "severity": "HIGH"
+      },
+      "tools": [
+        "checkov",
+        "terrascan"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_81",
+        "terrascan": "AC_GCP_0230"
+      },
+      "finding_ids": [
+        "checkov-d0b34182084d",
+        "terrascan-3d1f1a5659e8"
+      ],
+      "file_path": "big_data.tf",
+      "resources": [
+        "google_bigquery_dataset.dataset"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_81",
+          "start_line": 21,
+          "resource": "google_bigquery_dataset.dataset",
+          "title": "Ensure Big Query Datasets are encrypted with Customer Supplied Encryption Keys (CSEK)",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "terrascan": {
+          "rule_id": "AC_GCP_0230",
+          "start_line": 21,
+          "resource": "google_bigquery_dataset.dataset",
+          "title": "bqDatasetPubliclyAccessible",
+          "description": "BigQuery datasets may be anonymously or publicly accessible.",
+          "category": "Identity and Access Management",
+          "severity": "HIGH"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (google_bigquery_dataset.dataset em big_data.tf:21-37), porém vulnerabilidades distintas: CKV_GCP_81 exige criptografia default_encryption_configuration com chave KMS/CSEK, enquanto AC_GCP_0230 aponta exposição pública no bloco access (allAuthenticatedUsers). Caso limítrofe que compartilha radicais 'datas' e 'query' no mesmo recurso."
+    },
+    {
+      "case_id": "GT-058",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "checkov",
+        "rule_id": "CKV_GCP_1",
+        "file_path": "gke.tf",
+        "start_line": 6,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "checkov-1bd65ba3006c",
+        "title": "Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters",
+        "description": null,
+        "category": null,
+        "severity": "UNKNOWN"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0052",
+        "file_path": "gke.tf",
+        "start_line": 13,
+        "resource": "google_container_cluster.workload_cluster",
+        "finding_id": "tfsec-a33a3fac236c",
+        "title": "Stackdriver Monitoring should be enabled",
+        "description": "Cluster does not use the monitoring.googleapis.com/kubernetes StackDriver monitoring service.",
+        "category": null,
+        "severity": "LOW"
+      },
+      "tools": [
+        "checkov",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "checkov": "CKV_GCP_1",
+        "tfsec": "AVD-GCP-0052"
+      },
+      "finding_ids": [
+        "checkov-1bd65ba3006c",
+        "tfsec-a33a3fac236c"
+      ],
+      "file_path": "gke.tf",
+      "resources": [
+        "google_container_cluster.workload_cluster"
+      ],
+      "descriptions_and_evidence": {
+        "checkov": {
+          "rule_id": "CKV_GCP_1",
+          "start_line": 6,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters",
+          "description": null,
+          "category": null,
+          "severity": "UNKNOWN"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0052",
+          "start_line": 13,
+          "resource": "google_container_cluster.workload_cluster",
+          "title": "Stackdriver Monitoring should be enabled",
+          "description": "Cluster does not use the monitoring.googleapis.com/kubernetes StackDriver monitoring service.",
+          "category": null,
+          "severity": "LOW"
+        }
+      },
+      "decision": "DIFFERENT_ISSUE",
+      "expected_group": "SEPARATE",
+      "canonical_category": "observability_and_logging",
+      "justification": "Mesmo recurso (google_container_cluster.workload_cluster em gke.tf:6-22), mas atributos distintos: CKV_GCP_1 verifica logging_service (linha 8) e AVD-GCP-0052 verifica monitoring_service (linha 13)."
+    },
+    {
+      "case_id": "GT-059",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "b1d51728-7270-4991-ac2f-fc26e2695b38",
+        "file_path": "instances.tf",
+        "start_line": 36,
+        "resource": "google_compute_disk.unencrypted_disk",
+        "finding_id": "kics-8e8e802edf87",
+        "title": "Disk Encryption Disabled",
+        "description": "VM disks for critical VMs must be encrypted with Customer Supplied Encryption Keys (CSEK) or with Customer-managed encryption keys (CMEK), which means the attribute 'disk_encryption_key' must be defined and its sub attributes 'raw_key' or 'kms_key_self_link' must also be defined",
+        "category": "Encryption",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0034",
+        "file_path": "instances.tf",
+        "start_line": 36,
+        "resource": "google_compute_disk.unencrypted_disk",
+        "finding_id": "tfsec-3e2c6a8701d5",
+        "title": "Disks should be encrypted with customer managed encryption keys",
+        "description": "Disk is not encrypted with a customer managed key.",
+        "category": null,
+        "severity": "LOW"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "b1d51728-7270-4991-ac2f-fc26e2695b38",
+        "tfsec": "AVD-GCP-0034"
+      },
+      "finding_ids": [
+        "kics-8e8e802edf87",
+        "tfsec-3e2c6a8701d5"
+      ],
+      "file_path": "instances.tf",
+      "resources": [
+        "google_compute_disk.unencrypted_disk"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "b1d51728-7270-4991-ac2f-fc26e2695b38",
+          "start_line": 36,
+          "resource": "google_compute_disk.unencrypted_disk",
+          "title": "Disk Encryption Disabled",
+          "description": "VM disks for critical VMs must be encrypted with Customer Supplied Encryption Keys (CSEK) or with Customer-managed encryption keys (CMEK), which means the attribute 'disk_encryption_key' must be defined and its sub attributes 'raw_key' or 'kms_key_self_link' must also be defined",
+          "category": "Encryption",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0034",
+          "start_line": 36,
+          "resource": "google_compute_disk.unencrypted_disk",
+          "title": "Disks should be encrypted with customer managed encryption keys",
+          "description": "Disk is not encrypted with a customer managed key.",
+          "category": null,
+          "severity": "LOW"
+        }
+      },
+      "decision": "UNCERTAIN",
+      "expected_group": "UNCERTAIN",
+      "canonical_category": "encryption_and_data_protection",
+      "justification": "Mesmo recurso (google_compute_disk.unencrypted_disk em instances.tf:36-48) e mesmo bloco ausente (disk_encryption_key), porém KICS aceita disjuntivamente CSEK (raw_key) OU CMEK (kms_key_self_link), enquanto tfsec AVD-GCP-0034 exige especificamente CMEK (e Checkov CKV_GCP_37 exige especificamente CSEK). A equivalência semântica depende de considerar a regra disjuntiva equivalente a cada ramo."
+    },
+    {
+      "case_id": "GT-060",
+      "target": "terraform/gcp",
+      "finding_a": {
+        "tool": "kics",
+        "rule_id": "c4dcdcdf-10dd-4bf4-b4a0-8f6239e6aaa0",
+        "file_path": "networks.tf",
+        "start_line": 25,
+        "resource": "google_compute_firewall.allow_all",
+        "finding_id": "kics-c34f446210bc",
+        "title": "SSH Access Is Not Restricted",
+        "description": "Google Firewall should not allow SSH access (port 22) from the Internet (public CIDR block) to ensure the principle of least privileges",
+        "category": "Networking and Firewall",
+        "severity": "MEDIUM"
+      },
+      "finding_b": {
+        "tool": "tfsec",
+        "rule_id": "AVD-GCP-0027",
+        "file_path": "networks.tf",
+        "start_line": 22,
+        "resource": "google_compute_firewall.allow_all",
+        "finding_id": "tfsec-22cb52fe3bd4",
+        "title": "An inbound firewall rule allows traffic from /0.",
+        "description": "Firewall rule allows ingress traffic from multiple addresses on the public internet.",
+        "category": null,
+        "severity": "CRITICAL"
+      },
+      "tools": [
+        "kics",
+        "tfsec"
+      ],
+      "rule_ids": {
+        "kics": "c4dcdcdf-10dd-4bf4-b4a0-8f6239e6aaa0",
+        "tfsec": "AVD-GCP-0027"
+      },
+      "finding_ids": [
+        "kics-c34f446210bc",
+        "tfsec-22cb52fe3bd4"
+      ],
+      "file_path": "networks.tf",
+      "resources": [
+        "google_compute_firewall.allow_all"
+      ],
+      "descriptions_and_evidence": {
+        "kics": {
+          "rule_id": "c4dcdcdf-10dd-4bf4-b4a0-8f6239e6aaa0",
+          "start_line": 25,
+          "resource": "google_compute_firewall.allow_all",
+          "title": "SSH Access Is Not Restricted",
+          "description": "Google Firewall should not allow SSH access (port 22) from the Internet (public CIDR block) to ensure the principle of least privileges",
+          "category": "Networking and Firewall",
+          "severity": "MEDIUM"
+        },
+        "tfsec": {
+          "rule_id": "AVD-GCP-0027",
+          "start_line": 22,
+          "resource": "google_compute_firewall.allow_all",
+          "title": "An inbound firewall rule allows traffic from /0.",
+          "description": "Firewall rule allows ingress traffic from multiple addresses on the public internet.",
+          "category": null,
+          "severity": "CRITICAL"
+        }
+      },
+      "decision": "UNCERTAIN",
+      "expected_group": "UNCERTAIN",
+      "canonical_category": "network_and_infrastructure_security",
+      "justification": "Mesmo recurso (google_compute_firewall.allow_all em networks.tf:19-28), onde source_ranges = ['0.0.0.0/0'] (L22) e ports = ['0-65535'] (L25): tfsec AVD-GCP-0027 reporta qualquer regra de entrada aberta a 0.0.0.0/0 (L22), enquanto KICS c4dcdcdf reporta especificamente a exposição da porta 22/SSH à internet (L25). Há relação de subconjunto entre as condições."
+    }
+  ]
+}

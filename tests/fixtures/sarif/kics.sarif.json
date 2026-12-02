@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "KICS",
+          "version": "2.1.20",
+          "informationUri": "https://www.kics.io/",
+          "rules": [
+            {
+              "id": "a5613650-32ec-4975-a305-31af783153ea",
+              "name": "Default Azure Storage Account Network Access Is Too Permissive",
+              "shortDescription": {
+                "text": "Default Azure Storage Account Network Access Is Too Permissive"
+              },
+              "fullDescription": {
+                "text": "Make sure that Default Network Access is set to Deny for Azure Storage Accounts"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "Networking and Firewall",
+                "cwe": "284",
+                "tags": [
+                  "CWE-284",
+                  "HIGH"
+                ]
+              }
+            },
+            {
+              "id": "3790d386-be81-4dcf-9850-eaa7df6c10d9",
+              "name": "PostgreSQL Log Checkpoints Disabled",
+              "shortDescription": {
+                "text": "PostgreSQL Log Checkpoints Disabled"
+              },
+              "fullDescription": {
+                "text": "Make sure that for Postgre SQL Database Server, parameter 'log_checkpoints' is set to 'ON'"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "Observability",
+                "severity": "MEDIUM",
+                "cwe": "778"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "a5613650-32ec-4975-a305-31af783153ea",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Default Azure Storage Account Network Access Is Too Permissive"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../terragoat/terraform/azure/storage.tf"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "similarityId": "8f29e04d9e8a9c6e2f24d4f1d28e7b11092a3b4c5d6e7f8091a2b3c4d5e6f701"
+          },
+          "properties": {
+            "search_key": "azurerm_storage_account[example].network_rules.default_action",
+            "resource_type": "azurerm_storage_account"
+          }
+        },
+        {
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "PostgreSQL Log Checkpoints Disabled"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../terragoat/terraform/azure/sql.tf"
+                },
+                "region": {
+                  "startLine": 109
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "kicsSimilarityId": "aa11bb22cc33dd44ee55ff6677889900"
+          },
+          "properties": {
+            "search_key": "azurerm_postgresql_configuration[example].value",
+            "resource_type": "azurerm_postgresql_configuration"
+          }
+        }
+      ]
+    }
+  ]
+}

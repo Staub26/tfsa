@@ -1,0 +1,44 @@
+{
+  "analyzer": "terrascan",
+  "target": "terraform/azure",
+  "status": "TIMEOUT",
+  "status_reason": "tempo limite excedido (45.0s); processo encerrado",
+  "version": "1.19.9",
+  "version_raw": "version: v1.19.9",
+  "executable": "/home/runner/tools/bin/terrascan",
+  "steps": [
+    {
+      "name": "scan",
+      "command": [
+        "/home/runner/tools/bin/terrascan",
+        "scan",
+        "-i",
+        "terraform",
+        "-d",
+        "/home/runner/terragoat/terraform/azure",
+        "-o",
+        "json"
+      ],
+      "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/terrascan",
+      "started_at": "2026-10-16T11:17:38.626918Z",
+      "duration_seconds": 45.004,
+      "exit_code": null,
+      "timed_out": true,
+      "spawn_error": null,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_file": "terraform_azure/terrascan/logs/scan.stdout.txt",
+      "stderr_file": "terraform_azure/terrascan/logs/scan.stderr.txt"
+    }
+  ],
+  "report_files": [],
+  "n_source_records": null,
+  "n_findings": null,
+  "n_diagnostics": null,
+  "n_skipped": null,
+  "issues": [],
+  "warnings": [],
+  "started_at": "2026-10-16T11:17:38.558762Z",
+  "finished_at": "2026-10-16T11:18:23.631772Z",
+  "duration_seconds": 45.073
+}

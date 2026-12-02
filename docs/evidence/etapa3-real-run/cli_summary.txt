@@ -1,0 +1,12 @@
+execução etapa3-real-1
+alvo                ferramenta          estado            versão    achados  diag.  tempo(s) 
+terraform/azure     checkov             OK_WITH_FINDINGS  3.3.29    175      0      6.733    
+terraform/azure     tfsec               OK_WITH_FINDINGS  1.28.14   86       0      1.692    
+terraform/azure     kics                OK_WITH_FINDINGS  2.1.20    93       0      58.011   
+terraform/azure     terrascan           TIMEOUT           1.19.9    -        -      45.073   
+    motivo: tempo limite excedido (45.0s); processo encerrado
+terraform/azure     terraform_validate  UNAVAILABLE       -         -        -      0.0      
+    motivo: executável 'terraform' não encontrado
+estados: {'OK_WITH_FINDINGS': 3, 'TIMEOUT': 1, 'UNAVAILABLE': 1}
+diretório: /home/runner/real-runs/etapa3-real-1
+manifesto: /home/runner/real-runs/etapa3-real-1/manifest.json

@@ -1,0 +1,14 @@
+{
+  "_fixture_note": "SINTÉTICO: construído a partir da documentação de 'terraform validate -json'; NÃO é saída real.",
+  "format_version": "1.0",
+  "valid": false,
+  "error_count": 2,
+  "warning_count": 1,
+  "diagnostics": [
+    {"severity": "error", "summary": "Unsupported argument", "detail": "An argument named \"foo\" is not expected here.",
+     "range": {"filename": "storage.tf", "start": {"line": 12, "column": 3, "byte": 300}, "end": {"line": 12, "column": 6, "byte": 303}}},
+    {"severity": "warning", "summary": "Argument is deprecated", "detail": "Use another attribute.",
+     "range": {"filename": "aks.tf", "start": {"line": 7, "column": 5, "byte": 100}, "end": {"line": 9, "column": 6, "byte": 140}}},
+    {"severity": "error", "summary": "Missing required provider", "detail": "Provider not installed. Run terraform init."}
+  ]
+}

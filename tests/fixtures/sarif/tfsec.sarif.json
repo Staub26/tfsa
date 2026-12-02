@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0-rtm.5.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "tfsec",
+          "semanticVersion": "1.28.14",
+          "informationUri": "https://tfsec.dev",
+          "rules": [
+            {
+              "id": "azure-database-postgres-configuration-log-checkpoints",
+              "name": "AVD-AZU-0024",
+              "shortDescription": {
+                "text": "Ensure server parameter 'log_checkpoints' is set to 'ON' for PostgreSQL Database Server"
+              },
+              "fullDescription": {
+                "text": "Database server is not configured to log checkpoints."
+              },
+              "help": {
+                "text": "Enable checkpoint logging"
+              },
+              "helpUri": "https://aquasecurity.github.io/tfsec/v1.28.14/checks/azure/database/postgres-configuration-log-checkpoints/",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "azure",
+                  "database",
+                  "MEDIUM"
+                ],
+                "security-severity": "5.5",
+                "long_id": "azure-database-postgres-configuration-log-checkpoints"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AVD-AZU-0024",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Database server is not configured to log checkpoints."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sql.tf",
+                  "uriBaseId": "ROOTPATH"
+                },
+                "region": {
+                  "startLine": 109,
+                  "endLine": 109
+                }
+              }
+            }
+          ],
+          "properties": {
+            "resource": "azurerm_postgresql_configuration.example",
+            "severity": "MEDIUM"
+          }
+        }
+      ]
+    }
+  ]
+}

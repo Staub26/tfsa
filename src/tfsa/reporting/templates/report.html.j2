@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório consolidado — {{ r.target.label }} — {{ r.run.run_id }}</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--muted:#57606a;--line:#d0d7de;--card:#f6f8fa;--bad:#cf222e;--warn:#9a6700;--ok:#1a7f37;--accent:#0969da}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;--card:#161b22;--bad:#ff7b72;--warn:#d29922;--ok:#3fb950;--accent:#58a6ff}}
+body{font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg);margin:0 auto;max-width:1280px;padding:16px}
+h1{font-size:22px}h2{font-size:18px;margin-top:32px;border-bottom:1px solid var(--line);padding-bottom:4px}h3{font-size:15px}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}th{background:var(--card)}
+.wrap{overflow-x:auto}.muted{color:var(--muted)}.card{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:4px 8px 4px 0}
+.banner{border:1px solid var(--line);border-left:6px solid var(--warn);background:var(--card);padding:8px 12px;margin:8px 0}.banner.bad{border-left-color:var(--bad)}
+.st-computed,.st-passed,.st-OK_WITH_FINDINGS,.st-OK_NO_FINDINGS{color:var(--ok)}.st-undefined,.st-not_checked,.st-passed_with_unchecked,.st-not_applicable{color:var(--warn)}
+.st-failed,.st-EXEC_ERROR,.st-TIMEOUT,.st-INVALID_REPORT,.st-UNAVAILABLE{color:var(--bad)}
+.badge{border:1px solid var(--line);border-radius:10px;padding:0 8px;font-size:12px}.bar{display:inline-block;height:10px;background:var(--accent);vertical-align:middle}
+code,pre{font:12px ui-monospace,monospace}pre{background:var(--card);padding:8px;overflow:auto;max-height:260px;white-space:pre-wrap}
+details{margin:6px 0}summary{cursor:pointer}tr.detail td{background:var(--card)}.filters input,.filters select{margin:2px 8px 2px 0}
+</style>
+</head>
+<body>
+<h1>Relatório consolidado de análise estática de Terraform</h1>
+<p class="muted">Alvo <code data-field="target">{{ r.target.label }}</code> · execução <code data-field="run_id">{{ r.run.run_id }}</code> ·
+commit do alvo <code>{{ r.target.git_commit or "indisponível" }}</code>{% if r.target.git_dirty %} (com alterações locais){% endif %} ·
+gerado em {{ r.generated_at.isoformat() }} · framework {{ r.framework_version }} · esquema {{ r.schema_version }}</p>
+<p class="muted">Análise estática local. Nenhum recurso foi implantado e nenhum comando <code>apply</code>/<code>destroy</code> foi executado. Este relatório não afirma que a infraestrutura é segura ou insegura.</p>
+
+{% if failed_checks %}
+<div class="banner bad" id="integrity-banner" data-integrity="failed"><b>Falha de integridade.</b> Os resultados abaixo podem não ser confiáveis:
+<ul>{% for c in failed_checks %}<li>{{ c.id }}: {{ c.description }} ({{ c.n_failed }} falha(s))</li>{% endfor %}</ul></div>
+{% endif %}
+{% for t in bad_tools %}
+<div class="banner"><b>{{ t.analyzer.value }}</b>: estado <b>{{ t.status.value }}</b> — sem resultados nesta execução. {{ t.status_reason }}</div>
+{% endfor %}
+
+<h2 id="resumo">1. Resumo</h2>
+{% for s in summary %}<div class="card" data-summary="{{ s.id }}" data-status="{{ s.mv.status.value }}" data-value="{{ s.mv.value if s.mv.value is not none else '' }}"><div class="muted">{{ s.label }}</div><b>{{ s.text }}</b></div>{% endfor %}
+{% for m in metrics if m.id in ('consolidated_findings', 'possible_duplicates') %}{% for v in m.values %}
+<div class="card" data-summary="{{ m.id }}" data-key='{{ v.key|tojson_attr }}' data-status="{{ v.status.value }}" data-value="{{ v.value if v.value is not none else '' }}"><div class="muted">{{ m.name }} {{ v.key.values()|join(' / ') }}</div><b>{{ fmt(v, m.definition.unit) }}</b></div>
+{% endfor %}{% endfor %}
+<p class="muted">Faixa consolidada: <b>possible_not_merged</b> não funde nenhuma possível correspondência; <b>possible_merged</b> funde todas as POSSIBLE_MATCH. Vínculos não resolvidos ({{ unresolved|length }}) não são fundidos em nenhum cenário.</p>
+
+<h2 id="ferramentas">2. Estado das ferramentas</h2>
+<div class="wrap"><table id="tools"><tr><th>Ferramenta</th><th>Estado</th><th>Versão</th><th>Achados</th><th>Diag.</th><th>Duração (s)</th><th>Detalhes</th></tr>
+{% for t in r.tools %}
+<tr data-analyzer="{{ t.analyzer.value }}" data-status="{{ t.status.value }}"><td>{{ t.analyzer.value }}</td><td class="st-{{ t.status.value }}"><b>{{ t.status.value }}</b></td>
+<td>{{ t.version or "—" }}</td><td>{{ t.n_findings if t.n_findings is not none else "—" }}</td><td>{{ t.n_diagnostics if t.n_diagnostics is not none else "—" }}</td><td>{{ t.duration_seconds }}</td>
+<td>{% if t.status_reason %}<div>{{ t.status_reason }}</div>{% endif %}{% for i in t.issues %}<div>qualidade: {{ i }}</div>{% endfor %}{% for w in t.warnings %}<div class="muted">aviso: {{ w }}</div>{% endfor %}
+{% for s in t.steps %}<div class="muted">passo {{ s.name }}: código de saída {{ s.exit_code if s.exit_code is not none else "—" }}{% if s.timed_out %} (timeout){% endif %}</div>{% endfor %}
+{% for f in t.report_files %}<div class="muted"><code>{{ f.path }}</code> sha256 <code>{{ f.sha256 }}</code></div>{% endfor %}</td></tr>
+{% endfor %}</table></div>
+
+<h2 id="metricas">3. Métricas e metodologia de cálculo</h2>
+<p>Cada métrica traz fórmula, numerador, denominador, critérios de inclusão/exclusão e as condições de indefinição. Valores não calculáveis aparecem como <b>indefinida</b> ou <b>não aplicável</b>, com o motivo; nunca como zero.</p>
+{% for m in metrics %}
+<details {% if m.id in ('severity_divergence_by_tool_pair','agreement_by_tool_pair') %}open{% endif %} id="m-{{ m.id }}"><summary><b>{{ m.name }}</b> <code>{{ m.id }}</code></summary>
+<div class="wrap"><table class="metric" data-metric-table="{{ m.id }}"><tr><th>Chave</th><th>Estado</th><th>Valor</th></tr>
+{% for v in m.values %}
+<tr data-metric-id="{{ m.id }}" data-key='{{ v.key|tojson_attr }}' data-status="{{ v.status.value }}" data-value="{{ v.value if v.value is not none else '' }}" data-numerator="{{ v.numerator if v.numerator is not none else '' }}" data-denominator="{{ v.denominator if v.denominator is not none else '' }}">
+<td>{% for k, x in v.key.items() %}{{ k }}={{ x }} {% else %}—{% endfor %}</td><td class="st-{{ v.status.value }}">{{ STATUS_PT[v.status.value] }}</td><td>{{ fmt(v, m.definition.unit) }}</td></tr>
+{% endfor %}</table></div>
+<dl><dt>Fórmula</dt><dd><code>{{ m.definition.formula }}</code></dd><dt>Numerador</dt><dd>{{ m.definition.numerator }}</dd><dt>Denominador</dt><dd>{{ m.definition.denominator }}</dd>
+<dt>Unidade</dt><dd>{{ m.definition.unit }}</dd><dt>Ferramentas consideradas</dt><dd>{{ m.tools_considered|join(', ') or '—' }}</dd><dt>Inclusão</dt><dd>{{ m.definition.inclusion }}</dd>
+<dt>Exclusão</dt><dd>{{ m.definition.exclusion }}</dd><dt>Indefinida quando</dt><dd>{{ m.definition.undefined_when }}</dd><dt>Limitações</dt><dd>{{ m.definition.limitations }}</dd></dl></details>
+{% endfor %}
+
+<h2 id="severidade">4. Distribuição de severidades (achados brutos)</h2>
+<div class="wrap"><table id="severity"><tr><th>Ferramenta</th>{% for s in sev_order %}<th>{{ s }}</th>{% endfor %}</tr>
+{% set tools_seen = [] %}{% for v in sev_dist if 'severity' in v.key and v.key.tool not in tools_seen %}{% set _ = tools_seen.append(v.key.tool) %}
+<tr><td>{{ v.key.tool }}</td>{% for s in sev_order %}{% for w in sev_dist if w.key.get('tool') == v.key.tool and w.key.get('severity') == s %}<td>{{ w.value }} <span class="bar" style="width: {{ (100 * w.numerator / w.denominator)|round(0) if w.denominator else 0 }}px"></span></td>{% endfor %}{% endfor %}</tr>
+{% endfor %}</table></div>
+<p class="muted">UNKNOWN = severidade ausente no relatório original ou sem correspondência segura; não equivale a baixa severidade. Ferramentas sem resultado válido não aparecem.</p>
+
+<h2 id="divergencias">5. Divergências de classificação (severidade)</h2>
+<p>Elegibilidade por par de ferramentas: somente grupos <b>confirmados</b> em que ambas informam severidade válida.
+{% if div_overall.status.value == 'computed' %}Agregado: <b data-field="div_overall" data-value="{{ div_overall.value }}">{{ div_overall.numerator }} de {{ div_overall.denominator }}</b> pares divergem.{% else %}Agregado: <b>indefinido</b> — {{ div_overall.reason }}.{% endif %}</p>
+<ul>{% for v in div_pair.values %}<li data-pair='{{ v.key|tojson_attr }}'>{% for k, x in v.key.items() %}{{ x }} {% endfor %}: {{ fmt(v, div_pair.definition.unit) }}</li>{% endfor %}</ul>
+<div class="wrap"><table id="divergences"><tr><th>Par</th><th>Arquivo</th><th>Achado</th><th>Severidades</th><th>Distância</th></tr>
+{% for d in div_rows %}<tr data-divergence="1" data-group-id="{{ d.g.consolidated_id }}"><td>{{ d.a }} × {{ d.b }}</td><td>{{ d.file }}</td><td>{{ d.title }}</td><td>{{ d.a }}={{ d.sa }} · {{ d.b }}={{ d.sb }}</td><td>{{ d.dist }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Nenhuma divergência entre pares elegíveis (ou nenhum par elegível; ver motivos acima).</td></tr>{% endfor %}</table></div>
+
+<h2 id="achados">6. Achados consolidados ({{ groups|length }} grupos)</h2>
+<div class="filters"><input id="f-text" placeholder="buscar regra, título, arquivo, recurso" size="34">
+<select id="f-state"><option value="">estado: todos</option><option>MATCHED</option><option>POSSIBLE_MATCH</option><option>DISTINCT</option></select>
+<select id="f-tool"><option value="">ferramenta: todas</option>{% for t in r.tools if t.analyzer.is_security_tool %}<option>{{ t.analyzer.value }}</option>{% endfor %}</select>
+<select id="f-sev"><option value="">severidade: todas</option>{% for s in sev_order %}<option>{{ s }}</option>{% endfor %}</select>
+<span id="f-count" class="muted"></span><noscript> (filtros exigem JavaScript)</noscript></div>
+<div class="wrap"><table id="groups"><tr><th>Estado</th><th>Ferramentas</th><th>Local</th><th>Recurso</th><th>Achados (ferramenta: regra — título)</th><th>Severidade (original→normalizada)</th><th>Confiança</th><th>Critério</th></tr>
+{% for x in groups %}{% set g = x.g %}
+<tr class="grp" data-group-id="{{ g.consolidated_id }}" data-state="{{ g.state.value }}" data-tools="{{ x.tools }}" data-severities="{{ x.sevs }}" data-search="{{ x.search }}" data-members="{{ g.member_ids|length }}">
+<td><span class="badge st-{{ 'passed' if g.state.value == 'MATCHED' else ('undefined' if g.state.value == 'POSSIBLE_MATCH' else 'not_applicable') }}">{{ g.state.value }}</span></td><td>{{ x.tools }}</td>
+<td>{{ x.file or "—" }}</td><td>{{ x.resource or "—" }}</td>
+<td>{% for m in x.members %}<div><b>{{ m.f.tool.value }}</b>: <code>{{ m.f.rule_id }}</code> — {{ m.f.title or "(sem título)" }} <span class="muted">[{{ m.lines }}]</span>{% if m.dup %} <span class="badge">duplicata exata</span>{% endif %}</div>{% endfor %}</td>
+<td>{% for m in x.members %}<div>{{ m.f.tool.value }}: {{ m.f.severity_original or "ausente" }} → {{ m.f.severity.value }}</div>{% endfor %}</td>
+<td>{{ g.confidence if g.confidence is not none else "—" }}</td><td>{{ g.criterion }}</td></tr>
+<tr class="detail" data-detail-for="{{ g.consolidated_id }}"><td colspan="8"><details><summary>Justificativa, evidências e recomendações</summary>
+<p>{{ g.justification }}</p>
+{% if g.signals %}<table><tr><th>Sinal</th><th>Resultado</th><th>Detalhe</th></tr>{% for s in g.signals %}<tr><td>{{ s.name }}</td><td>{{ {True:'confirma', False:'contradiz', None:'indisponível/inconclusivo'}[s.outcome] }}</td><td>{{ s.detail }}</td></tr>{% endfor %}</table>{% endif %}
+{% for m in x.members %}<h3>{{ m.f.tool.value }} <code>{{ m.f.rule_id }}</code></h3>
+<p>{{ m.f.description or "(sem descrição)" }}</p>
+<p class="muted">Local: {{ m.f.file_path or "—" }}:{{ m.lines }} · recurso {{ m.f.resource or "—" }} · categoria {{ m.f.category or "indisponível" }} · CWE {{ m.f.cwe|join(', ') or "indisponível" }} · fingerprint {{ m.f.tool_fingerprint or "indisponível" }}</p>
+<p><b>Recomendação:</b> {{ m.f.remediation or "não fornecida pela ferramenta" }}</p>
+{% if m.f.references %}<p>Referências: {% for u in m.f.references %}<code>{{ u }}</code> {% endfor %}</p>{% endif %}
+<p class="muted">Origem: <code>{{ m.f.source_ref.report_file }}</code> <code>{{ m.f.source_ref.pointer }}</code> · id <code>{{ m.f.finding_id }}</code></p>
+<pre>{{ m.evidence }}</pre>{% endfor %}</details></td></tr>
+{% endfor %}</table></div>
+
+<h2 id="exclusivos">7. Achados sem evidência de contraparte, por ferramenta</h2>
+<p class="muted">Ausência de evidência de equivalência não prova que o problema seja exclusivo da ferramenta (ferramentas cobrem regras diferentes). Classes: {% for k, n in rel_counts.items()|sort %}<span data-relation="{{ k }}" data-count="{{ n }}">{{ k }}={{ n }}</span> {% endfor %}</p>
+{% for tool, fs in exclusive.items()|sort %}<details><summary>{{ tool }} ({{ fs|length }})</summary><div class="wrap"><table class="exclusive" data-tool="{{ tool }}"><tr><th>Regra</th><th>Título</th><th>Local</th><th>Severidade</th></tr>
+{% for f in fs %}<tr data-finding-id="{{ f.finding_id }}"><td><code>{{ f.rule_id }}</code></td><td>{{ f.title or "" }}</td><td>{{ f.file_path or "—" }}:{{ f.start_line or "—" }}</td><td>{{ f.severity.value }}</td></tr>{% endfor %}</table></div></details>
+{% else %}<p>Nenhum.</p>{% endfor %}
+
+<h2 id="possiveis">8. Possíveis duplicatas ({{ possible|length }} grupos; {{ unresolved|length }} vínculos não resolvidos)</h2>
+<div class="wrap"><table id="possible"><tr><th>Grupo</th><th>Critério (confiança)</th><th>Achados</th></tr>
+{% for x in possible %}<tr data-group-id="{{ x.g.consolidated_id }}"><td><code>{{ x.g.consolidated_id }}</code></td><td>{{ x.g.criterion }} ({{ x.g.confidence }})</td>
+<td>{% for m in x.members %}<div><b>{{ m.f.tool.value }}</b>: {{ m.f.title or m.f.rule_id }} <span class="muted">[{{ m.f.file_path }}:{{ m.lines }}]</span></div>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">Nenhum.</td></tr>{% endfor %}</table></div>
+<details><summary>Vínculos não resolvidos ({{ unresolved|length }})</summary><div class="wrap"><table id="unresolved"><tr><th>Ferramentas</th><th>Critério</th><th>Nota</th></tr>
+{% for l in unresolved %}<tr data-link-id="{{ l.link_id }}"><td>{{ l.a_tool.value }} ~ {{ l.b_tool.value }}</td><td>{{ l.criterion }} ({{ l.confidence }})</td><td>{{ l.note }}</td></tr>{% endfor %}</table></div></details>
+
+<h2 id="diagnosticos">9. Diagnósticos de configuração (Terraform Validate; não são achados de segurança)</h2>
+{% if r.diagnostics %}<div class="wrap"><table id="diagnostics"><tr><th>Severidade</th><th>Resumo</th><th>Local</th><th>Detalhe</th></tr>
+{% for d in r.diagnostics %}<tr data-diagnostic-id="{{ d.diagnostic_id }}"><td>{{ d.severity }}</td><td>{{ d.summary }}</td><td>{{ d.file_path or "—" }}:{{ d.start_line or "—" }}</td><td>{{ d.detail or "" }}</td></tr>{% endfor %}</table></div>
+{% else %}<p class="muted">Sem diagnósticos (Terraform Validate não executado com sucesso ou sem diagnósticos; ver estado da ferramenta e a métrica config_diagnostics).</p>{% endif %}
+
+<h2 id="integridade">10. Integridade e reprodutibilidade</h2>
+<p data-integrity-overall="{{ r.integrity.overall }}">Resultado geral: <b class="st-{{ r.integrity.overall }}">{{ r.integrity.overall }}</b></p>
+<div class="banner">{{ r.integrity.authenticity_note }}</div>
+<div class="wrap"><table id="integrity"><tr><th>Verificação</th><th>Estado</th><th>Verificados</th><th>Falhas</th><th>Notas / exemplos de falha</th></tr>
+{% for c in r.integrity.checks %}<tr data-check-id="{{ c.id }}" data-status="{{ c.status }}" data-n-checked="{{ c.n_checked }}" data-n-failed="{{ c.n_failed }}"><td>{{ c.description }}<br><code>{{ c.id }}</code></td><td class="st-{{ c.status }}">{{ c.status }}</td><td>{{ c.n_checked }}</td><td>{{ c.n_failed }}</td>
+<td>{% if c.notes %}<div>{{ c.notes }}</div>{% endif %}{% for f in c.failures %}<div class="muted">{{ f }}</div>{% endfor %}</td></tr>{% endfor %}</table></div>
+<p class="muted">Manifesto: <code>{{ r.run.manifest_path }}</code> sha256 <code data-field="manifest_sha256">{{ r.run.manifest_sha256 }}</code> · ambiente scan: {% for k, v in r.run.environment.items() %}{{ k }}={{ v }} {% endfor %}</p>
+<details><summary>Arquivos Terraform analisados ({{ r.target.terraform_files|length }})</summary><ul>{% for f in r.target.terraform_files %}<li><code>{{ f.path }}</code> sha256 <code>{{ f.sha256 }}</code></li>{% endfor %}</ul></details>
+
+<h2 id="metodologia">11. Metodologia da correlação e limitações</h2>
+<p>A correlação é determinística. Só se comparam achados de ferramentas diferentes no mesmo arquivo. Identificadores de regra diferentes e textos semelhantes nunca são prova isolada. Para confirmar (MATCHED) a evidência deve ser forte, única e recíproca; indícios mais fracos ou ambíguos viram POSSIBLE_MATCH (somente por melhor vínculo mútuo e único) ou permanecem como vínculos não resolvidos. Nenhum achado bruto é descartado.</p>
+<div class="wrap"><table id="criteria"><tr><th>Critério</th><th>Força</th><th>Nível</th><th>Confiança (ordinal)</th><th>Descrição</th></tr>
+{% for c in r.methodology.criteria %}<tr><td><code>{{ c.name }}</code></td><td>{{ c.strength }}</td><td>{{ c.tier }}</td><td>{{ c.confidence }}</td><td>{{ c.description }}</td></tr>{% endfor %}</table></div>
+<p>Parâmetros (escolhas metodológicas, não verdades validadas): <code>{{ r.methodology.correlation_config|tojson_attr }}</code></p>
+<p>Estatísticas da correlação: <code>{{ r.methodology.correlation_stats|tojson_attr }}</code></p>
+<details><summary>Mapeamento de severidade por ferramenta</summary>{% for t, mp in r.methodology.severity_mapping.items() %}<p><b>{{ t }}</b>: {% for k, v in mp.items() %}{{ k }}→{{ v }} {% endfor %}</p>{% endfor %}
+<p class="muted">Valores ausentes ou fora da tabela → UNKNOWN. Categorias: {% if r.methodology.category_equivalences %}equivalências configuradas: <code>{{ r.methodology.category_equivalences|tojson_attr }}</code>{% else %}nenhuma equivalência configurada; categorias de ferramentas diferentes não são comparadas.{% endif %}</p></details>
+<h3>Limitações</h3><ul id="limitations">{% for l in r.methodology.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#groups tr.grp'));
+  var t=document.getElementById('f-text'),s=document.getElementById('f-state'),o=document.getElementById('f-tool'),v=document.getElementById('f-sev'),c=document.getElementById('f-count');
+  function apply(){
+    var q=(t.value||'').toLowerCase(),n=0;
+    rows.forEach(function(r){
+      var ok=(!q||r.dataset.search.indexOf(q)>-1)&&(!s.value||r.dataset.state===s.value)&&(!o.value||(','+r.dataset.tools+',').indexOf(','+o.value+',')>-1)&&(!v.value||(','+r.dataset.severities+',').indexOf(','+v.value+',')>-1);
+      r.style.display=ok?'':'none';var d=document.querySelector('tr.detail[data-detail-for="'+r.dataset.groupId+'"]');if(d)d.style.display=ok?'':'none';if(ok)n++;
+    });
+    c.textContent=n+' de '+rows.length+' grupos';
+  }
+  [t,s,o,v].forEach(function(e){e.addEventListener('input',apply);e.addEventListener('change',apply);});apply();
+})();
+</script>
+</body></html>

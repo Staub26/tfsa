@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "CorrelationState": {
+      "enum": [
+        "MATCHED",
+        "POSSIBLE_MATCH",
+        "DISTINCT"
+      ],
+      "title": "CorrelationState",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO",
+        "UNKNOWN"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Signal": {
+      "additionalProperties": false,
+      "description": "Um sinal avaliado pela correlação (confirma, contradiz ou indisponível).",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True=confirma, False=contradiz, None=dado indisponível",
+          "title": "Outcome"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Signal",
+      "type": "object"
+    },
+    "Tool": {
+      "enum": [
+        "checkov",
+        "tfsec",
+        "kics",
+        "terrascan"
+      ],
+      "title": "Tool",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "consolidated_id": {
+      "pattern": "^cf-[0-9a-f]{12}$",
+      "title": "Consolidated Id",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/CorrelationState"
+    },
+    "member_ids": {
+      "description": "finding_id de todos os registros de origem",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Member Ids",
+      "type": "array"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/Tool"
+      },
+      "minItems": 1,
+      "title": "Tools",
+      "type": "array"
+    },
+    "criterion": {
+      "description": "Regra determinística que produziu o agrupamento",
+      "title": "Criterion",
+      "type": "string"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "signals": {
+      "items": {
+        "$ref": "#/$defs/Signal"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "justification": {
+      "title": "Justification",
+      "type": "string"
+    },
+    "severity_by_tool": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Severity"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Tool"
+      },
+      "title": "Severity By Tool",
+      "type": "object"
+    },
+    "scope": {
+      "default": "cross_tool",
+      "description": "intra_tool_duplicate: duplicatas exatas de UMA ferramenta (1 ferramenta, >= 2 registros)",
+      "enum": [
+        "cross_tool",
+        "intra_tool_duplicate"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "intra_tool_duplicates": {
+      "description": "finding_id dos registros colapsados como duplicata exata",
+      "items": {
+        "type": "string"
+      },
+      "title": "Intra Tool Duplicates",
+      "type": "array"
+    }
+  },
+  "required": [
+    "consolidated_id",
+    "state",
+    "member_ids",
+    "tools",
+    "criterion",
+    "justification"
+  ],
+  "title": "ConsolidatedFinding",
+  "type": "object"
+}

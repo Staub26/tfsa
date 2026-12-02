@@ -1,0 +1,13 @@
+2026/10/16 11:17:38 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions
+2026/10/16 11:17:38 [ERR] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions request failed: Get "https://registry.terraform.io/v1/providers/hashicorp/random/versions": dial tcp: lookup registry.terraform.io on 8.8.8.8:53: no such host
+2026/10/16 11:17:38 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions: retrying in 1s (10 left)
+2026/10/16 11:17:39 [ERR] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions request failed: Get "https://registry.terraform.io/v1/providers/hashicorp/random/versions": dial tcp: lookup registry.terraform.io on 8.8.8.8:53: no such host
+2026/10/16 11:17:39 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions: retrying in 2s (9 left)
+2026/10/16 11:17:41 [ERR] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions request failed: Get "https://registry.terraform.io/v1/providers/hashicorp/random/versions": dial tcp: lookup registry.terraform.io on 8.8.8.8:53: no such host
+2026/10/16 11:17:41 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions: retrying in 4s (8 left)
+2026/10/16 11:17:45 [ERR] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions request failed: Get "https://registry.terraform.io/v1/providers/hashicorp/random/versions": dial tcp: lookup registry.terraform.io on 8.8.8.8:53: no such host
+2026/10/16 11:17:45 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions: retrying in 8s (7 left)
+2026/10/16 11:17:53 [ERR] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions request failed: Get "https://registry.terraform.io/v1/providers/hashicorp/random/versions": dial tcp: lookup registry.terraform.io on 8.8.8.8:53: no such host
+2026/10/16 11:17:53 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions: retrying in 16s (6 left)
+2026/10/16 11:18:09 [ERR] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions request failed: Get "https://registry.terraform.io/v1/providers/hashicorp/random/versions": dial tcp: lookup registry.terraform.io on 8.8.8.8:53: no such host
+2026/10/16 11:18:09 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/random/versions: retrying in 30s (5 left)

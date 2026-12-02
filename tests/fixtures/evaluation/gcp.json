@@ -1,0 +1,2919 @@
+[
+  {
+    "finding_id": "checkov-98ae3ca82470",
+    "tool": "checkov",
+    "rule_id": "CKV2_GCP_13",
+    "title": "Ensure PostgreSQL database flag 'log_duration' is set to 'on'",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/55"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version",
+          "settings/database_flags[?(@/name == log_duration & @/value == on)]"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-d7892c707dba",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_108",
+    "title": "Ensure hostnames are logged for GCP PostgreSQL databases",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/11"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-8b240f72b58b",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_109",
+    "title": "Ensure the GCP PostgreSQL database log levels are set to ERROR or lower",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/2"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-f0235a0300b4",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_11",
+    "title": "Ensure that Cloud SQL database Instances are not open to the world",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/3"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "settings/[0]/ip_configuration/authorized_networks/[0]/value",
+          "settings/[0]/ip_configuration/authorized_networks/[0]/[0]/value"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-43d737409702",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_110",
+    "title": "Ensure pgAudit is enabled for your GCP PostgreSQL database",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/12"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-bb9ea17e5a6b",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_111",
+    "title": "Ensure GCP PostgreSQL logs SQL statements",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/9"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-9f98b5d15a33",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_14",
+    "title": "Ensure all Cloud SQL database instance have backup configuration enabled",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/8"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "settings/[0]/backup_configuration/[0]/enabled"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-2d836b3a0bb7",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_51",
+    "title": "Ensure PostgreSQL database 'log_checkpoints' flag is set to 'on'",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/1"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-19642cd84dee",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_52",
+    "title": "Ensure PostgreSQL database 'log_connections' flag is set to 'on'",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/0"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-c9a46b040aef",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_53",
+    "title": "Ensure PostgreSQL database 'log_disconnections' flag is set to 'on'",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/5"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-d6e92b6ab833",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_54",
+    "title": "Ensure PostgreSQL database 'log_lock_waits' flag is set to 'on'",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/6"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/POSTGRES",
+          "settings"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-7664fd541c13",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_6",
+    "title": "Ensure all Cloud SQL database instance requires all incoming connections to use SSL",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/10"
+    }
+  },
+  {
+    "finding_id": "checkov-df4f8bf09441",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_60",
+    "title": "Ensure Cloud SQL database does not have public IP",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/4"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version/[0]/SQLSERVER",
+          "settings/[0]/ip_configuration/[0]/ipv4_enabled"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-0b744da1dfaf",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_79",
+    "title": "Ensure SQL database is using latest Major version",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/failed_checks/7"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "database_version"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-2057d65b9fa7",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_15",
+    "title": "Ensure that BigQuery datasets are not anonymously or publicly accessible",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 21,
+    "end_line": 37,
+    "resource": "google_bigquery_dataset.dataset",
+    "source_ref": {
+      "pointer": "/results/failed_checks/13"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "access/[0]/special_group"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-d0b34182084d",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_81",
+    "title": "Ensure Big Query Datasets are encrypted with Customer Supplied Encryption Keys (CSEK)",
+    "severity": "UNKNOWN",
+    "file_path": "big_data.tf",
+    "start_line": 21,
+    "end_line": 37,
+    "resource": "google_bigquery_dataset.dataset",
+    "source_ref": {
+      "pointer": "/results/failed_checks/14"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "default_encryption_configuration/[0]/kms_key_name"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-776d0a540d2a",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_114",
+    "title": "Ensure public access prevention is enforced on Cloud Storage bucket",
+    "severity": "UNKNOWN",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "end_line": 15,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/failed_checks/15"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "public_access_prevention"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-f1cd021bbc64",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_29",
+    "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "end_line": 15,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/failed_checks/17"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "uniform_bucket_level_access"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-1912547ec05a",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_62",
+    "title": "Bucket should log access",
+    "severity": "UNKNOWN",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "end_line": 15,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/failed_checks/18"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "logging/[0]/log_bucket"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-55e13fbe8b27",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_78",
+    "title": "Ensure Cloud storage has versioning enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "end_line": 15,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/failed_checks/16"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "versioning/[0]/enabled"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-c131d00ce567",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_28",
+    "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible",
+    "severity": "UNKNOWN",
+    "file_path": "gcs.tf",
+    "start_line": 17,
+    "end_line": 21,
+    "resource": "google_storage_bucket_iam_binding.allow_public_read",
+    "source_ref": {
+      "pointer": "/results/failed_checks/19"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "members",
+          "member"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-1bd65ba3006c",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_1",
+    "title": "Ensure Stackdriver Logging is set to Enabled on Kubernetes Engine Clusters",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/21"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "logging_service"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-80feffbdcc4f",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_12",
+    "title": "Ensure Network Policy is enabled on Kubernetes Engine Clusters",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/25"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "network_policy/[0]/enabled"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-90e438a544a9",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_13",
+    "title": "Ensure client certificate authentication to Kubernetes Engine Clusters is disabled",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/34"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "master_auth/[0]/client_certificate_config/[0]/issue_client_certificate/[0]"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-760a5ae43296",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_18",
+    "title": "Ensure GKE Control Plane is not public",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/23"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "master_authorized_networks_config/[0]/cidr_blocks/[0]/cidr_block"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-b54a855ca575",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_21",
+    "title": "Ensure Kubernetes Clusters are configured with Labels",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/20"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "resource_labels"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-9680b16e2df4",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_23",
+    "title": "Ensure Kubernetes Cluster is created with Alias IP ranges enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/29"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "ip_allocation_policy"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-1d4df4a88cc1",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_25",
+    "title": "Ensure Kubernetes Cluster is created with Private cluster enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/28"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "private_cluster_config"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-84ed32aa213f",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_61",
+    "title": "Enable VPC Flow Logs and Intranode Visibility",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/32"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "enable_intranode_visibility"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-14212eb17146",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_64",
+    "title": "Ensure clusters are created with Private Nodes",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/31"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "private_cluster_config"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-55be9fa02441",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_65",
+    "title": "Manage Kubernetes RBAC users with Google Groups for GKE",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/27"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "authenticator_groups_config/[0]/security_group"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-c28bd3d93440",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_66",
+    "title": "Ensure use of Binary Authorization",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/33"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "binary_authorization",
+          "enable_binary_authorization"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-713ca5c717b8",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_69",
+    "title": "Ensure the GKE Metadata Server is Enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/26"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "node_config"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-f8555adf5185",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_7",
+    "title": "Ensure Legacy Authorization is set to Disabled on Kubernetes Engine Clusters",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/22"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "enable_legacy_abac"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-778d64bc28b8",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_70",
+    "title": "Ensure the GKE Release Channel is set",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/24"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "release_channel/[0]/channel"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-b2da9c2e3551",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_8",
+    "title": "Ensure Stackdriver Monitoring is set to Enabled on Kubernetes Engine Clusters",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/failed_checks/30"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "monitoring_service/0"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-28a3640d2a25",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_10",
+    "title": "Ensure 'Automatic node upgrade' is enabled for Kubernetes Clusters",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "end_line": 31,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/failed_checks/35"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "management/[0]/auto_upgrade/[0]"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-a14b05c0be62",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_68",
+    "title": "Ensure Secure Boot for Shielded GKE Nodes is Enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "end_line": 31,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/failed_checks/38"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "node_config/[0]/shielded_instance_config/[0]/enable_secure_boot"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-65ed89a34d7e",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_69",
+    "title": "Ensure the GKE Metadata Server is Enabled",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "end_line": 31,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/failed_checks/36"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "node_config"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-86fd597c5070",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_9",
+    "title": "Ensure 'Automatic node repair' is enabled for Kubernetes Clusters",
+    "severity": "UNKNOWN",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "end_line": 31,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/failed_checks/37"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "management/[0]/auto_repair/[0]"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-c80dfa95c012",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_32",
+    "title": "Ensure 'Block Project-wide SSH keys' is enabled for VM instances",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/42"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "metadata/block-project-ssh-keys"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-fce8677f722f",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_34",
+    "title": "Ensure that no instance in the project overrides the project setting for enabling OSLogin(OSLogin needs to be enabled in project metadata for all instances)",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/45"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "metadata/[0]/enable-oslogin"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-f09552ade1ec",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_35",
+    "title": "Ensure 'Enable connecting to serial ports' is not enabled for VM Instance",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/40"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "metadata/[0]/serial-port-enable"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-9d4f4867d672",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_36",
+    "title": "Ensure that IP forwarding is not enabled on Instances",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/44"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "can_ip_forward"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-0aad7dd43f42",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_38",
+    "title": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK)",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/43"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "boot_disk",
+          "boot_disk/[0]/disk_encryption_key_raw",
+          "boot_disk/[0]/kms_key_self_link"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-8e60ce6a2251",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_39",
+    "title": "Ensure Compute instances are launched with Shielded VM enabled",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/41"
+    }
+  },
+  {
+    "finding_id": "checkov-73c5aacf67d9",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_40",
+    "title": "Ensure that Compute instances do not have public IP addresses",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/failed_checks/39"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "network_interface/[0]/access_config"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-cae1466ccf3e",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_37",
+    "title": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK)",
+    "severity": "UNKNOWN",
+    "file_path": "instances.tf",
+    "start_line": 36,
+    "end_line": 48,
+    "resource": "google_compute_disk.unencrypted_disk",
+    "source_ref": {
+      "pointer": "/results/failed_checks/46"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "disk_encryption_key"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-646090a57291",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_26",
+    "title": "Ensure that VPC Flow Logs is enabled for every subnet in a VPC Network",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 7,
+    "end_line": 17,
+    "resource": "google_compute_subnetwork.public-subnetwork",
+    "source_ref": {
+      "pointer": "/results/failed_checks/47"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "log_config"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-dd98dbca5cc0",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_74",
+    "title": "Ensure that private_ip_google_access is enabled for Subnet",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 7,
+    "end_line": 17,
+    "resource": "google_compute_subnetwork.public-subnetwork",
+    "source_ref": {
+      "pointer": "/results/failed_checks/48"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "private_ip_google_access"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-92b0cc2f9a01",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_106",
+    "title": "Ensure Google compute firewall ingress does not allow unrestricted http port 80 access",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 19,
+    "end_line": 27,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/failed_checks/52"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "allow/[0]/ports",
+          "source_ranges"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-fdcd0ef58cae",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_2",
+    "title": "Ensure Google compute firewall ingress does not allow unrestricted ssh access",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 19,
+    "end_line": 27,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/failed_checks/50"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "allow/[0]/ports",
+          "source_ranges"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-e5269cb0197e",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_3",
+    "title": "Ensure Google compute firewall ingress does not allow unrestricted rdp access",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 19,
+    "end_line": 27,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/failed_checks/51"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "allow/[0]/ports",
+          "source_ranges"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-bcb0cc927f5b",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_75",
+    "title": "Ensure Google compute firewall ingress does not allow unrestricted FTP access",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 19,
+    "end_line": 27,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/failed_checks/54"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "allow/[0]/ports",
+          "source_ranges"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-01a55a6f180e",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_77",
+    "title": "Ensure Google compute firewall ingress does not allow on ftp port",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 19,
+    "end_line": 27,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/failed_checks/49"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "allow/[0]/ports",
+          "source_ranges"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "checkov-c6e3ab684857",
+    "tool": "checkov",
+    "rule_id": "CKV_GCP_88",
+    "title": "Ensure Google compute firewall ingress does not allow unrestricted mysql access",
+    "severity": "UNKNOWN",
+    "file_path": "networks.tf",
+    "start_line": 19,
+    "end_line": 27,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/failed_checks/53"
+    },
+    "evidence": {
+      "check_result": {
+        "evaluated_keys": [
+          "allow/[0]/ports",
+          "source_ranges"
+        ]
+      }
+    }
+  },
+  {
+    "finding_id": "kics-3c2b318aefcd",
+    "tool": "kics",
+    "rule_id": "02474449-71aa-40a1-87ae-e14497747b00",
+    "title": "SQL DB Instance With SSL Disabled",
+    "description": "Cloud SQL Database Instance should have SSL enabled",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Encryption",
+    "file_path": "big_data.tf",
+    "start_line": 8,
+    "resource": "google_sql_database_instance.master_instance",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "b5c6ca1b516d604afd61b7162fd24e0a10f4630d1509f1f2a0e25a862aca9e1d",
+    "source_ref": {
+      "pointer": "/queries/6/files/0"
+    },
+    "evidence": {
+      "search_key": "google_sql_database_instance[master_instance].settings.ip_configuration"
+    }
+  },
+  {
+    "finding_id": "kics-f89b3e590e48",
+    "tool": "kics",
+    "rule_id": "b187edca-b81e-4fdc-aff4-aab57db45edb",
+    "title": "SQL DB Instance Publicly Accessible",
+    "description": "Cloud SQL instances should not be publicly accessible.",
+    "severity_original": "CRITICAL",
+    "severity": "CRITICAL",
+    "category": "Insecure Configurations",
+    "file_path": "big_data.tf",
+    "start_line": 12,
+    "resource": "google_sql_database_instance.master_instance",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "f50a066306df0d32baa15c282769f180b64bb1ce95364d726cace6a904863e46",
+    "source_ref": {
+      "pointer": "/queries/1/files/0"
+    },
+    "evidence": {
+      "search_key": "google_sql_database_instance[master_instance].settings.ip_configuration.authorized_networks.value=0.0.0.0/0"
+    }
+  },
+  {
+    "finding_id": "kics-af20cc9ca3eb",
+    "tool": "kics",
+    "rule_id": "cf3c7631-cd1e-42f3-8801-a561214a6e79",
+    "title": "SQL DB Instance Backup Disabled",
+    "description": "Checks if backup configuration is enabled for all Cloud SQL Database instances",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Backup",
+    "file_path": "big_data.tf",
+    "start_line": 16,
+    "resource": "google_sql_database_instance.master_instance",
+    "cwe": [
+      "CWE-799"
+    ],
+    "tool_fingerprint": "797a914ac37a18a6469727b82bab95ca3b8e53d1ea30a3f2f9bb6386823c8e5a",
+    "source_ref": {
+      "pointer": "/queries/21/files/0"
+    },
+    "evidence": {
+      "search_key": "google_sql_database_instance[master_instance].settings.backup_configuration.enabled"
+    }
+  },
+  {
+    "finding_id": "kics-639578f60054",
+    "tool": "kics",
+    "rule_id": "e576ce44-dd03-4022-a8c0-3906acca2ab4",
+    "title": "BigQuery Dataset Is Public",
+    "description": "BigQuery dataset is anonymously or publicly accessible",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Access Control",
+    "file_path": "big_data.tf",
+    "start_line": 24,
+    "resource": "google_bigquery_dataset.dataset",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "1be9be8cf18b45f15b0563b225bb8efefc0cff360d25ad22662cdc194d2150f2",
+    "source_ref": {
+      "pointer": "/queries/2/files/0"
+    },
+    "evidence": {
+      "search_key": "google_bigquery_dataset[dataset].access.special_group"
+    }
+  },
+  {
+    "finding_id": "kics-f8cd3710db4e",
+    "tool": "kics",
+    "rule_id": "bb0db090-5509-4853-a827-75ced0b3caa0",
+    "title": "Google Storage Bucket Level Access Disabled",
+    "description": "Google Storage Bucket Level Access should be enabled",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Insecure Configurations",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "resource": "google_storage_bucket.terragoat_website",
+    "cwe": [
+      "CWE-285"
+    ],
+    "tool_fingerprint": "275b6422523510105847269b69351a56b57a7a97a377757773e47b373f3cdfee",
+    "source_ref": {
+      "pointer": "/queries/4/files/0"
+    },
+    "evidence": {
+      "search_key": "google_storage_bucket[terragoat_website]"
+    }
+  },
+  {
+    "finding_id": "kics-5d23845f2302",
+    "tool": "kics",
+    "rule_id": "d6cabc3a-d57e-48c2-b341-bf3dd4f4a120",
+    "title": "Cloud Storage Bucket Logging Not Enabled",
+    "description": "Cloud storage bucket should have logging enabled",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Observability",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "resource": "google_storage_bucket.terragoat_website",
+    "cwe": [
+      "CWE-778"
+    ],
+    "tool_fingerprint": "677c71ac344bd924f5d07001e1afc64f1579afa9e886967282feea207c0bff4d",
+    "source_ref": {
+      "pointer": "/queries/7/files/0"
+    },
+    "evidence": {
+      "search_key": "google_storage_bucket[terragoat_website]"
+    }
+  },
+  {
+    "finding_id": "kics-84fc73a8cfe3",
+    "tool": "kics",
+    "rule_id": "e7e961ac-d17e-4413-84bc-8a1fbe242944",
+    "title": "Cloud Storage Bucket Versioning Disabled",
+    "description": "Cloud Storage Bucket should have versioning enabled",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Observability",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "resource": "google_storage_bucket.terragoat_website",
+    "cwe": [
+      "CWE-710"
+    ],
+    "tool_fingerprint": "8b404ebe52fb65cde9dfd82ce21e00c48a35281d41e8c3aad74bd47ccd62f255",
+    "source_ref": {
+      "pointer": "/queries/8/files/0"
+    },
+    "evidence": {
+      "search_key": "google_storage_bucket[terragoat_website]"
+    }
+  },
+  {
+    "finding_id": "kics-c4ba9e0f2fa6",
+    "tool": "kics",
+    "rule_id": "a6cd52a1-3056-4910-96a5-894de9f3f3b3",
+    "title": "Cloud Storage Anonymous or Publicly Accessible",
+    "description": "Cloud Storage Buckets must not be anonymously or publicly accessible, which means the attribute 'members' must not possess 'allUsers' or 'allAuthenticatedUsers'",
+    "severity_original": "CRITICAL",
+    "severity": "CRITICAL",
+    "category": "Access Control",
+    "file_path": "gcs.tf",
+    "start_line": 19,
+    "resource": "google_storage_bucket_iam_binding.allow_public_read",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "e43785bec3c29b92fdd1bb1f2e6e30d0faf215c52eb0675e09f470a798f2f15e",
+    "source_ref": {
+      "pointer": "/queries/0/files/0"
+    },
+    "evidence": {
+      "search_key": "google_storage_bucket_iam_binding[allow_public_read].members"
+    }
+  },
+  {
+    "finding_id": "kics-a0021dec7f1f",
+    "tool": "kics",
+    "rule_id": "11e7550e-c4b6-472e-adff-c698f157cdd7",
+    "title": "Network Policy Disabled",
+    "description": "Kubernetes Engine Clusters must have Network Policy enabled, meaning that the attribute 'network_policy.enabled' must be true and the attribute 'addons_config.network_policy_config.disabled' must be false",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-1188"
+    ],
+    "tool_fingerprint": "75bf456fc775d84abe2bc3ed2937de7296891d0eb9bd0127415b935f04db063b",
+    "source_ref": {
+      "pointer": "/queries/15/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster]"
+    }
+  },
+  {
+    "finding_id": "kics-c29b1048330a",
+    "tool": "kics",
+    "rule_id": "65c1bc7a-4835-4ac4-a2b6-13d310b0648d",
+    "title": "Cluster Labels Disabled",
+    "description": "Kubernetes Clusters must be configured with labels, which means the attribute 'resource_labels' must be defined",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-710"
+    ],
+    "tool_fingerprint": "da75a5f90710fe647105f0dd82008196dd02841b16cdfd0e632fdf63904af14a",
+    "source_ref": {
+      "pointer": "/queries/28/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster]"
+    }
+  },
+  {
+    "finding_id": "kics-bc6a06bdb5f3",
+    "tool": "kics",
+    "rule_id": "6ccb85d7-0420-4907-9380-50313f80946b",
+    "title": "Private Cluster Disabled",
+    "description": "Kubernetes Clusters must be created with Private Clusters enabled, meaning the 'private_cluster_config' must be defined and the attributes 'enable_private_nodes' and 'enable_private_endpoint' must be true",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "675a09132fe64dcc5697e68205bbf8aa86e3d6629a3fc3645aaea7220d074c78",
+    "source_ref": {
+      "pointer": "/queries/19/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster]"
+    }
+  },
+  {
+    "finding_id": "kics-da9e600a4a0e",
+    "tool": "kics",
+    "rule_id": "9192e0f9-eca5-4056-9282-ae2a736a4088",
+    "title": "Pod Security Policy Disabled",
+    "description": "Kubernetes Clusters must have Pod Security Policy controller enabled, which means there must be a 'pod_security_policy_config' with the 'enabled' attribute equal to true",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-284"
+    ],
+    "tool_fingerprint": "27825013bd8dd0e6d16c367fa1e97ac4f8337fa002633dd3bb2d8856989910c1",
+    "source_ref": {
+      "pointer": "/queries/18/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster]"
+    }
+  },
+  {
+    "finding_id": "kics-a29a4f9ab697",
+    "tool": "kics",
+    "rule_id": "c606ba1d-d736-43eb-ac24-e16108f3a9e0",
+    "title": "IP Aliasing Disabled",
+    "description": "Kubernetes Clusters must be created with Alias IP ranges enabled, which means the attribut 'ip_allocation_policy' must be defined and, if defined, the attribute 'networking_mode' must be VPC_NATIVE",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-799"
+    ],
+    "tool_fingerprint": "acaf785cfe660fdcd159d211fadb1cecb70ed373b6d53ee1d8282a1b66e8b141",
+    "source_ref": {
+      "pointer": "/queries/13/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster]"
+    }
+  },
+  {
+    "finding_id": "kics-527bbcebdfd9",
+    "tool": "kics",
+    "rule_id": "4c7ebcb2-eae2-461e-bc83-456ee2d4f694",
+    "title": "Stackdriver Logging Disabled",
+    "description": "Kubernetes Engine Clusters must have Stackdriver Logging enabled, which means the attribute 'logging_service' must be defined and different from 'none'",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Observability",
+    "file_path": "gke.tf",
+    "start_line": 8,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-778"
+    ],
+    "tool_fingerprint": "ea244cdfbf1e4a3713ed05849a1455a8b654c82b2331be242ceb7bf3be8b9008",
+    "source_ref": {
+      "pointer": "/queries/24/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster].logging_service"
+    }
+  },
+  {
+    "finding_id": "kics-5bd0391736f2",
+    "tool": "kics",
+    "rule_id": "5baa92d2-d8ee-4c75-88a4-52d9d8bb8067",
+    "title": "GKE Legacy Authorization Enabled",
+    "description": "Kubernetes Engine Clusters must have Legacy Authorization set to disabled, which means the attribute 'enable_legacy_abac' must not be true",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 12,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-284"
+    ],
+    "tool_fingerprint": "f8790c1658f3e942d5a7767adc871c14447c2923209ff10b2bf32f127c0a616c",
+    "source_ref": {
+      "pointer": "/queries/3/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster].enable_legacy_abac"
+    }
+  },
+  {
+    "finding_id": "kics-27830a54c1e9",
+    "tool": "kics",
+    "rule_id": "30e8dfd2-3591-4d19-8d11-79e93106c93d",
+    "title": "Stackdriver Monitoring Disabled",
+    "description": "Kubernetes Engine Clusters must have Stackdriver Monitoring enabled, which means the attribute 'monitoring_service' must be defined and different than 'none'",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Observability",
+    "file_path": "gke.tf",
+    "start_line": 13,
+    "resource": "google_container_cluster.workload_cluster",
+    "cwe": [
+      "CWE-778"
+    ],
+    "tool_fingerprint": "f1afe8bfdc1485b7271d592348890b05e881bd3633de0deb9fb9fd6bc2ee5ba5",
+    "source_ref": {
+      "pointer": "/queries/25/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_cluster[workload_cluster].monitoring_service"
+    }
+  },
+  {
+    "finding_id": "kics-3ef958225976",
+    "tool": "kics",
+    "rule_id": "acfdbec6-4a17-471f-b412-169d77553332",
+    "title": "Google Container Node Pool Auto Repair Disabled",
+    "description": "Google Container Node Pool Auto Repair should be enabled. This service periodically checks for failing nodes and repairs them to ensure a smooth running state.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "cwe": [
+      "CWE-693"
+    ],
+    "tool_fingerprint": "ac8703734ebc82ee76f73860a140b2f559eea35ba914607b27602299aa05f69b",
+    "source_ref": {
+      "pointer": "/queries/12/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_node_pool[custom_node_pool].management"
+    }
+  },
+  {
+    "finding_id": "kics-a137008e1e2d",
+    "tool": "kics",
+    "rule_id": "b139213e-7d24-49c2-8025-c18faa21ecaa",
+    "title": "Node Auto Upgrade Disabled",
+    "description": "Kubernetes nodes must have auto upgrades set to true, which means Node 'auto_upgrade' should be enabled for Kubernetes Clusters",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Resource Management",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "cwe": [
+      "CWE-1188"
+    ],
+    "tool_fingerprint": "7023cb9b7c5083246f2a275ad3d22dad0bcac85e67ada91f4fe4103fad029b47",
+    "source_ref": {
+      "pointer": "/queries/16/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_node_pool[custom_node_pool]"
+    }
+  },
+  {
+    "finding_id": "kics-0fe8c3996ddb",
+    "tool": "kics",
+    "rule_id": "8a893e46-e267-485a-8690-51f39951de58",
+    "title": "COS Node Image Not Used",
+    "description": "The node image should be Container-Optimized OS(COS)",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "category": "Insecure Configurations",
+    "file_path": "gke.tf",
+    "start_line": 29,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "cwe": [
+      "CWE-799"
+    ],
+    "tool_fingerprint": "92e7d7dece14ed3df772c1779a3ca4d8f5df4850ab9535a68c569cc7674fbc56",
+    "source_ref": {
+      "pointer": "/queries/27/files/0"
+    },
+    "evidence": {
+      "search_key": "google_container_node_pool[custom_node_pool].node_config.image_type"
+    }
+  },
+  {
+    "finding_id": "kics-053e7b4f5351",
+    "tool": "kics",
+    "rule_id": "3cb4af0b-056d-4fb1-8b95-fdc4593625ff",
+    "title": "Using Default Service Account",
+    "description": "Instances should not be configured to use the Default Service Account, that has full access to all Cloud APIs, which means the attribute 'service_account' and its sub attribute 'email' must be defined. Additionally, 'email' must not be empty and must also not be a default Google Compute Engine service account.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Defaults",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "resource": "google_compute_instance.server",
+    "cwe": [
+      "CWE-250"
+    ],
+    "tool_fingerprint": "41bdc54f33ce669bc869e2d80897e7dc7eec038ca7db81742c4be827d059175c",
+    "source_ref": {
+      "pointer": "/queries/26/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_instance[server]"
+    }
+  },
+  {
+    "finding_id": "kics-907c63367c3a",
+    "tool": "kics",
+    "rule_id": "f34c0c25-47b4-41eb-9c79-249b4dd47b89",
+    "title": "IP Forwarding Enabled",
+    "description": "Instances must not have IP forwarding enabled, which means the attribute 'can_ip_forward' must not be true",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Networking and Firewall",
+    "file_path": "instances.tf",
+    "start_line": 17,
+    "resource": "google_compute_instance.server",
+    "cwe": [
+      "CWE-1188"
+    ],
+    "tool_fingerprint": "592dd8d814ebf94d85e4b068d6119dff80048d7d5629d8a217118a65e71d64f0",
+    "source_ref": {
+      "pointer": "/queries/14/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_instance[server].can_ip_forward"
+    }
+  },
+  {
+    "finding_id": "kics-b63c1140a15c",
+    "tool": "kics",
+    "rule_id": "3e4d5ce6-3280-4027-8010-c26eeea1ec01",
+    "title": "Project-wide SSH Keys Are Enabled In VM Instances",
+    "description": "VM Instance should block project-wide SSH keys",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Secret Management",
+    "file_path": "instances.tf",
+    "start_line": 20,
+    "resource": "google_compute_instance.server",
+    "cwe": [
+      "CWE-284"
+    ],
+    "tool_fingerprint": "19be0c11e3e81f482680dbff9b64ec0332bed6b18a7de3a406c90e860ebec71f",
+    "source_ref": {
+      "pointer": "/queries/20/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_instance[server].metadata.block-project-ssh-keys"
+    }
+  },
+  {
+    "finding_id": "kics-9595181ec744",
+    "tool": "kics",
+    "rule_id": "d0b4d550-c001-46c3-bbdb-d5d75d33f05f",
+    "title": "OSLogin Is Disabled For VM Instance",
+    "description": "Check if any VM instance disables OSLogin",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Insecure Configurations",
+    "file_path": "instances.tf",
+    "start_line": 21,
+    "resource": "google_compute_instance.server",
+    "cwe": [
+      "CWE-284"
+    ],
+    "tool_fingerprint": "b97f57481c1cc4b99822e614676aa0fa6b9c0da706feaa1b74f6b67e65be1e2c",
+    "source_ref": {
+      "pointer": "/queries/17/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_instance[server].metadata.enable-oslogin"
+    }
+  },
+  {
+    "finding_id": "kics-43c73abaf108",
+    "tool": "kics",
+    "rule_id": "97fa667a-d05b-4f16-9071-58b939f34751",
+    "title": "Serial Ports Are Enabled For VM Instances",
+    "description": "Google Compute Engine VM instances should not enable serial ports. When enabled, anyone can access your VM, if they know the username, project ID, SSH key, instance name and zone",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Networking and Firewall",
+    "file_path": "instances.tf",
+    "start_line": 22,
+    "resource": "google_compute_instance.server",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "5f0ccd21c65bc7c947a8846df5b8f59968506cad667012dfef656cdea8b2a6aa",
+    "source_ref": {
+      "pointer": "/queries/23/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_instance[server].metadata.serial-port-enable"
+    }
+  },
+  {
+    "finding_id": "kics-8e8e802edf87",
+    "tool": "kics",
+    "rule_id": "b1d51728-7270-4991-ac2f-fc26e2695b38",
+    "title": "Disk Encryption Disabled",
+    "description": "VM disks for critical VMs must be encrypted with Customer Supplied Encryption Keys (CSEK) or with Customer-managed encryption keys (CMEK), which means the attribute 'disk_encryption_key' must be defined and its sub attributes 'raw_key' or 'kms_key_self_link' must also be defined",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Encryption",
+    "file_path": "instances.tf",
+    "start_line": 36,
+    "resource": "google_compute_disk.unencrypted_disk",
+    "cwe": [
+      "CWE-311"
+    ],
+    "tool_fingerprint": "6a23c33e0438e5e4d8ca91ed0d00829ad0a563494317b0028c5af8de2649c644",
+    "source_ref": {
+      "pointer": "/queries/9/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_disk[unencrypted_disk]"
+    }
+  },
+  {
+    "finding_id": "kics-ba653d783801",
+    "tool": "kics",
+    "rule_id": "22ef1d26-80f8-4a6c-8c15-f35aab3cac78",
+    "title": "Google Compute Network Using Firewall Rule that Allows All Ports",
+    "description": "Google Compute Network should not use a firewall rule that allows all ports",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Networking and Firewall",
+    "file_path": "networks.tf",
+    "start_line": 1,
+    "resource": "google_compute_network.vpc",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "7a5354c2a7171a1466e61897bff22d7340b25a4e6271d46ab373e334ec9a1d8f",
+    "source_ref": {
+      "pointer": "/queries/10/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_network[vpc]"
+    }
+  },
+  {
+    "finding_id": "kics-cfd914e7ed6c",
+    "tool": "kics",
+    "rule_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+    "title": "Name Is Not Snake Case",
+    "description": "All names should follow snake case pattern.",
+    "severity_original": "INFO",
+    "severity": "INFO",
+    "category": "Best Practices",
+    "file_path": "networks.tf",
+    "start_line": 7,
+    "resource": "google_compute_subnetwork.public-subnetwork",
+    "cwe": [
+      "CWE-710"
+    ],
+    "tool_fingerprint": "6050a3bab197ce20dcccd30049e247a5bd30ee4724f16200d5acbd43794a25b2",
+    "source_ref": {
+      "pointer": "/queries/30/files/0"
+    },
+    "evidence": {
+      "search_key": "resource.google_compute_subnetwork.public-subnetwork"
+    }
+  },
+  {
+    "finding_id": "kics-bfe2fcbb6748",
+    "tool": "kics",
+    "rule_id": "40430747-442d-450a-a34f-dc57149f4609",
+    "title": "Google Compute Subnetwork Logging Disabled",
+    "description": "This query checks if logs are enabled for a Google Compute Subnetwork resource.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Observability",
+    "file_path": "networks.tf",
+    "start_line": 7,
+    "resource": "google_compute_subnetwork.public-subnetwork",
+    "cwe": [
+      "CWE-788"
+    ],
+    "tool_fingerprint": "519fd34b0156e1061eff14af47c9ee3f7dbddc2083f3fa30e7ed9c147d9a1662",
+    "source_ref": {
+      "pointer": "/queries/11/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_subnetwork[public-subnetwork]"
+    }
+  },
+  {
+    "finding_id": "kics-226242fdb3a1",
+    "tool": "kics",
+    "rule_id": "ee7b93c1-b3f8-4a3b-9588-146d481814f5",
+    "title": "Google Compute Subnetwork with Private Google Access Disabled",
+    "description": "Google Compute Subnetwork should have Private Google Access enabled, which means 'private_ip_google_access' should be set to true",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "category": "Networking and Firewall",
+    "file_path": "networks.tf",
+    "start_line": 7,
+    "resource": "google_compute_subnetwork.public-subnetwork",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "685b5c16421bffc3e92d4978c369577af28eb91ede9c1c591b8716292810a18b",
+    "source_ref": {
+      "pointer": "/queries/29/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_subnetwork[public-subnetwork]"
+    }
+  },
+  {
+    "finding_id": "kics-3eadad3e125d",
+    "tool": "kics",
+    "rule_id": "678fd659-96f2-454a-a2a0-c2571f83a4a3",
+    "title": "RDP Access Is Not Restricted",
+    "description": "Check if the Google compute firewall allows unrestricted RDP access. Allowed ports should not contain RDP port 3389",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Networking and Firewall",
+    "file_path": "networks.tf",
+    "start_line": 25,
+    "resource": "google_compute_firewall.allow_all",
+    "cwe": [
+      "CWE-284"
+    ],
+    "tool_fingerprint": "1a3957a40acffd57d487610be5b738456c4327effeff9cdaccfed798bf87e88b",
+    "source_ref": {
+      "pointer": "/queries/5/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_firewall[allow_all].allow.ports"
+    }
+  },
+  {
+    "finding_id": "kics-c34f446210bc",
+    "tool": "kics",
+    "rule_id": "c4dcdcdf-10dd-4bf4-b4a0-8f6239e6aaa0",
+    "title": "SSH Access Is Not Restricted",
+    "description": "Google Firewall should not allow SSH access (port 22) from the Internet (public CIDR block) to ensure the principle of least privileges",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Networking and Firewall",
+    "file_path": "networks.tf",
+    "start_line": 25,
+    "resource": "google_compute_firewall.allow_all",
+    "cwe": [
+      "CWE-732"
+    ],
+    "tool_fingerprint": "586b34f0de3a6b39d78ea185ae18ad49ec7c23f2c8cb4966982ec27b117eb5e2",
+    "source_ref": {
+      "pointer": "/queries/22/files/0"
+    },
+    "evidence": {
+      "search_key": "google_compute_firewall[allow_all].allow.ports=0-65535"
+    }
+  },
+  {
+    "finding_id": "kics-0300b4319892",
+    "tool": "kics",
+    "rule_id": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+    "title": "Variable Without Description",
+    "description": "All variables should contain a valid description.",
+    "severity_original": "INFO",
+    "severity": "INFO",
+    "category": "Best Practices",
+    "file_path": "variables.tf",
+    "start_line": 11,
+    "cwe": [
+      "CWE-710"
+    ],
+    "tool_fingerprint": "fad96d8800b0f34c7d0d016639658a1018ad072b195cbb244ba5633898b0c683",
+    "source_ref": {
+      "pointer": "/queries/31/files/1"
+    },
+    "evidence": {
+      "search_key": "variable.{{region}}"
+    }
+  },
+  {
+    "finding_id": "kics-bf25a17d4cd6",
+    "tool": "kics",
+    "rule_id": "fc5109bf-01fd-49fb-8bde-4492b543c34a",
+    "title": "Variable Without Type",
+    "description": "All variables should contain a valid type.",
+    "severity_original": "INFO",
+    "severity": "INFO",
+    "category": "Best Practices",
+    "file_path": "variables.tf",
+    "start_line": 16,
+    "cwe": [
+      "CWE-710"
+    ],
+    "tool_fingerprint": "e31c1a791f384078235635fc0d7e216f38dcf85fb51cbb2bb18c4eb5a30c4675",
+    "source_ref": {
+      "pointer": "/queries/32/files/0"
+    },
+    "evidence": {
+      "search_key": "variable.{{environment}}"
+    }
+  },
+  {
+    "finding_id": "kics-ecc28646f178",
+    "tool": "kics",
+    "rule_id": "2a153952-2544-4687-bcc9-cc8fea814a9b",
+    "title": "Variable Without Description",
+    "description": "All variables should contain a valid description.",
+    "severity_original": "INFO",
+    "severity": "INFO",
+    "category": "Best Practices",
+    "file_path": "variables.tf",
+    "start_line": 21,
+    "cwe": [
+      "CWE-710"
+    ],
+    "tool_fingerprint": "762f745f1bf00198db2acf2f167db44f119957a0dadb0bed911b6a688db9f50f",
+    "source_ref": {
+      "pointer": "/queries/31/files/0"
+    },
+    "evidence": {
+      "search_key": "variable.{{location}}"
+    }
+  },
+  {
+    "finding_id": "terrascan-db123511a883",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0001",
+    "title": "backupConfigEnabled",
+    "description": "Ensure all Cloud SQL database instance have backup configuration enabled.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Resilience",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/violations/0"
+    }
+  },
+  {
+    "finding_id": "terrascan-757169d4bbe7",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0003",
+    "title": "checkRequireSSLEnabled",
+    "description": "Ensure that Cloud SQL database instance requires all incoming connections to use SSL",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Infrastructure Security",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/violations/10"
+    }
+  },
+  {
+    "finding_id": "terrascan-3d1f1a5659e8",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0230",
+    "title": "bqDatasetPubliclyAccessible",
+    "description": "BigQuery datasets may be anonymously or publicly accessible.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Identity and Access Management",
+    "file_path": "big_data.tf",
+    "start_line": 21,
+    "resource": "google_bigquery_dataset.dataset",
+    "source_ref": {
+      "pointer": "/results/violations/6"
+    }
+  },
+  {
+    "finding_id": "terrascan-4801cc416ee5",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0234",
+    "title": "uniformBucketEnabled",
+    "description": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Identity and Access Management",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/violations/3"
+    }
+  },
+  {
+    "finding_id": "terrascan-5c4756ef0f16",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0237",
+    "title": "checkPubliclyAccessible",
+    "description": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Identity and Access Management",
+    "file_path": "gcs.tf",
+    "start_line": 17,
+    "resource": "google_storage_bucket_iam_binding.allow_public_read",
+    "source_ref": {
+      "pointer": "/results/violations/2"
+    }
+  },
+  {
+    "finding_id": "terrascan-248ed3a50c77",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0028",
+    "title": "legacyAuthEnabled",
+    "description": "Ensure Legacy Authorization is set to disabled on Kubernetes Engine Clusters.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Identity and Access Management",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/violations/1"
+    }
+  },
+  {
+    "finding_id": "terrascan-4572d0217c74",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0029",
+    "title": "stackDriverMonitoringEnabled",
+    "description": "Ensure Stackdriver Monitoring is enabled on Kubernetes Engine Clusters.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Logging and Monitoring",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/violations/4"
+    }
+  },
+  {
+    "finding_id": "terrascan-85c18ce2bf68",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0030",
+    "title": "stackDriverLoggingEnabled",
+    "description": "Ensure Stackdriver Logging is enabled on Kubernetes Engine Clusters.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Logging and Monitoring",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/violations/5"
+    }
+  },
+  {
+    "finding_id": "terrascan-3974a3ce18fd",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0016",
+    "title": "cosNodeImageUsed",
+    "description": "Ensure Container-Optimized OS (cos) is used for Kubernetes Engine Clusters Node image.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "category": "Compliance Validation",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/violations/7"
+    }
+  },
+  {
+    "finding_id": "terrascan-4bd5a61a6a0d",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0232",
+    "title": "checkIpForward",
+    "description": "Ensure IP forwarding is not enabled on Instances.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Infrastructure Security",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/violations/8"
+    }
+  },
+  {
+    "finding_id": "terrascan-34c1003092f3",
+    "tool": "terrascan",
+    "rule_id": "AC_GCP_0229",
+    "title": "vmEncryptedwithCsek",
+    "description": "Ensure VM disks for critical VMs are encrypted with Customer Supplied Encryption Keys (CSEK) .",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "category": "Data Protection",
+    "file_path": "instances.tf",
+    "start_line": 36,
+    "resource": "google_compute_disk.unencrypted_disk",
+    "source_ref": {
+      "pointer": "/results/violations/9"
+    }
+  },
+  {
+    "finding_id": "tfsec-32e290b46c8f",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0014",
+    "rule_aliases": [
+      "google-sql-enable-pg-temp-file-logging"
+    ],
+    "title": "Temporary file logging should be enabled for all temporary files.",
+    "description": "Database instance has temporary file logging disabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/30"
+    }
+  },
+  {
+    "finding_id": "tfsec-d07cdc072cb2",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0016",
+    "rule_aliases": [
+      "google-sql-pg-log-connections"
+    ],
+    "title": "Ensure that logging of connections is enabled.",
+    "description": "Database instance is not configured to log connections.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/35"
+    }
+  },
+  {
+    "finding_id": "tfsec-3d62c5ed3499",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0020",
+    "rule_aliases": [
+      "google-sql-pg-log-lock-waits"
+    ],
+    "title": "Ensure that logging of lock waits is enabled.",
+    "description": "Database instance is not configured to log lock waits.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/37"
+    }
+  },
+  {
+    "finding_id": "tfsec-6941a8ff40ca",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0022",
+    "rule_aliases": [
+      "google-sql-pg-log-disconnections"
+    ],
+    "title": "Ensure that logging of disconnections is enabled.",
+    "description": "Database instance is not configured to log disconnections.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/36"
+    }
+  },
+  {
+    "finding_id": "tfsec-32a7ba8c80de",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0025",
+    "rule_aliases": [
+      "google-sql-pg-log-checkpoints"
+    ],
+    "title": "Ensure that logging of checkpoints is enabled.",
+    "description": "Database instance is not configured to log checkpoints.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "big_data.tf",
+    "start_line": 1,
+    "end_line": 19,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/34"
+    }
+  },
+  {
+    "finding_id": "tfsec-18a4ddc02ceb",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0015",
+    "rule_aliases": [
+      "google-sql-encrypt-in-transit-data"
+    ],
+    "title": "SSL connections to a SQL database instance should be enforced.",
+    "description": "Database instance does not require TLS for all connections.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "big_data.tf",
+    "start_line": 8,
+    "end_line": 14,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/31"
+    }
+  },
+  {
+    "finding_id": "tfsec-f31efd081646",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0017",
+    "rule_aliases": [
+      "google-sql-no-public-access"
+    ],
+    "title": "Ensure that Cloud SQL Database Instances are not publicly exposed",
+    "description": "Database instance is granted a public internet address.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "big_data.tf",
+    "start_line": 9,
+    "end_line": 9,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/32"
+    }
+  },
+  {
+    "finding_id": "tfsec-ee9d0dad2204",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0017",
+    "rule_aliases": [
+      "google-sql-no-public-access"
+    ],
+    "title": "Ensure that Cloud SQL Database Instances are not publicly exposed",
+    "description": "Database instance allows access from the public internet.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "big_data.tf",
+    "start_line": 12,
+    "end_line": 12,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/33"
+    }
+  },
+  {
+    "finding_id": "tfsec-46f3c631735e",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0024",
+    "rule_aliases": [
+      "google-sql-enable-backup"
+    ],
+    "title": "Enable automated backups to recover from data-loss",
+    "description": "Database instance does not have backups enabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "big_data.tf",
+    "start_line": 16,
+    "end_line": 16,
+    "resource": "google_sql_database_instance.master_instance",
+    "source_ref": {
+      "pointer": "/results/29"
+    }
+  },
+  {
+    "finding_id": "tfsec-c49fa2b21b85",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0046",
+    "rule_aliases": [
+      "google-bigquery-no-public-access"
+    ],
+    "title": "BigQuery datasets should only be accessible within the organisation",
+    "description": "Dataset grants access to all authenticated GCP users.",
+    "severity_original": "CRITICAL",
+    "severity": "CRITICAL",
+    "file_path": "big_data.tf",
+    "start_line": 24,
+    "end_line": 24,
+    "resource": "google_bigquery_dataset.dataset",
+    "source_ref": {
+      "pointer": "/results/0"
+    }
+  },
+  {
+    "finding_id": "tfsec-41ef327b5be5",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0002",
+    "rule_aliases": [
+      "google-storage-enable-ubla"
+    ],
+    "title": "Ensure that Cloud Storage buckets have uniform bucket-level access enabled",
+    "description": "Bucket has uniform bucket level access disabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "end_line": 15,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/39"
+    }
+  },
+  {
+    "finding_id": "tfsec-da6b5dc8242e",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0066",
+    "rule_aliases": [
+      "google-storage-bucket-encryption-customer-key"
+    ],
+    "title": "Cloud Storage buckets should be encrypted with a customer-managed key.",
+    "description": "Storage bucket encryption does not use a customer-managed key.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gcs.tf",
+    "start_line": 1,
+    "end_line": 15,
+    "resource": "google_storage_bucket.terragoat_website",
+    "source_ref": {
+      "pointer": "/results/38"
+    }
+  },
+  {
+    "finding_id": "tfsec-d3d52d38e6b5",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0001",
+    "rule_aliases": [
+      "google-storage-no-public-access"
+    ],
+    "title": "Ensure that Cloud Storage bucket is not anonymously or publicly accessible.",
+    "description": "Bucket allows public access.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gcs.tf",
+    "start_line": 19,
+    "end_line": 19,
+    "resource": "google_storage_bucket_iam_binding.allow_public_read",
+    "source_ref": {
+      "pointer": "/results/40"
+    }
+  },
+  {
+    "finding_id": "tfsec-7d409dc909ce",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0047",
+    "rule_aliases": [
+      "google-gke-enforce-pod-security-policy"
+    ],
+    "title": "Pod security policy enforcement not defined.",
+    "description": "Cluster pod security policy is not enforced.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/19"
+    }
+  },
+  {
+    "finding_id": "tfsec-643d7830c049",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0049",
+    "rule_aliases": [
+      "google-gke-enable-ip-aliasing"
+    ],
+    "title": "Clusters should have IP aliasing enabled",
+    "description": "Cluster has IP aliasing disabled.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/14"
+    }
+  },
+  {
+    "finding_id": "tfsec-c427fe7e3b25",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0051",
+    "rule_aliases": [
+      "google-gke-use-cluster-labels"
+    ],
+    "title": "Clusters should be configured with Labels",
+    "description": "Cluster does not use GCE resource labels.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/26"
+    }
+  },
+  {
+    "finding_id": "tfsec-5a976bb2eaf7",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0056",
+    "rule_aliases": [
+      "google-gke-enable-network-policy"
+    ],
+    "title": "Network Policy should be enabled on GKE clusters",
+    "description": "Cluster does not have a network policy enabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/15"
+    }
+  },
+  {
+    "finding_id": "tfsec-4c37699a28f3",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0059",
+    "rule_aliases": [
+      "google-gke-enable-private-cluster"
+    ],
+    "title": "Clusters should be set to private",
+    "description": "Cluster does not have private nodes.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "gke.tf",
+    "start_line": 6,
+    "end_line": 22,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/16"
+    }
+  },
+  {
+    "finding_id": "tfsec-83fca606366d",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0060",
+    "rule_aliases": [
+      "google-gke-enable-stackdriver-logging"
+    ],
+    "title": "Stackdriver Logging should be enabled",
+    "description": "Cluster does not use the logging.googleapis.com/kubernetes StackDriver logging service.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 8,
+    "end_line": 8,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/17"
+    }
+  },
+  {
+    "finding_id": "tfsec-29ede8434c4f",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0062",
+    "rule_aliases": [
+      "google-gke-use-rbac-permissions"
+    ],
+    "title": "Legacy ABAC permissions are enabled.",
+    "description": "Cluster has legacy ABAC enabled.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gke.tf",
+    "start_line": 12,
+    "end_line": 12,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/27"
+    }
+  },
+  {
+    "finding_id": "tfsec-a33a3fac236c",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0052",
+    "rule_aliases": [
+      "google-gke-enable-stackdriver-monitoring"
+    ],
+    "title": "Stackdriver Monitoring should be enabled",
+    "description": "Cluster does not use the monitoring.googleapis.com/kubernetes StackDriver monitoring service.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 13,
+    "end_line": 13,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/18"
+    }
+  },
+  {
+    "finding_id": "tfsec-0bed1e454dc3",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0053",
+    "rule_aliases": [
+      "google-gke-no-public-control-plane"
+    ],
+    "title": "GKE Control Plane should not be publicly accessible",
+    "description": "Cluster exposes control plane to the public internet.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gke.tf",
+    "start_line": 19,
+    "end_line": 19,
+    "resource": "google_container_cluster.workload_cluster",
+    "source_ref": {
+      "pointer": "/results/21"
+    }
+  },
+  {
+    "finding_id": "tfsec-212e962dfca3",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0058",
+    "rule_aliases": [
+      "google-gke-enable-auto-upgrade"
+    ],
+    "title": "Kubernetes should have 'Automatic upgrade' enabled",
+    "description": "Node pool does not have auto-upgraade enabled.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "end_line": 31,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/13"
+    }
+  },
+  {
+    "finding_id": "tfsec-481a68014fb6",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0063",
+    "rule_aliases": [
+      "google-gke-enable-auto-repair"
+    ],
+    "title": "Kubernetes should have 'Automatic repair' enabled",
+    "description": "Node pool does not have auto-repair enabled.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 24,
+    "end_line": 31,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/12"
+    }
+  },
+  {
+    "finding_id": "tfsec-855027f3000c",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0048",
+    "rule_aliases": [
+      "google-gke-metadata-endpoints-disabled"
+    ],
+    "title": "Legacy metadata endpoints enabled.",
+    "description": "Cluster has legacy metadata endpoints enabled.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gke.tf",
+    "start_line": 28,
+    "end_line": 30,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/20"
+    }
+  },
+  {
+    "finding_id": "tfsec-f3b376ae3dd6",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0050",
+    "rule_aliases": [
+      "google-gke-use-service-account"
+    ],
+    "title": "Checks for service account defined for GKE nodes",
+    "description": "Node pool does not override the default service account.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "gke.tf",
+    "start_line": 28,
+    "end_line": 30,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/28"
+    }
+  },
+  {
+    "finding_id": "tfsec-90a503b31190",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0057",
+    "rule_aliases": [
+      "google-gke-node-metadata-security"
+    ],
+    "title": "Node metadata value disables metadata concealment.",
+    "description": "Cluster exposes node metadata of pools by default.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gke.tf",
+    "start_line": 28,
+    "end_line": 30,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/22"
+    }
+  },
+  {
+    "finding_id": "tfsec-dfd00feae216",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0057",
+    "rule_aliases": [
+      "google-gke-node-metadata-security"
+    ],
+    "title": "Node metadata value disables metadata concealment.",
+    "description": "Node pool exposes node metadata.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "gke.tf",
+    "start_line": 28,
+    "end_line": 30,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/23"
+    }
+  },
+  {
+    "finding_id": "tfsec-25ca3bc98c91",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0054",
+    "rule_aliases": [
+      "google-gke-node-pool-uses-cos"
+    ],
+    "title": "Ensure Container-Optimized OS (cos) is used for Kubernetes Engine Clusters Node image",
+    "description": "Cluster is not configuring node pools to use the COS containerd image type by default.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 29,
+    "end_line": 29,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/25"
+    }
+  },
+  {
+    "finding_id": "tfsec-7bdb87a9bfc2",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0054",
+    "rule_aliases": [
+      "google-gke-node-pool-uses-cos"
+    ],
+    "title": "Ensure Container-Optimized OS (cos) is used for Kubernetes Engine Clusters Node image",
+    "description": "Node pool is not using the COS containerd image type.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "gke.tf",
+    "start_line": 29,
+    "end_line": 29,
+    "resource": "google_container_node_pool.custom_node_pool",
+    "source_ref": {
+      "pointer": "/results/24"
+    }
+  },
+  {
+    "finding_id": "tfsec-0478d00da59c",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0041",
+    "rule_aliases": [
+      "google-compute-enable-shielded-vm-vtpm"
+    ],
+    "title": "Instances should have Shielded VM VTPM enabled",
+    "description": "Instance does not have VTPM for shielded VMs enabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/3"
+    }
+  },
+  {
+    "finding_id": "tfsec-4f2de6686e6f",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0045",
+    "rule_aliases": [
+      "google-compute-enable-shielded-vm-im"
+    ],
+    "title": "Instances should have Shielded VM integrity monitoring enabled",
+    "description": "Instance does not have shielded VM integrity monitoring enabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "instances.tf",
+    "start_line": 3,
+    "end_line": 34,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/2"
+    }
+  },
+  {
+    "finding_id": "tfsec-b520b2e687d8",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0033",
+    "rule_aliases": [
+      "google-compute-vm-disk-encryption-customer-key"
+    ],
+    "title": "VM disks should be encrypted with Customer Supplied Encryption Keys",
+    "description": "Instance disk encryption does not use a customer managed key.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "instances.tf",
+    "start_line": 7,
+    "end_line": 12,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/11"
+    }
+  },
+  {
+    "finding_id": "tfsec-9784a49826ff",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0031",
+    "rule_aliases": [
+      "google-compute-no-public-ip"
+    ],
+    "title": "Instances should not have public IP addresses",
+    "description": "Instance has a public IP allocated.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "instances.tf",
+    "start_line": 15,
+    "end_line": 15,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/9"
+    }
+  },
+  {
+    "finding_id": "tfsec-b52ae10238e6",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0043",
+    "rule_aliases": [
+      "google-compute-no-ip-forwarding"
+    ],
+    "title": "Instances should not have IP forwarding enabled",
+    "description": "Instance has IP forwarding allowed.",
+    "severity_original": "HIGH",
+    "severity": "HIGH",
+    "file_path": "instances.tf",
+    "start_line": 17,
+    "end_line": 17,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/5"
+    }
+  },
+  {
+    "finding_id": "tfsec-eab48a7c9873",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0030",
+    "rule_aliases": [
+      "google-compute-no-project-wide-ssh-keys"
+    ],
+    "title": "Disable project-wide SSH keys for all instances",
+    "description": "Instance allows use of project-level SSH keys.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "instances.tf",
+    "start_line": 19,
+    "end_line": 23,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/7"
+    }
+  },
+  {
+    "finding_id": "tfsec-d5eea67b0c6c",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0032",
+    "rule_aliases": [
+      "google-compute-no-serial-port"
+    ],
+    "title": "Disable serial port connectivity for all instances",
+    "description": "Instance has serial port enabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "instances.tf",
+    "start_line": 19,
+    "end_line": 23,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/10"
+    }
+  },
+  {
+    "finding_id": "tfsec-3d951c9e8b3f",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0036",
+    "rule_aliases": [
+      "google-compute-no-oslogin-override"
+    ],
+    "title": "Instances should not override the project setting for OS Login",
+    "description": "Instance has OS Login disabled.",
+    "severity_original": "MEDIUM",
+    "severity": "MEDIUM",
+    "file_path": "instances.tf",
+    "start_line": 19,
+    "end_line": 23,
+    "resource": "google_compute_instance.server",
+    "source_ref": {
+      "pointer": "/results/6"
+    }
+  },
+  {
+    "finding_id": "tfsec-3e2c6a8701d5",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0034",
+    "rule_aliases": [
+      "google-compute-disk-encryption-customer-key"
+    ],
+    "title": "Disks should be encrypted with customer managed encryption keys",
+    "description": "Disk is not encrypted with a customer managed key.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "instances.tf",
+    "start_line": 36,
+    "end_line": 48,
+    "resource": "google_compute_disk.unencrypted_disk",
+    "source_ref": {
+      "pointer": "/results/1"
+    }
+  },
+  {
+    "finding_id": "tfsec-f6e5332833cd",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0029",
+    "rule_aliases": [
+      "google-compute-enable-vpc-flow-logs"
+    ],
+    "title": "VPC flow logs should be enabled for all subnetworks",
+    "description": "Subnetwork does not have VPC flow logs enabled.",
+    "severity_original": "LOW",
+    "severity": "LOW",
+    "file_path": "networks.tf",
+    "start_line": 7,
+    "end_line": 17,
+    "resource": "google_compute_subnetwork.public-subnetwork",
+    "source_ref": {
+      "pointer": "/results/4"
+    }
+  },
+  {
+    "finding_id": "tfsec-22cb52fe3bd4",
+    "tool": "tfsec",
+    "rule_id": "AVD-GCP-0027",
+    "rule_aliases": [
+      "google-compute-no-public-ingress"
+    ],
+    "title": "An inbound firewall rule allows traffic from /0.",
+    "description": "Firewall rule allows ingress traffic from multiple addresses on the public internet.",
+    "severity_original": "CRITICAL",
+    "severity": "CRITICAL",
+    "file_path": "networks.tf",
+    "start_line": 22,
+    "end_line": 22,
+    "resource": "google_compute_firewall.allow_all",
+    "source_ref": {
+      "pointer": "/results/8"
+    }
+  }
+]

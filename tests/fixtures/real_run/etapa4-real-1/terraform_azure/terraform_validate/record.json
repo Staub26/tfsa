@@ -1,0 +1,20 @@
+{
+  "analyzer": "terraform_validate",
+  "target": "terraform/azure",
+  "status": "UNAVAILABLE",
+  "status_reason": "executável 'terraform' não encontrado",
+  "version": null,
+  "version_raw": null,
+  "executable": null,
+  "steps": [],
+  "report_files": [],
+  "n_source_records": null,
+  "n_findings": null,
+  "n_diagnostics": null,
+  "n_skipped": null,
+  "issues": [],
+  "warnings": [],
+  "started_at": "2026-10-19T16:35:32.992636Z",
+  "finished_at": "2026-10-19T16:35:32.992900Z",
+  "duration_seconds": 0.0
+}

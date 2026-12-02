@@ -1,0 +1,50 @@
+{
+  "analyzer": "tfsec",
+  "target": "terraform/azure",
+  "status": "OK_WITH_FINDINGS",
+  "status_reason": null,
+  "version": "1.28.14",
+  "version_raw": "v1.28.14",
+  "executable": "/home/runner/tools/bin/tfsec",
+  "steps": [
+    {
+      "name": "scan",
+      "command": [
+        "/home/runner/tools/bin/tfsec",
+        "/home/runner/terragoat/terraform/azure",
+        "--format",
+        "json",
+        "--out",
+        "/home/runner/real-runs/etapa3-real-1/terraform_azure/tfsec/raw/tfsec.json",
+        "--no-color",
+        "--no-module-downloads"
+      ],
+      "cwd": "/home/runner/real-runs/etapa3-real-1/terraform_azure/tfsec",
+      "started_at": "2026-10-16T11:16:39.417211Z",
+      "duration_seconds": 1.119,
+      "exit_code": 1,
+      "timed_out": false,
+      "spawn_error": null,
+      "stdout_truncated": false,
+      "stderr_truncated": false,
+      "stdout_file": "terraform_azure/tfsec/logs/scan.stdout.txt",
+      "stderr_file": "terraform_azure/tfsec/logs/scan.stderr.txt"
+    }
+  ],
+  "report_files": [
+    {
+      "path": "terraform_azure/tfsec/raw/tfsec.json",
+      "sha256": "e315c733877f1431027d6f1936721e29bacb22a547cef38b934701d5420adfdd",
+      "size_bytes": 87482
+    }
+  ],
+  "n_source_records": 86,
+  "n_findings": 86,
+  "n_diagnostics": 0,
+  "n_skipped": 0,
+  "issues": [],
+  "warnings": [],
+  "started_at": "2026-10-16T11:16:38.847546Z",
+  "finished_at": "2026-10-16T11:16:40.539535Z",
+  "duration_seconds": 1.692
+}

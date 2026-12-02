@@ -1,0 +1,304 @@
+{
+  "$defs": {
+    "Severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "INFO",
+        "UNKNOWN"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Referência rastreável ao registro no relatório original.",
+      "properties": {
+        "report_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Caminho do relatório original preservado",
+          "title": "Report File"
+        },
+        "pointer": {
+          "description": "JSON Pointer (RFC 6901) do registro dentro do relatório",
+          "title": "Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pointer"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Tool": {
+      "enum": [
+        "checkov",
+        "tfsec",
+        "kics",
+        "terrascan"
+      ],
+      "title": "Tool",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "finding_id": {
+      "pattern": "^(checkov|tfsec|kics|terrascan)-[0-9a-f]{12}$",
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "executed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Executed At"
+    },
+    "tool": {
+      "$ref": "#/$defs/Tool"
+    },
+    "tool_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tool Version"
+    },
+    "rule_id": {
+      "minLength": 1,
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "rule_aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rule Aliases",
+      "type": "array"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "severity_original": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Severity Original"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "severity_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Severity Note"
+    },
+    "category": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Category"
+    },
+    "file_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Caminho normalizado, relativo ao diretório analisado quando possível",
+      "title": "File Path"
+    },
+    "file_path_original": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "File Path Original"
+    },
+    "start_line": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Line"
+    },
+    "end_line": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Line"
+    },
+    "resource": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Endereço Terraform tipo.nome, quando a ferramenta o informa",
+      "title": "Resource"
+    },
+    "cwe": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Cwe",
+      "type": "array"
+    },
+    "other_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Other Ids",
+      "type": "array"
+    },
+    "remediation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Remediation"
+    },
+    "references": {
+      "items": {
+        "type": "string"
+      },
+      "title": "References",
+      "type": "array"
+    },
+    "evidence": {
+      "additionalProperties": true,
+      "title": "Evidence",
+      "type": "object"
+    },
+    "tool_fingerprint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tool Fingerprint"
+    },
+    "source_ref": {
+      "$ref": "#/$defs/SourceRef"
+    }
+  },
+  "required": [
+    "finding_id",
+    "tool",
+    "rule_id",
+    "severity",
+    "source_ref"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

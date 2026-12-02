@@ -1,0 +1,9 @@
+{
+  "analyzer": "terraform_validate",
+  "target": "terraform/azure",
+  "status": "UNAVAILABLE",
+  "findings": [],
+  "diagnostics": [],
+  "skipped": [],
+  "warnings": []
+}
